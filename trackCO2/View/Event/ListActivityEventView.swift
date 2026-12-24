@@ -159,6 +159,17 @@ struct ListActivityEventView: View {
                     selectedTab = activity.id.uuidString
                 }
             }
+            #if DEBUG
+            .task {
+                // `-logDemo YES`: a beef meal, filled in, for the App Store screenshots.
+                guard UserDefaults.standard.bool(forKey: "logDemo"), let beef = activities.first(where: { $0.type == .beef }) else { return }
+                try? await Task.sleep(for: .milliseconds(300))
+                selectedTab = beef.id.uuidString
+                try? await Task.sleep(for: .milliseconds(300))
+                quantityUnitFromActivity = 0.15
+                co2EmissionsToAdd = 0.15 * beef.co2Emission
+            }
+            #endif
         }
     }
     

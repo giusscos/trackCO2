@@ -33,7 +33,7 @@ struct DebugScreen: View {
 
     @ViewBuilder private var screen: some View {
         switch name {
-        case "trips", "tracking", "review": LiveTripsView()
+        case "trips", "tracking", "review": tabs(.trips)
         case "footprint": NavigationStack { FootprintView() }
         case "report": NavigationStack { ReportView() }
         case "paywall": PaywallView()
@@ -63,8 +63,18 @@ struct DebugScreen: View {
             ScrollView {
                 VStack(spacing: 8) { BestStepCard(); LessonCard() }.padding()
             }
-        default: SummaryView()
+        default: tabs(.home)
         }
+    }
+
+    /// The same tabs as the app, so captures look like the real thing.
+    private func tabs(_ tab: AppTab) -> some View {
+        TabView(selection: .constant(tab)) {
+            SummaryView().tabItem { Label("Home", systemImage: "house.fill") }.tag(AppTab.home)
+            LiveTripsView().tabItem { Label("Trips", systemImage: "map.fill") }.tag(AppTab.trips)
+            ListActivityView().tabItem { Label("Activities", systemImage: "list.bullet") }.tag(AppTab.activities)
+        }
+        .tabViewStyle(.sidebarAdaptable)
     }
 
     @ViewBuilder private func entry(_ type: ActivityEmissionType) -> some View {

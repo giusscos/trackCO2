@@ -34,6 +34,9 @@ struct trackCO2App: App {
     private let sharedModelContainer = AppDatabase.container
 
     init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-screenshotData") { Tips.hideAllTipsForTesting() }
+        #endif
         do {
             try Tips.configure([
                 .datastoreLocation(.applicationDefault),
