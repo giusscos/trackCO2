@@ -338,7 +338,7 @@
 "weather.location.body" = "Autorisez la localisation pour des conseils météo et air locaux.";
 "weather.location.settings" = "Activez la localisation dans Réglages pour des conseils météo et air locaux.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ évités";
 "budget.cut10" = "10 % sous votre estimation";
 "budget.cut20" = "20 % sous votre estimation";
@@ -475,10 +475,10 @@
 "trip.stop" = "Terminer le trajet";
 "trip.vehicle.now" = "Si vous roulez, c'est en…";
 "trip.vehicle.which" = "C'était quel véhicule ? Emi retiendra ce trajet.";
-"whats_new.v20.name" = "Claud s'appelle désormais Emi, et l'app Emi & CO2. Vos données et achats ne changent pas.";
-"whats_new.v20.tracker" = "Trajets en direct : appuyez sur Démarrer et suivez le CO₂ sur l'écran verrouillé.";
-"whats_new.v20.data" = "Nouvelles valeurs de CO₂ pour votre pays, avec des sources à consulter. Les anciennes entrées gardent leur valeur.";
-"whats_new.v20.learn" = "Un meilleur geste par semaine, une vérification du résultat et des leçons d'une minute.";
+"whats_new.v11.name" = "Claud s'appelle désormais Emi, et l'app Emi & CO2. Vos données et achats ne changent pas.";
+"whats_new.v11.tracker" = "Trajets en direct : appuyez sur Démarrer et suivez le CO₂ sur l'écran verrouillé.";
+"whats_new.v11.data" = "Nouvelles valeurs de CO₂ pour votre pays, avec des sources à consulter. Les anciennes entrées gardent leur valeur.";
+"whats_new.v11.learn" = "Un meilleur geste par semaine, une vérification du résultat et des leçons d'une minute.";
 "Today" = "Aujourd'hui";
 "Better" = "Mieux";
 "Worse" = "Moins bien";
@@ -509,8 +509,8 @@
 "Milestone Reached! 🎉" = "Étape franchie ! 🎉";
 "Enable daily reminder" = "Activer le rappel quotidien";
 "Turn off reminders" = "Désactiver les rappels";
-"whats_new.v20.auto" = "Trajets automatiques : Emi peut détecter que vous êtes en véhicule et enregistrer le trajet.";
-"whats_new.v20.tips" = "Des conseils personnels selon vos habitudes, rédigés sur votre iPhone par Apple Intelligence.";
+"whats_new.v11.auto" = "Trajets automatiques : Emi peut détecter que vous êtes en véhicule et enregistrer le trajet.";
+"whats_new.v11.tips" = "Des conseils personnels selon vos habitudes, rédigés sur votre iPhone par Apple Intelligence.";
 "review.title" = "Aidez d'autres personnes à découvrir Emi";
 "review.body" = "Un avis sur l'App Store aide d'autres personnes à découvrir l'app et nous dit quoi améliorer.";
 "review.cta" = "Rédiger un avis";

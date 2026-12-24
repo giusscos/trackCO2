@@ -1,4 +1,4 @@
-# App Store screenshots, Emi & CO2 2.0
+# App Store screenshots, Emi & CO2 1.1
 
 `final/<device>/<language>/` is the set to upload: the Playful look, app screens in English, headlines and speech bubbles translated.
 

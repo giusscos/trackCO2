@@ -338,7 +338,7 @@
 "weather.location.body" = "Tillåt plats för att få lokala väder- och lufttips.";
 "weather.location.settings" = "Slå på plats i Inställningar för att få lokala väder- och lufttips.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ undvikna";
 "budget.cut10" = "10 % under din uppskattning";
 "budget.cut20" = "20 % under din uppskattning";
@@ -475,10 +475,10 @@
 "trip.stop" = "Avsluta resa";
 "trip.vehicle.now" = "Om du åker, är det med…";
 "trip.vehicle.which" = "Vilket fordon var det? Emi minns rutten.";
-"whats_new.v20.name" = "Claud heter nu Emi och appen Emi & CO2. Dina data och köp är som förut.";
-"whats_new.v20.tracker" = "Direktresor: tryck på Starta och se resans CO₂ på låsskärmen.";
-"whats_new.v20.data" = "Nya CO₂-värden för ditt land, med källor du kan öppna. Tidigare poster behåller sitt värde.";
-"whats_new.v20.learn" = "Ett bästa steg i veckan, en koll om det fungerade och lektioner på en minut.";
+"whats_new.v11.name" = "Claud heter nu Emi och appen Emi & CO2. Dina data och köp är som förut.";
+"whats_new.v11.tracker" = "Direktresor: tryck på Starta och se resans CO₂ på låsskärmen.";
+"whats_new.v11.data" = "Nya CO₂-värden för ditt land, med källor du kan öppna. Tidigare poster behåller sitt värde.";
+"whats_new.v11.learn" = "Ett bästa steg i veckan, en koll om det fungerade och lektioner på en minut.";
 "Today" = "I dag";
 "Better" = "Bättre";
 "Worse" = "Sämre";
@@ -509,8 +509,8 @@
 "Milestone Reached! 🎉" = "Milstolpe nådd! 🎉";
 "Enable daily reminder" = "Slå på daglig påminnelse";
 "Turn off reminders" = "Stäng av påminnelser";
-"whats_new.v20.auto" = "Automatiska resor: Emi kan märka när du åker i ett fordon och registrera resan.";
-"whats_new.v20.tips" = "Personliga tips utifrån dina vanor, skrivna på din iPhone av Apple Intelligence.";
+"whats_new.v11.auto" = "Automatiska resor: Emi kan märka när du åker i ett fordon och registrera resan.";
+"whats_new.v11.tips" = "Personliga tips utifrån dina vanor, skrivna på din iPhone av Apple Intelligence.";
 "review.title" = "Hjälp fler att hitta Emi";
 "review.body" = "En recension i App Store hjälper andra att upptäcka appen och visar oss vad vi kan förbättra.";
 "review.cta" = "Skriv en recension";

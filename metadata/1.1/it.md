@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Italian
 **Locale code:** `it`
 
@@ -16,7 +16,7 @@
 calcolatore,clima,auto,treno,bici,camminare,cibo,dieta,energia,luce,budget,pianeta,sostenibile
 ```
 
-## Description (1741 / 4000)
+## Description (1792 / 4000)
 
 ```
 Scopri quanta CO₂ produce quello che fai e come ridurla.
@@ -24,11 +24,13 @@ Premi Inizia ed Emi misura il tuo viaggio in tempo reale, a piedi, in bici o in 
 
 Gratis
 • Viaggi live: distanza e CO₂ mentre ti muovi, anche nella schermata di blocco
+• Viaggi automatici, se li attivi
 • La tua impronta annuale, con i valori dell'elettricità del tuo Paese
 • Un passo migliore a settimana, con i kg risparmiati e la verifica se ha funzionato
 • Lezioni di un minuto su ciò che conta di più
 • Registra cibo, energia, voli, trasporti e altro
-• Budget settimanale di CO₂, serie e un widget per la schermata Home
+• Budget settimanale di CO₂ e serie
+• Widget per la schermata Home e quella di blocco
 • Distanza a piedi da Apple Salute, più Siri e Comandi Rapidi
 
 Emi+ aggiunge
@@ -46,14 +48,15 @@ Termini d'uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Informativa sulla privacy: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (598 / 4000)
+## What's New (720 / 4000)
 
 ```
 - Claud ora si chiama Emi e l'app è Emi & CO2. I tuoi dati e acquisti restano com'erano.
 - Viaggi live: premi Inizia e guarda la CO₂ del tuo percorso, anche nella schermata di blocco.
 - Viaggi automatici: Emi può capire quando sei su un veicolo e registrare il viaggio.
-- Consigli personali basati sulle tue abitudini, scritti sul tuo iPhone da Apple Intelligence.
+- Consigli personali basati sulle tue abitudini, scritti sul tuo iPhone da Apple Intelligence (Emi+, su iPhone compatibili).
 - La tua impronta annuale accanto alla media del tuo Paese, con nuovi valori di CO₂ e fonti da aprire.
 - Un passo migliore a settimana e lezioni di un minuto.
-- Un widget per la schermata Home e l'app in polacco, danese e finlandese.
+- Un nuovo design più deciso e grafici per giorno, settimana, mese o anno.
+- Widget per la schermata Home e quella di blocco, e l'app in polacco, danese e finlandese.
 ```

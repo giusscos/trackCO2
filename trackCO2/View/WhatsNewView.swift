@@ -27,12 +27,12 @@ struct WhatsNewView: View {
     }
 
     private let allFeatures: [Feature] = [
-        Feature(icon: "location.fill", accent: .green, text: "whats_new.v20.tracker"),
-        Feature(icon: "car.fill", accent: .teal, text: "whats_new.v20.auto"),
-        Feature(icon: "globe.europe.africa.fill", accent: .blue, text: "whats_new.v20.data"),
-        Feature(icon: "graduationcap.fill", accent: .orange, text: "whats_new.v20.learn"),
-        Feature(icon: "sparkles", accent: .pink, text: "whats_new.v20.tips"),
-        Feature(icon: "cloud.fill", accent: .purple, text: "whats_new.v20.name")
+        Feature(icon: "location.fill", accent: .green, text: "whats_new.v11.tracker"),
+        Feature(icon: "car.fill", accent: .teal, text: "whats_new.v11.auto"),
+        Feature(icon: "globe.europe.africa.fill", accent: .blue, text: "whats_new.v11.data"),
+        Feature(icon: "graduationcap.fill", accent: .orange, text: "whats_new.v11.learn"),
+        Feature(icon: "sparkles", accent: .pink, text: "whats_new.v11.tips"),
+        Feature(icon: "cloud.fill", accent: .purple, text: "whats_new.v11.name")
     ]
 
     var body: some View {

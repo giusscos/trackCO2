@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** French
 **Locale code:** `fr`
 
@@ -16,7 +16,7 @@
 calculateur,climat,voiture,train,vélo,marche,repas,énergie,électricité,voyage,budget,planète,durable
 ```
 
-## Description (1790 / 4000)
+## Description (1858 / 4000)
 
 ```
 Sachez combien de CO₂ produit votre quotidien, et quoi faire.
@@ -24,11 +24,13 @@ Touchez Démarrer et Emi mesure votre trajet en direct, à pied, à vélo ou en 
 
 Gratuit
 • Trajets en direct : distance et CO₂ en chemin, aussi sur l'écran verrouillé
+• Trajets automatiques, si vous les activez
 • Votre empreinte annuelle, avec les valeurs d'électricité de votre pays
 • Un meilleur geste par semaine, avec les kg économisés et la vérification du résultat
 • Des leçons d'une minute sur ce qui compte le plus
 • Notez repas, énergie, vols, transports et plus
-• Budget CO₂ hebdomadaire, séries et widget pour l'écran d'accueil
+• Budget CO₂ hebdomadaire et séries
+• Widgets pour l'écran d'accueil et l'écran verrouillé
 • Distance de marche depuis Apple Santé, plus Siri et Raccourcis
 
 Emi+ ajoute
@@ -46,14 +48,15 @@ Conditions d'utilisation: https://www.apple.com/legal/internet-services/itunes/d
 Politique de confidentialité: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (644 / 4000)
+## What's New (783 / 4000)
 
 ```
 - Claud s'appelle maintenant Emi et l'app Emi & CO2. Vos données et achats restent inchangés.
 - Trajets en direct : touchez Démarrer et suivez le CO₂ de votre parcours, aussi sur l'écran verrouillé.
 - Trajets automatiques : Emi peut détecter que vous êtes en véhicule et enregistrer le trajet.
-- Des conseils personnels selon vos habitudes, rédigés sur votre iPhone par Apple Intelligence.
+- Des conseils personnels selon vos habitudes, rédigés sur votre iPhone par Apple Intelligence (Emi+, sur les iPhone compatibles).
 - Votre empreinte annuelle face à la moyenne de votre pays, avec de nouvelles valeurs de CO₂ et des sources à ouvrir.
 - Un meilleur geste par semaine et des leçons d'une minute.
-- Un widget pour l'écran d'accueil, et l'app en polonais, danois et finnois.
+- Un nouveau design affirmé et des graphiques par jour, semaine, mois ou année.
+- Des widgets pour l'écran d'accueil et l'écran verrouillé, et l'app en polonais, danois et finnois.
 ```

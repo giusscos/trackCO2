@@ -372,7 +372,7 @@
 "weather.location.body" = "Allow location to get local weather and air tips.";
 "weather.location.settings" = "Turn on location in Settings to get local weather and air tips.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ avoided";
 "budget.cut10" = "10% below your estimate";
 "budget.cut20" = "20% below your estimate";
@@ -509,18 +509,18 @@
 "trip.stop" = "End trip";
 "trip.vehicle.now" = "If you're riding, it's a…";
 "trip.vehicle.which" = "Which vehicle was it? Emi remembers this route.";
-"whats_new.v20.name" = "Claud is now called Emi, and the app is Emi & CO2. Your data and purchases stay as they were.";
-"whats_new.v20.tracker" = "Live trips: press Start and watch the CO₂ of your walk, ride or drive on the Lock Screen.";
-"whats_new.v20.data" = "New CO₂ values for your country, with sources you can open. Past entries keep the value they had.";
-"whats_new.v20.learn" = "One best step a week, a check on whether it worked, and one-minute lessons.";
+"whats_new.v11.name" = "Claud is now called Emi, and the app is Emi & CO2. Your data and purchases stay as they were.";
+"whats_new.v11.tracker" = "Live trips: press Start and watch the CO₂ of your walk, ride or drive on the Lock Screen.";
+"whats_new.v11.data" = "New CO₂ values for your country, with sources you can open. Past entries keep the value they had.";
+"whats_new.v11.learn" = "One best step a week, a check on whether it worked, and one-minute lessons.";
 "Today" = "Today";
 "Better" = "Better";
 "Worse" = "Worse";
 "No data" = "No data";
 "Presets" = "Presets";
 "Emi" = "Emi";
-"whats_new.v20.auto" = "Automatic drives: Emi can notice when you're in a vehicle and record the trip for you.";
-"whats_new.v20.tips" = "Personal tips based on your own habits, written on your iPhone by Apple Intelligence.";
+"whats_new.v11.auto" = "Automatic drives: Emi can notice when you're in a vehicle and record the trip for you.";
+"whats_new.v11.tips" = "Personal tips based on your own habits, written on your iPhone by Apple Intelligence.";
 "review.title" = "Help more people find Emi";
 "review.body" = "A review on the App Store helps others discover the app, and tells us what to improve.";
 "review.cta" = "Write a review";

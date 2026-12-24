@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Swedish
 **Locale code:** `sv`
 
@@ -16,7 +16,7 @@
 kalkylator,koldioxid,bil,tåg,cykel,gå,mat,kost,energi,el,budget,hållbar,miljö,planet,pendla,flyg
 ```
 
-## Description (1555 / 4000)
+## Description (1609 / 4000)
 
 ```
 Se hur mycket CO₂ din vardag orsakar, och vad du kan göra.
@@ -24,11 +24,13 @@ Tryck på Start så mäter Emi resan live, vare sig du går, cyklar eller åker.
 
 Gratis
 • Live-resor: sträcka och CO₂ på vägen, även på låsskärmen
+• Automatiska resor, om du slår på dem
 • Ditt årsavtryck, med elvärden för ditt land
 • Ett bästa steg i veckan, med sparade kg och koll på om det fungerade
 • Lektioner på en minut om det som betyder mest
 • Logga mat, energi, flyg, transporter och mer
-• CO₂-veckobudget, sviter och en widget för hemskärmen
+• CO₂-veckobudget och sviter
+• Widgetar för hemskärmen och låsskärmen
 • Gångsträcka från Apple Hälsa, plus Siri och Genvägar
 
 Emi+ ger dessutom
@@ -46,14 +48,15 @@ Användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeu
 Integritetspolicy: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (524 / 4000)
+## What's New (640 / 4000)
 
 ```
 - Claud heter nu Emi, och appen heter Emi & CO2. Dina data och köp är som förut.
 - Live-resor: tryck på Start och se turens CO₂, även på låsskärmen.
 - Automatiska resor: Emi kan märka när du åker i ett fordon och registrera resan.
-- Personliga tips utifrån dina vanor, skrivna på din iPhone av Apple Intelligence.
+- Personliga tips utifrån dina vanor, skrivna på din iPhone av Apple Intelligence (Emi+, på iPhone-modeller med stöd).
 - Ditt årsavtryck bredvid landets genomsnitt, med nya CO₂-värden och källor du kan öppna.
 - Ett bästa steg i veckan och lektioner på en minut.
-- En widget för hemskärmen, och appen på polska, danska och finska.
+- En tydlig ny design och diagram per dag, vecka, månad eller år.
+- Widgetar för hemskärmen och låsskärmen, och appen på polska, danska och finska.
 ```

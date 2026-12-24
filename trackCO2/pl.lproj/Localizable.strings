@@ -372,7 +372,7 @@
 "weather.location.body" = "Zezwól na lokalizację, aby dostawać wskazówki o pogodzie i powietrzu.";
 "weather.location.settings" = "Włącz lokalizację w Ustawieniach, aby dostawać wskazówki o pogodzie i powietrzu.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "uniknięto %@";
 "budget.cut10" = "10% poniżej Twojego szacunku";
 "budget.cut20" = "20% poniżej Twojego szacunku";
@@ -509,18 +509,18 @@
 "trip.stop" = "Zakończ podróż";
 "trip.vehicle.now" = "Jeśli jedziesz, to…";
 "trip.vehicle.which" = "Jaki to był pojazd? Emi zapamięta tę trasę.";
-"whats_new.v20.name" = "Claud nazywa się teraz Emi, a aplikacja Emi & CO2. Twoje dane i zakupy pozostają bez zmian.";
-"whats_new.v20.tracker" = "Podróże na żywo: naciśnij Rozpocznij i obserwuj CO₂ na ekranie blokady.";
-"whats_new.v20.data" = "Nowe wartości CO₂ dla Twojego kraju, ze źródłami do sprawdzenia. Wcześniejsze wpisy zachowują wartość.";
-"whats_new.v20.learn" = "Jeden najlepszy krok w tygodniu, sprawdzenie, czy zadziałał, i minutowe lekcje.";
+"whats_new.v11.name" = "Claud nazywa się teraz Emi, a aplikacja Emi & CO2. Twoje dane i zakupy pozostają bez zmian.";
+"whats_new.v11.tracker" = "Podróże na żywo: naciśnij Rozpocznij i obserwuj CO₂ na ekranie blokady.";
+"whats_new.v11.data" = "Nowe wartości CO₂ dla Twojego kraju, ze źródłami do sprawdzenia. Wcześniejsze wpisy zachowują wartość.";
+"whats_new.v11.learn" = "Jeden najlepszy krok w tygodniu, sprawdzenie, czy zadziałał, i minutowe lekcje.";
 "Today" = "Dzisiaj";
 "Better" = "Lepiej";
 "Worse" = "Gorzej";
 "No data" = "Brak danych";
 "Presets" = "Gotowe ustawienia";
 "Emi" = "Emi";
-"whats_new.v20.auto" = "Automatyczne przejazdy: Emi może wykryć, że jedziesz pojazdem, i zapisać przejazd.";
-"whats_new.v20.tips" = "Osobiste porady oparte na Twoich nawykach, pisane na iPhonie przez Apple Intelligence.";
+"whats_new.v11.auto" = "Automatyczne przejazdy: Emi może wykryć, że jedziesz pojazdem, i zapisać przejazd.";
+"whats_new.v11.tips" = "Osobiste porady oparte na Twoich nawykach, pisane na iPhonie przez Apple Intelligence.";
 "review.title" = "Pomóż innym odkryć Emi";
 "review.body" = "Recenzja w App Store pomaga innym odkryć aplikację i mówi nam, co poprawić.";
 "review.cta" = "Napisz recenzję";

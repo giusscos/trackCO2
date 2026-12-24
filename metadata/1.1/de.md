@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** German
 **Locale code:** `de`
 
@@ -16,7 +16,7 @@
 Emissionen,Tracker,Auto,Bahn,Fahrrad,gehen,Essen,Ernährung,Energie,Strom,Reise,Budget,nachhaltig
 ```
 
-## Description (1740 / 4000)
+## Description (1801 / 4000)
 
 ```
 Wisse, wie viel CO₂ dein Alltag verursacht und was du tun kannst.
@@ -24,11 +24,13 @@ Tippe auf Start, und Emi misst deinen Weg live, ob zu Fuß, mit dem Rad oder im 
 
 Kostenlos
 • Live-Fahrten: Strecke und CO₂ unterwegs, auch auf dem Sperrbildschirm
+• Automatische Fahrten, wenn du sie einschaltest
 • Dein Jahresfußabdruck, mit Stromwerten für dein Land
 • Ein bester Schritt pro Woche, mit gesparten kg und Kontrolle, ob er gewirkt hat
 • Lektionen von einer Minute über das, was am meisten zählt
 • Essen, Energie, Flüge, Verkehr und mehr eintragen
-• CO₂-Wochenbudget, Serien und ein Home-Bildschirm-Widget
+• CO₂-Wochenbudget und Serien
+• Widgets für Home- und Sperrbildschirm
 • Gehstrecke aus Apple Health, dazu Siri und Kurzbefehle
 
 Emi+ bietet zusätzlich
@@ -46,14 +48,15 @@ Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/st
 Datenschutzerklärung: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (639 / 4000)
+## What's New (761 / 4000)
 
 ```
 - Claud heißt jetzt Emi, und die App heißt Emi & CO2. Deine Daten und Käufe bleiben, wie sie waren.
 - Live-Fahrten: Tippe auf Start und sieh das CO₂ deines Wegs, auch auf dem Sperrbildschirm.
 - Automatische Fahrten: Emi kann erkennen, wenn du in einem Fahrzeug sitzt, und die Fahrt aufzeichnen.
-- Persönliche Tipps zu deinen Gewohnheiten, von Apple Intelligence auf deinem iPhone geschrieben.
+- Persönliche Tipps zu deinen Gewohnheiten, von Apple Intelligence auf deinem iPhone geschrieben (Emi+, auf unterstützten iPhones).
 - Dein Jahresfußabdruck neben dem Durchschnitt deines Landes, mit neuen CO₂-Werten und Quellen zum Öffnen.
 - Ein bester Schritt pro Woche und Lektionen von einer Minute.
-- Ein Home-Bildschirm-Widget und die App auf Polnisch, Dänisch und Finnisch.
+- Ein kräftiges neues Design und Diagramme nach Tag, Woche, Monat oder Jahr.
+- Widgets für Home- und Sperrbildschirm und die App auf Polnisch, Dänisch und Finnisch.
 ```

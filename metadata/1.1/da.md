@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Danish
 **Locale code:** `da`
 
@@ -16,7 +16,7 @@
 beregner,CO2-aftryk,bil,tog,cykel,gå,mad,kost,energi,strøm,rejse,budget,bæredygtig,miljø,fly,vaner
 ```
 
-## Description (1564 / 4000)
+## Description (1623 / 4000)
 
 ```
 Se, hvor meget CO₂ din hverdag udleder, og hvad du kan gøre.
@@ -24,11 +24,13 @@ Tryk på Start, så måler Emi turen live, uanset om du går, cykler eller køre
 
 Gratis
 • Live-ture: afstand og CO₂ undervejs, også på låseskærmen
+• Automatiske køreture, hvis du slår dem til
 • Dit årlige aftryk, med elværdier for dit land
 • Ét bedste skridt om ugen, med sparede kg og et tjek af, om det virkede
 • Lektioner på et minut om det, der betyder mest
 • Registrer mad, energi, fly, transport og mere
-• Ugentligt CO₂-budget, stimer og en widget til hjemmeskærmen
+• Ugentligt CO₂-budget og stimer
+• Widgets til hjemmeskærmen og låseskærmen
 • Gåafstand fra Apple Sundhed samt Siri og Genveje
 
 Emi+ giver også
@@ -46,14 +48,15 @@ Vilkår for brug: https://www.apple.com/legal/internet-services/itunes/dev/stdeu
 Privatlivspolitik: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (530 / 4000)
+## What's New (649 / 4000)
 
 ```
 - Claud hedder nu Emi, og appen hedder Emi & CO2. Dine data og køb er, som de var.
 - Live-ture: tryk på Start og se turens CO₂, også på låseskærmen.
 - Automatiske køreture: Emi kan mærke, når du er i et køretøj, og registrere turen.
-- Personlige tips ud fra dine vaner, skrevet på din iPhone af Apple Intelligence.
+- Personlige tips ud fra dine vaner, skrevet på din iPhone af Apple Intelligence (Emi+, på understøttede iPhone-modeller).
 - Dit årlige aftryk ved siden af landets gennemsnit, med nye CO₂-værdier og kilder, du kan åbne.
 - Ét bedste skridt om ugen og lektioner på et minut.
-- En widget til hjemmeskærmen, og appen på dansk, polsk og finsk.
+- Et tydeligt nyt design og grafer pr. dag, uge, måned eller år.
+- Widgets til hjemmeskærmen og låseskærmen, og appen på dansk, polsk og finsk.
 ```

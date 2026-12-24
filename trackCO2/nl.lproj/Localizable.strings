@@ -338,7 +338,7 @@
 "weather.location.body" = "Sta locatie toe voor lokale weer- en luchttips.";
 "weather.location.settings" = "Zet locatie aan in Instellingen voor lokale weer- en luchttips.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ vermeden";
 "budget.cut10" = "10% onder je schatting";
 "budget.cut20" = "20% onder je schatting";
@@ -475,10 +475,10 @@
 "trip.stop" = "Rit beëindigen";
 "trip.vehicle.now" = "Als je rijdt, is het met…";
 "trip.vehicle.which" = "Welk voertuig was het? Emi onthoudt deze route.";
-"whats_new.v20.name" = "Claud heet nu Emi en de app Emi & CO2. Je gegevens en aankopen blijven zoals ze waren.";
-"whats_new.v20.tracker" = "Live ritten: druk op Start en zie de CO₂ van je rit op het toegangsscherm.";
-"whats_new.v20.data" = "Nieuwe CO₂-waarden voor je land, met bronnen die je kunt openen. Oudere gegevens houden hun waarde.";
-"whats_new.v20.learn" = "Elke week één beste stap, een controle of het werkte en lessen van één minuut.";
+"whats_new.v11.name" = "Claud heet nu Emi en de app Emi & CO2. Je gegevens en aankopen blijven zoals ze waren.";
+"whats_new.v11.tracker" = "Live ritten: druk op Start en zie de CO₂ van je rit op het toegangsscherm.";
+"whats_new.v11.data" = "Nieuwe CO₂-waarden voor je land, met bronnen die je kunt openen. Oudere gegevens houden hun waarde.";
+"whats_new.v11.learn" = "Elke week één beste stap, een controle of het werkte en lessen van één minuut.";
 "Today" = "Vandaag";
 "Better" = "Beter";
 "Worse" = "Slechter";
@@ -509,8 +509,8 @@
 "Milestone Reached! 🎉" = "Mijlpaal bereikt! 🎉";
 "Enable daily reminder" = "Dagelijkse herinnering aanzetten";
 "Turn off reminders" = "Herinneringen uitzetten";
-"whats_new.v20.auto" = "Automatische ritten: Emi kan merken dat je in een voertuig zit en de rit vastleggen.";
-"whats_new.v20.tips" = "Persoonlijke tips op basis van je gewoonten, op je iPhone geschreven door Apple Intelligence.";
+"whats_new.v11.auto" = "Automatische ritten: Emi kan merken dat je in een voertuig zit en de rit vastleggen.";
+"whats_new.v11.tips" = "Persoonlijke tips op basis van je gewoonten, op je iPhone geschreven door Apple Intelligence.";
 "review.title" = "Help anderen Emi te ontdekken";
 "review.body" = "Een recensie in de App Store helpt anderen de app te ontdekken en vertelt ons wat beter kan.";
 "review.cta" = "Schrijf een recensie";

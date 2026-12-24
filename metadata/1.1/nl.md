@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Dutch
 **Locale code:** `nl`
 
@@ -16,7 +16,7 @@
 calculator,klimaat,auto,trein,fiets,lopen,eten,voeding,energie,stroom,reizen,budget,planeet,duurzaam
 ```
 
-## Description (1715 / 4000)
+## Description (1771 / 4000)
 
 ```
 Weet hoeveel CO₂ je dag veroorzaakt, en wat je eraan kunt doen.
@@ -24,11 +24,13 @@ Tik op Start en Emi meet je rit live, te voet, op de fiets of in een voertuig. B
 
 Gratis
 • Live ritten: afstand en CO₂ onderweg, ook op het toegangsscherm
+• Automatische ritten, als je ze aanzet
 • Je jaarlijkse voetafdruk, met stroomwaarden voor jouw land
 • Eén beste stap per week, met de bespaarde kg en een check of het werkte
 • Lessen van een minuut over wat het meest telt
 • Log eten, energie, vluchten, vervoer en meer
-• CO₂-weekbudget, reeksen en een widget voor het beginscherm
+• CO₂-weekbudget en reeksen
+• Widgets voor het beginscherm en toegangsscherm
 • Loopafstand uit Apple Gezondheid, plus Siri en Opdrachten
 
 Emi+ voegt toe
@@ -46,14 +48,15 @@ Gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/st
 Privacybeleid: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (596 / 4000)
+## What's New (715 / 4000)
 
 ```
 - Claud heet nu Emi, en de app Emi & CO2. Je gegevens en aankopen blijven zoals ze waren.
 - Live ritten: tik op Start en zie de CO₂ van je route, ook op het toegangsscherm.
 - Automatische ritten: Emi kan merken dat je in een voertuig zit en de rit vastleggen.
-- Persoonlijke tips op basis van je gewoonten, op je iPhone geschreven door Apple Intelligence.
+- Persoonlijke tips op basis van je gewoonten, op je iPhone geschreven door Apple Intelligence (Emi+, op ondersteunde iPhones).
 - Je jaarlijkse voetafdruk naast het gemiddelde van je land, met nieuwe CO₂-waarden en bronnen die je kunt openen.
 - Eén beste stap per week en lessen van een minuut.
-- Een widget voor het beginscherm, en de app in het Pools, Deens en Fins.
+- Een krachtig nieuw ontwerp en grafieken per dag, week, maand of jaar.
+- Widgets voor het beginscherm en toegangsscherm, en de app in het Pools, Deens en Fins.
 ```

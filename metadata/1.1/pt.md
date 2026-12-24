@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Portuguese (Portugal)
 **Locale code:** `pt`
 
@@ -16,19 +16,21 @@
 calculadora,clima,carro,comboio,bicicleta,caminhar,comida,dieta,energia,luz,planeta,sustentável
 ```
 
-## Description (1724 / 4000)
+## Description (1778 / 4000)
 
 ```
 Saiba quanto CO₂ gera o seu dia a dia e o que pode fazer.
-Toque em Iniciar e a Emi mede o percurso em direto, a pé, de bicicleta ou num veículo. Responda a algumas perguntas e compare a sua pegada anual com a média do seu país.
+Toque em Iniciar e o Emi mede o percurso em direto, a pé, de bicicleta ou num veículo. Responda a algumas perguntas e compare a sua pegada anual com a média do seu país.
 
 Grátis
 • Viagens em direto: distância e CO₂ pelo caminho, também no ecrã bloqueado
+• Viagens automáticas, se as ativar
 • A sua pegada anual, com os valores de eletricidade do seu país
 • Um melhor passo por semana, com os kg poupados e a verificação do resultado
 • Lições de um minuto sobre o que mais importa
 • Registe comida, energia, voos, transportes e mais
-• Orçamento semanal de CO₂, sequências e um widget para o ecrã principal
+• Orçamento semanal de CO₂ e sequências
+• Widgets para o ecrã principal e o ecrã bloqueado
 • Distância a pé da app Saúde, além da Siri e dos Atalhos
 
 O Emi+ acrescenta
@@ -46,14 +48,15 @@ Termos de Utilização: https://www.apple.com/legal/internet-services/itunes/dev
 Política de Privacidade: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (580 / 4000)
+## What's New (700 / 4000)
 
 ```
 - Claud chama-se agora Emi e a app é Emi & CO2. Os seus dados e compras ficam como estavam.
 - Viagens em direto: toque em Iniciar e veja o CO₂ do percurso, também no ecrã bloqueado.
 - Viagens automáticas: o Emi pode detetar que está num veículo e registar a viagem.
-- Dicas pessoais baseadas nos seus hábitos, escritas no iPhone pela Apple Intelligence.
+- Dicas pessoais baseadas nos seus hábitos, escritas no iPhone pela Apple Intelligence (Emi+, em iPhones compatíveis).
 - A sua pegada anual ao lado da média do país, com novos valores de CO₂ e fontes que pode abrir.
 - Um melhor passo por semana e lições de um minuto.
-- Um widget para o ecrã principal e a app em polaco, dinamarquês e finlandês.
+- Um visual novo e marcante, com gráficos por dia, semana, mês ou ano.
+- Widgets para o ecrã principal e o ecrã bloqueado, e a app em polaco, dinamarquês e finlandês.
 ```

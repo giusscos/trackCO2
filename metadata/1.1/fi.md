@@ -1,6 +1,6 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
+**Version:** 1.1
 **Locale:** Finnish
 **Locale code:** `fi`
 
@@ -16,7 +16,7 @@
 laskuri,ilmasto,auto,juna,pyörä,kävely,ruoka,ruokavalio,energia,sähkö,budjetti,kestävä,ympäristö
 ```
 
-## Description (1586 / 4000)
+## Description (1661 / 4000)
 
 ```
 Näe, paljonko CO₂:ta arkesi tuottaa ja mitä voit tehdä.
@@ -24,11 +24,13 @@ Paina Aloita, niin Emi mittaa matkasi livenä, kuljitpa jalan, pyörällä tai k
 
 Ilmaiseksi
 • Reaaliaikaiset matkat: etäisyys ja CO₂ matkalla, myös lukitulla näytöllä
+• Automaattiset ajomatkat, jos otat ne käyttöön
 • Vuosittainen jalanjälkesi maasi sähkön arvoilla
 • Yksi paras askel viikossa: säästetyt kilot ja tarkistus, toimiko se
 • Minuutin oppitunteja tärkeimmistä asioista
 • Kirjaa ruoka, energia, lennot, liikenne ja muuta
-• Viikon CO₂-budjetti, putket ja Koti-valikon widget
+• Viikon CO₂-budjetti ja putket
+• Widgetit Koti-valikkoon ja lukitulle näytölle
 • Kävelymatka Apple Terveydestä sekä Siri ja Pikakomennot
 
 Emi+ lisää
@@ -46,7 +48,7 @@ Käyttöehdot: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Tietosuojakäytäntö: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (474 / 4000)
+## What's New (578 / 4000)
 
 ```
 - Claud on nyt Emi, ja sovellus on Emi & CO2. Tietosi ja ostoksesi pysyvät ennallaan.
@@ -54,5 +56,6 @@ Tietosuojakäytäntö: https://giusscos.com/work/claud/privacy/
 - Automaattiset ajomatkat: Emi voi huomata, kun olet kulkuneuvossa, ja tallentaa matkan.
 - Vuosittainen jalanjälkesi maan keskiarvon rinnalla, uudet CO₂-arvot ja avattavat lähteet.
 - Yksi paras askel viikossa ja minuutin oppitunnit.
-- Koti-valikon widget, ja sovellus suomeksi, puolaksi ja tanskaksi.
+- Selkeä uusi ulkoasu ja kaaviot päivän, viikon, kuukauden tai vuoden mukaan.
+- Widgetit Koti-valikkoon ja lukitulle näytölle, ja sovellus suomeksi, puolaksi ja tanskaksi.
 ```

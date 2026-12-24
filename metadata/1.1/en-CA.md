@@ -1,8 +1,8 @@
 # Emi & CO2 — App Store Connect Metadata
 
-**Version:** 2.0
-**Locale:** English (U.K.)
-**Locale code:** `en-GB`
+**Version:** 1.1
+**Locale:** English (Canada)
+**Locale code:** `en-CA`
 
 | Field | Value | Limit | Count |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 calculator,climate,car,train,bike,walk,food,diet,energy,travel,commute,budget,planet,sustainable,eco
 ```
 
-## Description (1580 / 4000)
+## Description (1644 / 4000)
 
 ```
 Know the CO₂ of what you do, and what to do about it.
@@ -24,11 +24,13 @@ Press Start and Emi measures your trip live, whether you walk, cycle or ride. An
 
 Free
 • Live trips: distance and CO₂ as you move, also on the Lock Screen
+• Automatic drives, if you turn them on
 • Your yearly footprint, with electricity values for your country
 • One best step a week, with the kg it saves and a check on whether it worked
 • One-minute lessons on what matters most
 • Log food, energy, flights, transport and more
-• Weekly CO₂ budget, streaks and a Home Screen widget
+• Weekly CO₂ budget and streaks
+• Widgets for the Home Screen and Lock Screen
 • Walking distance from Apple Health, plus Siri and Shortcuts
 
 Emi+ adds
@@ -46,14 +48,15 @@ Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://giusscos.com/work/claud/privacy/
 ```
 
-## What's New (579 / 4000)
+## What's New (690 / 4000)
 
 ```
 - Claud is now Emi, and the app is Emi & CO2. Your data and purchases stay as they were.
 - Live trips: press Start and watch the CO₂ of your walk, ride or drive, also on the Lock Screen.
 - Automatic drives: Emi can notice when you're in a vehicle and record the trip for you.
-- Personal tips based on your own habits, written on your iPhone by Apple Intelligence.
+- Personal tips based on your own habits, written on your iPhone by Apple Intelligence (Emi+, on supported iPhones).
 - Your yearly footprint next to your country's average, with new CO₂ values and sources you can open.
 - One best step a week and one-minute lessons.
-- A Home Screen widget, and the app in Polish, Danish and Finnish.
+- A bold new look, and charts by day, week, month or year.
+- Widgets for the Home Screen and Lock Screen, and the app in Polish, Danish and Finnish.
 ```

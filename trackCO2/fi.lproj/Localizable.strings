@@ -372,7 +372,7 @@
 "weather.location.body" = "Salli sijainti, niin saat paikallisia sää- ja ilmavinkkejä.";
 "weather.location.settings" = "Ota sijainti käyttöön Asetuksissa, niin saat paikallisia sää- ja ilmavinkkejä.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ vältetty";
 "budget.cut10" = "10 % alle arviosi";
 "budget.cut20" = "20 % alle arviosi";
@@ -509,18 +509,18 @@
 "trip.stop" = "Lopeta matka";
 "trip.vehicle.now" = "Jos olet kyydissä, se on…";
 "trip.vehicle.which" = "Mikä kulkuneuvo se oli? Emi muistaa reitin.";
-"whats_new.v20.name" = "Claud on nyt Emi, ja sovellus on Emi & CO2. Tietosi ja ostoksesi pysyvät ennallaan.";
-"whats_new.v20.tracker" = "Reaaliaikaiset matkat: paina Aloita ja seuraa matkan CO₂:ta lukitulla näytöllä.";
-"whats_new.v20.data" = "Uudet CO₂-arvot maallesi ja avattavat lähteet. Aiemmat kirjaukset säilyttävät arvonsa.";
-"whats_new.v20.learn" = "Yksi paras askel viikossa, tarkistus toimiko se ja minuutin oppitunnit.";
+"whats_new.v11.name" = "Claud on nyt Emi, ja sovellus on Emi & CO2. Tietosi ja ostoksesi pysyvät ennallaan.";
+"whats_new.v11.tracker" = "Reaaliaikaiset matkat: paina Aloita ja seuraa matkan CO₂:ta lukitulla näytöllä.";
+"whats_new.v11.data" = "Uudet CO₂-arvot maallesi ja avattavat lähteet. Aiemmat kirjaukset säilyttävät arvonsa.";
+"whats_new.v11.learn" = "Yksi paras askel viikossa, tarkistus toimiko se ja minuutin oppitunnit.";
 "Today" = "Tänään";
 "Better" = "Parempi";
 "Worse" = "Huonompi";
 "No data" = "Ei tietoja";
 "Presets" = "Esiasetukset";
 "Emi" = "Emi";
-"whats_new.v20.auto" = "Automaattiset ajomatkat: Emi voi huomata, kun olet kulkuneuvossa, ja tallentaa matkan.";
-"whats_new.v20.tips" = "Omiin tapoihisi perustuvat vinkit, jotka Apple Intelligence kirjoittaa iPhonessasi.";
+"whats_new.v11.auto" = "Automaattiset ajomatkat: Emi voi huomata, kun olet kulkuneuvossa, ja tallentaa matkan.";
+"whats_new.v11.tips" = "Omiin tapoihisi perustuvat vinkit, jotka Apple Intelligence kirjoittaa iPhonessasi.";
 "review.title" = "Auta muita löytämään Emi";
 "review.body" = "Arvostelu App Storessa auttaa muita löytämään apin ja kertoo meille, mitä parantaa.";
 "review.cta" = "Kirjoita arvostelu";

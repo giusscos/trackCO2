@@ -372,7 +372,7 @@
 "weather.location.body" = "Tillad lokalitet for at få lokale vejr- og lufttips.";
 "weather.location.settings" = "Slå lokalitet til i Indstillinger for at få lokale vejr- og lufttips.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ undgået";
 "budget.cut10" = "10 % under dit skøn";
 "budget.cut20" = "20 % under dit skøn";
@@ -509,18 +509,18 @@
 "trip.stop" = "Afslut tur";
 "trip.vehicle.now" = "Hvis du kører, er det med…";
 "trip.vehicle.which" = "Hvilket køretøj var det? Emi husker ruten.";
-"whats_new.v20.name" = "Claud hedder nu Emi, og appen hedder Emi & CO2. Dine data og køb er, som de var.";
-"whats_new.v20.tracker" = "Live-ture: tryk Start, og se turens CO₂ på låseskærmen.";
-"whats_new.v20.data" = "Nye CO₂-værdier for dit land, med kilder du kan åbne. Tidligere poster beholder deres værdi.";
-"whats_new.v20.learn" = "Ét bedste skridt om ugen, et tjek af om det virkede, og lektioner på et minut.";
+"whats_new.v11.name" = "Claud hedder nu Emi, og appen hedder Emi & CO2. Dine data og køb er, som de var.";
+"whats_new.v11.tracker" = "Live-ture: tryk Start, og se turens CO₂ på låseskærmen.";
+"whats_new.v11.data" = "Nye CO₂-værdier for dit land, med kilder du kan åbne. Tidligere poster beholder deres værdi.";
+"whats_new.v11.learn" = "Ét bedste skridt om ugen, et tjek af om det virkede, og lektioner på et minut.";
 "Today" = "I dag";
 "Better" = "Bedre";
 "Worse" = "Værre";
 "No data" = "Ingen data";
 "Presets" = "Forvalg";
 "Emi" = "Emi";
-"whats_new.v20.auto" = "Automatiske køreture: Emi kan mærke, når du er i et køretøj, og registrere turen.";
-"whats_new.v20.tips" = "Personlige tips ud fra dine vaner, skrevet på din iPhone af Apple Intelligence.";
+"whats_new.v11.auto" = "Automatiske køreture: Emi kan mærke, når du er i et køretøj, og registrere turen.";
+"whats_new.v11.tips" = "Personlige tips ud fra dine vaner, skrevet på din iPhone af Apple Intelligence.";
 "review.title" = "Hjælp flere med at finde Emi";
 "review.body" = "En anmeldelse i App Store hjælper andre med at opdage appen og viser os, hvad vi kan forbedre.";
 "review.cta" = "Skriv en anmeldelse";

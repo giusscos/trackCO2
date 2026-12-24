@@ -338,7 +338,7 @@
 "weather.location.body" = "Erlaube den Standort für lokale Wetter- und Lufttipps.";
 "weather.location.settings" = "Aktiviere den Standort in den Einstellungen für lokale Wetter- und Lufttipps.";
 
-// MARK: - 2.0
+// MARK: - 1.1
 "amount.avoided" = "%@ vermieden";
 "budget.cut10" = "10 % unter deiner Schätzung";
 "budget.cut20" = "20 % unter deiner Schätzung";
@@ -475,10 +475,10 @@
 "trip.stop" = "Fahrt beenden";
 "trip.vehicle.now" = "Falls du fährst, dann mit…";
 "trip.vehicle.which" = "Welches Fahrzeug war es? Emi merkt sich die Strecke.";
-"whats_new.v20.name" = "Claud heißt jetzt Emi und die App Emi & CO2. Deine Daten und Käufe bleiben, wie sie waren.";
-"whats_new.v20.tracker" = "Live-Fahrten: Tippe auf Start und sieh das CO₂ deines Wegs auf dem Sperrbildschirm.";
-"whats_new.v20.data" = "Neue CO₂-Werte für dein Land, mit Quellen zum Öffnen. Frühere Einträge behalten ihren Wert.";
-"whats_new.v20.learn" = "Jede Woche ein bester Schritt, eine Prüfung, ob er gewirkt hat, und Lektionen von einer Minute.";
+"whats_new.v11.name" = "Claud heißt jetzt Emi und die App Emi & CO2. Deine Daten und Käufe bleiben, wie sie waren.";
+"whats_new.v11.tracker" = "Live-Fahrten: Tippe auf Start und sieh das CO₂ deines Wegs auf dem Sperrbildschirm.";
+"whats_new.v11.data" = "Neue CO₂-Werte für dein Land, mit Quellen zum Öffnen. Frühere Einträge behalten ihren Wert.";
+"whats_new.v11.learn" = "Jede Woche ein bester Schritt, eine Prüfung, ob er gewirkt hat, und Lektionen von einer Minute.";
 "Today" = "Heute";
 "Better" = "Besser";
 "Worse" = "Schlechter";
@@ -509,8 +509,8 @@
 "Milestone Reached! 🎉" = "Meilenstein erreicht! 🎉";
 "Enable daily reminder" = "Tägliche Erinnerung aktivieren";
 "Turn off reminders" = "Erinnerungen deaktivieren";
-"whats_new.v20.auto" = "Automatische Fahrten: Emi kann erkennen, wenn du in einem Fahrzeug sitzt, und die Fahrt aufzeichnen.";
-"whats_new.v20.tips" = "Persönliche Tipps zu deinen Gewohnheiten, von Apple Intelligence auf deinem iPhone geschrieben.";
+"whats_new.v11.auto" = "Automatische Fahrten: Emi kann erkennen, wenn du in einem Fahrzeug sitzt, und die Fahrt aufzeichnen.";
+"whats_new.v11.tips" = "Persönliche Tipps zu deinen Gewohnheiten, von Apple Intelligence auf deinem iPhone geschrieben.";
 "review.title" = "Hilf anderen, Emi zu finden";
 "review.body" = "Eine Rezension im App Store hilft anderen, die App zu entdecken, und zeigt uns, was wir verbessern können.";
 "review.cta" = "Rezension schreiben";
