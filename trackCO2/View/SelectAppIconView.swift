@@ -20,7 +20,7 @@ struct SelectAppIconView: View {
     @Binding var selectedIcon: String
 
     let appIconOptions: [AppIconOption] = [
-        AppIconOption(imageName: "claud", iconName: nil, displayName: "Claud"),
+        AppIconOption(imageName: "claud", iconName: nil, displayName: "Emi"),
         AppIconOption(imageName: "world", iconName: "AppIconWorld", displayName: "World"),
         AppIconOption(imageName: "tree", iconName: "AppIconTree", displayName: "Tree")
     ]
@@ -33,14 +33,15 @@ struct SelectAppIconView: View {
                         Image(option.imageName)
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 60, height: 60)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .frame(width: 72, height: 72)
+                            .clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
                         
                         Text(option.displayName)
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                         
                         if selectedIcon == option.imageName {
-                            Image(systemName: "checkmark")
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.title2)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
                         }
                     }

@@ -18,6 +18,7 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(Store.self) private var store
     @State private var showWhatsNew = false
+    @State private var showReviewInvite = false
     @State private var didCheckExistingSubscription = false
     @State private var selectedTab: AppTab = .home
     /// Bumped by `claud://log` so Home opens the log-activity sheet.
@@ -30,6 +31,18 @@ struct ContentView: View {
     }
 
     var body: some View {
+        #if DEBUG
+        if let screen = UserDefaults.standard.string(forKey: "screen") {
+            DebugScreen(name: screen)
+        } else {
+            main
+        }
+        #else
+        main
+        #endif
+    }
+
+    private var main: some View {
         content
             .onOpenURL { url in
                 pendingLink = DeepLink(url: url)
@@ -64,9 +77,7 @@ struct ContentView: View {
                     }
                     .tag(AppTab.home)
 
-                PremiumGate(feature: .trips, presentation: .tab) {
-                    TripsView()
-                }
+                LiveTripsView()
                     .tabItem {
                         Label("Trips", systemImage: "map.fill")
                     }
@@ -90,9 +101,11 @@ struct ContentView: View {
             }
             .fullScreenCover(isPresented: $showWhatsNew, onDismiss: {
                 lastSeenVersion = currentVersion
+                showReviewInvite = true
             }) {
                 WhatsNewView()
             }
+            .sheet(isPresented: $showReviewInvite) { ReviewInviteView() }
             .onChange(of: hasCompletedOnboarding) { _, completed in
                 guard completed else { return }
                 checkWhatsNew()

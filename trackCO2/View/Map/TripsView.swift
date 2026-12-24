@@ -20,6 +20,17 @@ struct RouteOption: Identifiable {
     let polyline: MKPolyline?
 
     var co2Impact: Double { distance * activity.co2Emission }
+
+    /// Whether someone would really travel this way. A 100-hour walk is not useful advice.
+    static func isRealistic(_ type: ActivityEmissionType, km: Double, hasRoad: Bool) -> Bool {
+        switch type {
+        case .walking: return km <= 10
+        case .biking: return km <= 40
+        case .airplane: return km >= 300
+        case .boat: return !hasRoad
+        default: return true
+        }
+    }
 }
 
 // MARK: - Map pick target
@@ -33,7 +44,9 @@ enum MapPickTarget: Hashable {
 
 struct TripsView: View {
     @Environment(\.modelContext) var modelContext
+    @Environment(Store.self) private var store
     @Query var activities: [Activity]
+    @State private var showPaywall = false
 
     var vehicleActivities: [Activity] {
         activities.filter { $0.quantityUnit == .km }
@@ -147,6 +160,7 @@ struct TripsView: View {
             routeOptionsSection
                 .padding(.vertical, 10)
         }
+        .background(Color(.systemGroupedBackground))
         .animation(.spring(duration: 0.35), value: hasRoute)
         .animation(.spring(duration: 0.3), value: isCalculating)
         .animation(.spring(duration: 0.3), value: routeOptions.count)
@@ -186,6 +200,16 @@ struct TripsView: View {
         }
         .onAppear {
             handleLocationAccess()
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(
+                highlighted: .trips,
+                onPurchaseComplete: {
+                    showPaywall = false
+                    recalculateIfPossible()
+                },
+                onClose: { showPaywall = false }
+            )
         }
         .alert("Location Access Needed", isPresented: $showLocationDeniedAlert) {
             Button("Open Settings") {
@@ -235,9 +259,10 @@ struct TripsView: View {
     private var routeInfoCard: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(selectedOption?.distance ?? 0, specifier: "%.1f") km")
-                    .font(.headline)
-                    .fontWeight(.bold)
+                Text(DistanceFormat.string(km: selectedOption?.distance ?? 0))
+                    .font(.emi(.title2))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 if let time = selectedOption?.time, time > 0 {
                     Text(formatTime(time))
                         .font(.caption)
@@ -250,9 +275,10 @@ struct TripsView: View {
             VStack(alignment: .trailing, spacing: 2) {
                 let impact = selectedOption?.co2Impact ?? 0
                 Text("\(abs(impact), specifier: "%.2f") kg")
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundStyle(impact <= 0 ? .green : .red)
+                    .font(.emi(.title2))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .foregroundStyle(impact <= 0 ? .green : .orange)
                 Text(impact <= 0 ? "CO₂ saved" : "CO₂ emitted")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -261,7 +287,7 @@ struct TripsView: View {
             HStack(spacing: 8) {
                 Button(action: openInAppleMaps) {
                     Image(systemName: "map.fill")
-                        .frame(width: 36, height: 36)
+                        .frame(width: 40, height: 40)
                         .background(.blue.opacity(0.15))
                         .foregroundStyle(.blue)
                         .clipShape(Circle())
@@ -270,7 +296,7 @@ struct TripsView: View {
 
                 Button(action: resetTrip) {
                     Image(systemName: "xmark")
-                        .frame(width: 36, height: 36)
+                        .frame(width: 40, height: 40)
                         .background(.secondary.opacity(0.15))
                         .clipShape(Circle())
                 }
@@ -278,7 +304,7 @@ struct TripsView: View {
 
                 Button(action: saveTrip) {
                     Image(systemName: "checkmark")
-                        .frame(width: 36, height: 36)
+                        .frame(width: 40, height: 40)
                         .background(Color.accentColor)
                         .foregroundStyle(.white)
                         .clipShape(Circle())
@@ -289,8 +315,7 @@ struct TripsView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
     }
 
     @ViewBuilder
@@ -417,6 +442,11 @@ struct TripsView: View {
 
     private func calculateAllRoutes(to destination: CLLocation) {
         guard let origin = effectiveOrigin else { return }
+        guard store.hasPaid || FreeComparisons.remaining > 0 else {
+            resetRouteState()
+            showPaywall = true
+            return
+        }
         guard CLLocationCoordinate2DIsValid(origin.coordinate),
               CLLocationCoordinate2DIsValid(destination.coordinate) else { return }
 
@@ -471,7 +501,11 @@ struct TripsView: View {
                         let d = route.distance / 1000.0
                         let t = route.expectedTravelTime
                         let poly = route.polyline
-                        typeActivities.forEach { collected.append(RouteOption(activity: $0, distance: d, time: t, polyline: poly)) }
+                        typeActivities.forEach {
+                            // Bikes reuse the walking route, at about 15 km/h.
+                            let time = $0.type == .biking ? d / 15 * 3600 : t
+                            collected.append(RouteOption(activity: $0, distance: d, time: time, polyline: poly))
+                        }
                     } else {
                         typeActivities.forEach { collected.append(RouteOption(activity: $0, distance: straightLine, time: 0, polyline: nil)) }
                     }
@@ -484,10 +518,13 @@ struct TripsView: View {
 
     private func finalize(_ options: [RouteOption], requestID: UUID) {
         guard requestID == routeRequestID else { return }
-        let sorted = options.sorted { $0.co2Impact < $1.co2Impact }
+        let hasRoad = options.contains { $0.polyline != nil }
+        let realistic = options.filter { RouteOption.isRealistic($0.activity.type, km: $0.distance, hasRoad: hasRoad) }
+        let sorted = (realistic.isEmpty ? options : realistic).sorted { $0.co2Impact < $1.co2Impact }
         Task { @MainActor in
             guard requestID == self.routeRequestID else { return }
             MapPickDestinationTip().invalidate(reason: .actionPerformed)
+            if !store.hasPaid { FreeComparisons.use() }
             routeOptions = sorted
             isCalculating = false
             selectOption(sorted.first)
@@ -606,7 +643,7 @@ struct RouteOptionCard: View {
                     if isGreenest {
                         Image(systemName: "leaf.fill")
                             .font(.caption2)
-                            .foregroundStyle(isSelected ? .white.opacity(0.85) : .green)
+                            .foregroundStyle(isSelected ? Color(.systemBackground).opacity(0.85) : .green)
                     }
                 }
 
@@ -615,22 +652,22 @@ struct RouteOptionCard: View {
                     .fontWeight(.semibold)
                     .lineLimit(1)
 
-                Text("\(option.distance, specifier: "%.1f") km")
+                Text(verbatim: DistanceFormat.string(km: option.distance))
                     .font(.subheadline)
                     .fontWeight(.bold)
 
                 Text(option.time > 0 ? formatTime(option.time) : " ")
                     .font(.caption2)
-                    .foregroundStyle(isSelected ? .white.opacity(0.7) : .secondary)
+                    .foregroundStyle(isSelected ? Color(.systemBackground).opacity(0.7) : .secondary)
                     .opacity(option.time > 0 ? 1 : 0)
 
                 co2Badge
             }
             .padding(12)
             .frame(width: Self.cardWidth, alignment: .leading)
-            .background(isSelected ? Color.accentColor : Color.secondary.opacity(0.12))
-            .foregroundStyle(isSelected ? .white : .primary)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .background(isSelected ? Color.accentColor : Color(.secondarySystemGroupedBackground))
+            .foregroundStyle(isSelected ? Color(.systemBackground) : .primary)
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.borderless)
     }
@@ -646,11 +683,11 @@ struct RouteOptionCard: View {
                 .font(.caption2)
                 .fontWeight(.semibold)
         }
-        .foregroundStyle(isSelected ? .white.opacity(0.9) : (isNeutral ? .green : .red))
+        .foregroundStyle(isSelected ? Color(.systemBackground).opacity(0.9) : (isNeutral ? .green : .red))
         .padding(.horizontal, 6)
         .padding(.vertical, 3)
         .background(
-            (isSelected ? Color.white : (isNeutral ? Color.green : Color.red)).opacity(0.15)
+            (isSelected ? Color(.systemBackground) : (isNeutral ? Color.green : Color.red)).opacity(0.15)
         )
         .clipShape(Capsule())
     }
@@ -961,8 +998,7 @@ struct TripSearchSheet: View {
         guard let userCoord = userLocation else { return nil }
         let userCL = CLLocation(latitude: userCoord.latitude, longitude: userCoord.longitude)
         let destCL = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        let km = userCL.distance(from: destCL) / 1000.0
-        return km < 1 ? String(format: "%.0f m", km * 1000) : String(format: "%.1f km", km)
+        return DistanceFormat.string(km: userCL.distance(from: destCL) / 1000)
     }
 
     // MARK: - Actions

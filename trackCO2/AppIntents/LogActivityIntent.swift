@@ -69,8 +69,7 @@ struct LogActivityIntent: AppIntent {
     var quantity: Double
 
     func perform() async throws -> some ProvidesDialog {
-        let schema = Schema([Activity.self, FavoritePlace.self])
-        let container = try ModelContainer(for: schema)
+        let container = AppDatabase.container
         let logger = ActivityLogger(modelContainer: container)
 
         do {

@@ -1,0 +1,559 @@
+/* Localizable.strings - Emi & CO2 (Finnish) */
+
+// MARK: - Tab Bar
+"Home" = "Koti";
+"Trips" = "Matkat";
+"Activities" = "Toiminnot";
+
+// MARK: - SummaryView
+"Summary" = "Yhteenveto";
+"Add" = "Lisää";
+"Add activity" = "Lisää toiminto";
+"Add default activities" = "Lisää oletustoiminnot";
+"App Icon" = "Apin kuvake";
+"Manage subscription" = "Hallitse tilausta";
+"Terms of Service" = "Käyttöehdot";
+"Privacy Policy" = "Tietosuojakäytäntö";
+"Add yesterday's walking distance?" = "Lisätäänkö eilinen kävelymatka?";
+"Cancel" = "Kumoa";
+"More" = "Lisää";
+
+// MARK: - Activity CRUD
+"Create Activity" = "Luo toiminto";
+"Activity type" = "Toiminnon tyyppi";
+"Type" = "Tyyppi";
+"Name" = "Nimi";
+"Description" = "Kuvaus";
+"Info" = "Tiedot";
+"CO2 unit" = "CO2-yksikkö";
+"CO2e that is equivalent to CO2eq" = "CO2e on sama kuin CO2eq";
+"CO2 amount" = "CO2-määrä";
+"Minus" = "Miinus";
+"Plus" = "Plus";
+"Amount" = "Määrä";
+"Save" = "Tallenna";
+"Delete activity" = "Poista toiminto";
+"Are you sure you want to delete this activity?" = "Haluatko varmasti poistaa tämän toiminnon?";
+"Delete" = "Poista";
+"Edit" = "Muokkaa";
+"Persist" = "Tallenna";
+"Select Activities" = "Valitse toiminnot";
+
+// MARK: - Events
+"Reference" = "Viitearvo";
+"Actual" = "Toteutunut";
+"Add event" = "Lisää kirjaus";
+
+// MARK: - Map & Trips
+"Select type" = "Valitse tyyppi";
+"Close" = "Sulje";
+"Search for a destination" = "Etsi määränpäätä";
+"Search destination" = "Etsi määränpää";
+"Selected" = "Valittu";
+"Save Trip" = "Tallenna matka";
+"Calculating routes…" = "Lasketaan reittejä…";
+"CO₂ saved" = "CO₂ vältetty";
+"CO₂ emitted" = "CO₂-päästöt";
+"Pinned" = "Kiinnitetyt";
+"Frequent" = "Usein käytetyt";
+"Nearby" = "Lähellä";
+"No nearby places found" = "Lähistöltä ei löytynyt paikkoja";
+"Unpin" = "Irrota";
+"Pin" = "Kiinnitä";
+"Place" = "Paikka";
+"From" = "Mistä";
+"To" = "Mihin";
+"Current Location" = "Nykyinen sijainti";
+"Choose destination" = "Valitse määränpää";
+"Search" = "Etsi";
+"Pick on Map" = "Valitse kartalta";
+"Tap the map to set your start" = "Valitse lähtöpaikka napauttamalla karttaa";
+"Start" = "Lähtö";
+
+// MARK: - Summary Widgets
+"This week CO2" = "Viikon CO2";
+"Navigate to" = "Siirry";
+"No data for this week." = "Ei tietoja tältä viikolta.";
+"Compensation" = "Vältetty";
+"Consumption" = "Päästöt";
+"Most used" = "Eniten käytetyt";
+"Step Count" = "Askelmäärä";
+"Step Distance" = "Kävelymatka";
+"Tips" = "Vinkit";
+"Trends" = "Trendit";
+"No activity data yet" = "Ei vielä toimintotietoja";
+"Start logging activities to see your weekly trends" = "Kirjaa toimintoja nähdäksesi viikkotrendit";
+"Start tracking your activities to get personalized tips!" = "Kirjaa toimintojasi, niin saat omia vinkkejä!";
+
+// MARK: - Detail Views
+"All Events" = "Kaikki kirjaukset";
+"Compensation Events" = "Vältetty CO₂";
+"Consumption Events" = "CO₂-päästöt";
+"Most Used Activities" = "Käytetyimmät toiminnot";
+"Range" = "Aikaväli";
+"All" = "Kaikki";
+"Day" = "Päivä";
+"Week" = "Viikko";
+"Month" = "Kuukausi";
+"Year" = "Vuosi";
+"No data for this range." = "Ei tietoja tältä ajalta.";
+"Unknown Activity" = "Tuntematon toiminto";
+"No Activity Data" = "Ei toimintotietoja";
+"You need at least 5 days of activity data to see trends" = "Trendeihin tarvitaan vähintään 5 päivän tiedot";
+"Weekly Trends" = "Viikkotrendit";
+"Weekly Summary" = "Viikon yhteenveto";
+"Saved" = "Vältetty";
+"Emitted" = "Päästöt";
+"Total Emitted" = "Päästöt yhteensä";
+"Total Saved" = "Vältetty yhteensä";
+"Sorted by CO₂ impact (highest to lowest)" = "Järjestetty CO₂-vaikutuksen mukaan (suurin ensin)";
+"No activities found. Start tracking your activities to get personalized tips!" = "Ei toimintoja. Aloita kirjaaminen, niin saat omia vinkkejä!";
+"Used %lld times" = "Käytetty %lld kertaa";
+"Used %lld time" = "Käytetty %lld kerran";
+"this week" = "tällä viikolla";
+
+// MARK: - Mascot
+"Thriving" = "Kukoistaa";
+"Good" = "Hyvä";
+"Neutral" = "Neutraali";
+"Tired" = "Väsynyt";
+"Sick" = "Sairas";
+"I feel amazing!\nKeep saving the planet! 🌱" = "Oloni on mahtava!\nJatka samaan malliin! 🌱";
+"I'm doing well!\nNice CO₂ tracking this week!" = "Voin hyvin!\nHienoa kirjaamista tällä viikolla!";
+"I'm okay…\nTry to offset a bit more?" = "Ihan ok…\nYksi automatka vähemmän?";
+"Feeling tired…\nMore green choices, please!" = "Väsyttää…\nLisää vihreitä valintoja, kiitos!";
+"I'm not well…\nToo much CO₂ this week!" = "En voi hyvin…\nLiikaa CO₂:ta tällä viikolla!";
+"Hey, I'm peckish!\nGive me a green snack! 🌿" = "Hei, on vähän nälkä!\nAnna vihreä välipala! 🌿";
+"My tummy's rumbling!\nMore compensation, please! 🍃" = "Vatsani kurnii!\nKävely tekisi hyvää! 🍃";
+"I'M STARVING!\nWay too much CO₂! 😰" = "KUOLEN NÄLKÄÄN!\nAivan liikaa CO₂:ta! 😰";
+"% health" = "% terveys";
+
+// MARK: - TipKit
+"Change the Multiplier" = "Vaihda kerrointa";
+"Long-press + or - to select a different step size." = "Valitse toinen askelväli painamalla pitkään + tai -.";
+"Pick a Destination" = "Valitse määränpää";
+"Search to set From and To, or tap the map to choose a destination. From defaults to your current location." = "Hae lähtö ja määränpää tai valitse määränpää napauttamalla karttaa. Lähtö on oletuksena nykyinen sijaintisi.";
+"Compare Transport Modes" = "Vertaa kulkutapoja";
+"Swipe through the cards to compare CO₂ impact. The greenest route is always shown first." = "Vertaa CO₂:ta pyyhkäisemällä kortteja. Vähäpäästöisin reitti on aina ensimmäisenä.";
+"Log Your Trip" = "Kirjaa matkasi";
+"Tap the checkmark to save this trip and record its CO₂ emissions to your activity log." = "Tallenna matka ja sen CO₂-päästöt napauttamalla valintamerkkiä.";
+
+// MARK: - Paywall
+"Terms of use" = "Käyttöehdot";
+"and" = "ja";
+
+// MARK: - Onboarding
+"Get Started" = "Aloita";
+"Next" = "Seuraava";
+"Location Access Needed" = "Sijainti tarvitaan";
+"Open Settings" = "Avaa Asetukset";
+"Not Now" = "Ei nyt";
+"Allow location access in Settings to see your position on the map and find nearby places." = "Salli sijainti Asetuksissa, niin näet paikkasi kartalla ja löydät lähipaikkoja.";
+"Continue" = "Jatka";
+"Skip" = "Ohita";
+"Maybe Later" = "Ehkä myöhemmin";
+
+// MARK: - Weather
+"Great time to walk!" = "Hyvä hetki kävellä!";
+"Skies are clear. Skip the car and log some green steps." = "Taivas on kirkas. Jätä auto ja lähde kävelylle.";
+"Walking is possible" = "Kävely onnistuu";
+"Conditions are okay but not ideal. A short walk still counts." = "Olosuhteet ovat kohtalaiset. Lyhytkin kävely lasketaan.";
+"Poor conditions outside" = "Huonot olosuhteet ulkona";
+"Air quality or weather makes outdoor activity inadvisable. Consider public transport." = "Ilmanlaatu tai sää ei suosi ulkoilua. Harkitse joukkoliikennettä.";
+"Sky is clear!\nPerfect day to walk. 🌤️" = "Taivas on kirkas!\nTäydellinen kävelypäivä. 🌤️";
+"A bit cloudy…\nA short walk still counts! 🚶" = "Vähän pilvistä…\nLyhytkin kävely lasketaan! 🚶";
+"Stay safe!\nPoor air today. 🏠" = "Pidä huolta itsestäsi!\nIlma on tänään huono. 🏠";
+"Weather Forecast" = "Sääennuste";
+"Other data sources" = "Muut tietolähteet";
+"Opens Apple Weather legal attribution" = "Avaa Apple Sään oikeudelliset tiedot";
+"Great day to walk or cycle" = "Hyvä päivä kävellä tai pyöräillä";
+"Walking possible" = "Kävely onnistuu";
+"Stay indoors" = "Pysy sisällä";
+"Checking conditions…" = "Tarkistetaan olosuhteita…";
+"If driving is unavoidable, this is a better day for it." = "Jos on pakko ajaa, tämä on siihen parempi päivä.";
+"It's hot — wear a hat, use sun protection, and avoid walking at midday." = "On kuuma. Käytä hattua ja aurinkovoidetta ja vältä keskipäivää.";
+"It's cold — dress in layers, cover your hands and head, and warm up before longer walks." = "On kylmä. Pukeudu kerroksittain, suojaa kädet ja pää ja lämmittele ennen pitkiä kävelyjä.";
+
+// MARK: - App Icon
+"Select Icon" = "Valitse kuvake";
+
+// MARK: - Smart Tips
+"tip.title.high_impact_emitter" = "Suurin lähde";
+"tip.title.trend" = "Trendi";
+"tip.title.substitution" = "Parempi vaihtoehto";
+"tip.title.food_swap" = "Ruokavaihto";
+"tip.title.streak" = "Putki";
+"tip.title.milestone" = "Virstanpylväs";
+"tip.title.inactivity" = "Muistutus";
+"tip.title.fallback" = "Aloita";
+"tip.high_impact_emitter" = "%1$@ %2$@ on suurin lähteesi: %3$.0f kg CO₂ tässä kuussa. Se on %4$.0f%% kaikista päästöistäsi.";
+"tip.trend_increase" = "%1$@ %2$@: %3$.0f%% enemmän kuin viime viikolla (+%4$.1f kg CO₂). Kokeile yhtä autotonta päivää.";
+"tip.substitution" = "%1$@ %2$@: %3$.0f km tällä viikolla. Kun vaihdat %4$d matkaa vaihtoehtoon %5$@ %6$@, säästät noin %7$.1f kg CO₂ (%8$.0f%% vähemmän kilometriä kohti).";
+"tip.food_swap" = "%1$@ %2$@: erittäin suuri jalanjälki (%3$.0f kg CO₂/kg). Yksi kasvisateria %4$@ viikossa säästää noin %5$.1f kg CO₂ kuukaudessa.";
+"tip.streak" = "%1$@ %2$@: %3$d päivää putkeen! Vältit %4$.2f kg CO₂, saman verran kuin %5$.0f km autolla.";
+"tip.milestone" = "Olet välttänyt yhteensä %1$.0f kg CO₂. Se on kuin jättäisi ajamatta %2$.0f km.";
+"tip.inactivity" = "Et ole kirjannut: %1$@ %2$@ %3$d päivään. %4$.0f km kävellen ajamisen sijaan välttää %5$.0f g CO₂.";
+
+// MARK: - Default Activities
+"Car Travel" = "Autoilu";
+"Airplane Flight" = "Lento";
+"Boat Trip" = "Laivamatka";
+"Motorcycle Ride" = "Moottoripyöräily";
+"Bus Travel" = "Bussimatka";
+"Train Travel" = "Junamatka";
+"Beef Consumption" = "Naudanliha";
+"Chicken Consumption" = "Kana";
+"Vegetable Consumption" = "Vihannekset";
+"Rice Consumption" = "Riisi";
+"Dairy Consumption" = "Maitotuotteet";
+"Electricity Usage" = "Sähkönkulutus";
+"Walking" = "Kävely";
+"Biking" = "Pyöräily";
+"Tree Planting" = "Puiden istutus";
+"Recycling" = "Kierrätys";
+
+// MARK: - What's New
+"whats_new.title" = "Uutta";
+"whats_new.cta" = "Jatka";
+
+// MARK: - New Activity Types
+"Natural Gas Usage" = "Maakaasun kulutus";
+"Streaming" = "Suoratoisto";
+"Solar Energy" = "Aurinkoenergia";
+"Clothing Purchase" = "Vaateostos";
+
+// MARK: - Budget Widget
+"Budget" = "Budjetti";
+"CO₂ Budget" = "CO₂-budjetti";
+"Weekly limit" = "Viikkoraja";
+"Over budget this week" = "Budjetti ylittyi tällä viikolla";
+
+// MARK: - Streak Widget
+"Streak" = "Putki";
+"Log today to start a streak!" = "Kirjaa tänään ja aloita putki!";
+"Good start — keep it going!" = "Hyvä alku, jatka samaan malliin!";
+"Building momentum!" = "Vauhti kasvaa!";
+"One full week — amazing!" = "Kokonainen viikko, mahtavaa!";
+"Incredible consistency!" = "Uskomatonta sinnikkyyttä!";
+
+// MARK: - Activity Calendar
+"Activity Calendar" = "Toimintokalenteri";
+"Monthly Summary" = "Kuukauden yhteenveto";
+"Days logged" = "Kirjatut päivät";
+"Avg/day" = "Keskim./pv";
+
+// MARK: - Share
+"Share my stats" = "Jaa lukuni";
+"My CO₂ Footprint" = "CO₂-jalanjälkeni";
+
+// MARK: - Notifications
+"Log Your Activities" = "Kirjaa toimintosi";
+"Don't forget to record today's CO₂ activities! 🌍" = "Muista kirjata päivän CO₂! 🌍";
+"Milestone Reached! 🎉" = "Virstanpylväs saavutettu! 🎉";
+"Enable daily reminder" = "Ota päivittäinen muistutus käyttöön";
+"Turn off reminders" = "Poista muistutukset käytöstä";
+
+// MARK: - Customize Home Order
+"Customize Home" = "Muokkaa kotinäkymää";
+"Weather" = "Sää";
+"Steps & Distance" = "Askeleet ja matka";
+"Compensation & Consumption" = "Vältetty ja päästöt";
+"Budget & Streak" = "Budjetti ja putki";
+"Most used & Tips" = "Käytetyimmät ja vinkit";
+"Drag to change the order of sections on the Home screen." = "Muuta kotinäkymän osien järjestystä vetämällä.";
+"Reset" = "Nollaa";
+"Done" = "Valmis";
+
+// MARK: - Emi+ (freemium)
+"premium.cta" = "Avaa Emi+:lla";
+"premium.footnote" = "Kirjaaminen, CO₂-yhteenveto, putket ja muistutukset ovat aina ilmaisia.";
+"premium.banner.title" = "Enemmän irti Emi+:lla";
+"premium.banner.message" = "Reittisuunnittelu, vinkit, trendit ja koko historia. Vuositilauksessa ilmainen kokeilu.";
+"premium.menu.upgrade" = "Päivitä Emi+:aan";
+"paywall.title" = "Avaa Emi+";
+"paywall.subtitle" = "Suunnittele vähäpäästöisempiä matkoja, saa parempia vinkkejä ja näe koko historiasi.";
+"premium.trips.title" = "Suunnittele vähäpäästöisiä matkoja";
+"premium.trips.message" = "Vertaa kävelyä, pyöräilyä, joukkoliikennettä ja autoa reittien CO₂:n kanssa ja kirjaa matka yhdellä napautuksella.";
+"premium.tips.title" = "Vinkkejä omista tiedoistasi";
+"premium.tips.message" = "Omat ehdotuksesi oikeine CO₂-kiloineen kirjaustesi perusteella.";
+"premium.trends.title" = "Näe trendisi";
+"premium.trends.message" = "Seuraa tapojesi muutosta viikoittain ja löydä suurimmat lähteesi.";
+"premium.weather.title" = "Kävele, kun se kannattaa";
+"premium.weather.message" = "Näe koko ennuste ja ilmanlaatu ja suunnittele autottomat päivät.";
+"premium.calendar.title" = "Koko historiasi";
+"premium.calendar.message" = "Selaa jokaista kirjattua päivää värikoodatussa kalenterissa kuukausiyhteenvetoineen.";
+"premium.customActivities.title" = "Seuraa mitä vain";
+"premium.customActivities.message" = "Luo omia toimintoja omilla CO₂-arvoillasi.";
+"premium.appIcons.title" = "Tee Emistä omasi";
+"premium.appIcons.message" = "Valitse toinen apin kuvake Koti-valikkoon.";
+"premium.customizeHome.title" = "Kotinäkymä omalla tavallasi";
+"premium.customizeHome.message" = "Järjestä osat niin, että tärkeimmät tulevat ensin.";
+"Not now" = "Ei nyt";
+"Claud+" = "Emi+";
+
+// MARK: - Emi+ paywall
+"paywall.feature.trips" = "Reittisuunnittelu";
+"paywall.feature.trips.detail" = "Aina vähäpäästöisin reitti";
+"paywall.feature.tips" = "Vinkit";
+"paywall.feature.tips.detail" = "Oikeita CO₂-kilosäästöjä";
+"paywall.feature.trends" = "Trendit";
+"paywall.feature.trends.detail" = "Edistyminen viikko viikolta";
+"paywall.feature.weather" = "Sää ja ilma";
+"paywall.feature.weather.detail" = "Suunnittele autottomat päivät";
+"paywall.feature.calendar" = "Koko historia";
+"paywall.feature.calendar.detail" = "Värikoodattu kalenteri";
+"paywall.feature.customActivities" = "Omat toiminnot";
+"paywall.feature.customActivities.detail" = "Omat CO₂-arvot";
+"paywall.feature.appIcons" = "Apin kuvakkeet";
+"paywall.feature.appIcons.detail" = "Vaihtoehtoiset kuvakkeet";
+"paywall.feature.customizeHome" = "Oma kotinäkymä";
+"paywall.feature.customizeHome.detail" = "Osat haluamassasi järjestyksessä";
+"paywall.period.oneDay" = "1 päivä";
+"paywall.period.days" = "%d päivää";
+"paywall.period.oneMonth" = "1 kuukausi";
+"paywall.period.months" = "%d kuukautta";
+"paywall.period.oneYear" = "1 vuosi";
+"paywall.period.years" = "%d vuotta";
+"paywall.price.perYear" = "%@/v";
+"paywall.price.perMonth" = "%@/kk";
+"paywall.price.perWeek" = "%@/vk";
+"paywall.badge.trial" = "%@ ilmaiseksi";
+"paywall.badge.bestValue" = "PARAS HINTA";
+"paywall.plan.yearly" = "Vuosi";
+"paywall.plan.monthly" = "Kuukausi";
+"paywall.plan.lifetime" = "Elinikäinen";
+"paywall.plan.yearly.savings" = "%1$@/kk · säästä %2$d%%";
+"paywall.plan.billedYearly" = "Laskutus vuosittain";
+"paywall.plan.billedMonthly" = "Laskutus kuukausittain";
+"paywall.plan.oneTime" = "Kertaostos";
+"paywall.cta.trial" = "Kokeile %@ ilmaiseksi";
+"paywall.cta.unlock" = "Avaa Emi+";
+"paywall.disclosure.lifetime" = "Kertaostos. Sinun ikuisesti.";
+"paywall.disclosure.trial" = "%1$@ ilmaiseksi, sitten %2$@. Peru milloin vain.";
+"paywall.disclosure.subscription" = "%@. Peru milloin vain.";
+"paywall.error.purchase" = "Ostoa ei voitu suorittaa. Yritä uudelleen.";
+"paywall.restore" = "Palauta ostokset";
+"paywall.restore.none" = "Tältä Apple-tililtä ei löytynyt aiempia ostoksia.";
+"paywall.continueFree" = "Jatka ilmaiseksi";
+"paywall.autoRenew" = "Tilaukset uusiutuvat automaattisesti, ellei niitä peruta vähintään 24 tuntia ennen kauden loppua. Hallitse niitä Asetuksissa.";
+"paywall.welcome.title" = "Tervetuloa Emi+:aan";
+"paywall.welcome.message" = "Reittisuunnittelu, vinkit, trendit ja koko historiasi ovat sinun. Kiitos, että tuet Emiä!";
+"paywall.welcome.cta" = "Mennään";
+
+// MARK: - Onboarding v2
+"onboarding.back" = "Takaisin";
+"onboarding.welcome.bubble" = "Hei, olen Emi! 👋";
+"onboarding.welcome.body" = "Pieni pilvi, joka voi hyvin, kun päästät vähemmän. Laitetaan kaikki valmiiksi, siihen menee minuutti tai kaksi.";
+"onboarding.budget.title" = "Aseta viikkobudjetti";
+"onboarding.log.title" = "Kirjaa ensimmäinen toiminto";
+"onboarding.log.body" = "Valitse jotain tältä päivältä ja aloita putkesi.";
+"onboarding.log.bubble" = "Mitä teit tänään?";
+"onboarding.log.bubble.green" = "Hieno alku! Oloni on mahtava 🌱";
+"onboarding.log.bubble.emit" = "Kirjattu! Nyt tiedämme lähtötason 💪";
+"onboarding.log.walk" = "Kävelin 2 km";
+"onboarding.log.bike" = "Pyöräilin 5 km";
+"onboarding.log.recycle" = "Kierrätin 1 kg";
+"onboarding.log.bus" = "Bussilla 10 km";
+"onboarding.log.train" = "Junalla 20 km";
+"onboarding.log.car" = "Ajoin 10 km";
+"onboarding.log.saved" = "%@ kg CO₂ vältetty";
+"onboarding.log.emitted" = "+%@ kg CO₂";
+"onboarding.log.cta" = "Kirjaa";
+"onboarding.streak.title" = "Pidä putki yllä";
+"onboarding.streak.body" = "Pieni muistutus iltaisin, ja kävelysi kirjataan puolestasi.";
+"onboarding.streak.bubble" = "Putkesi 1. päivä! 🔥";
+"onboarding.streak.reminder.title" = "Päivittäinen muistutus";
+"onboarding.streak.reminder.body" = "Joka ilta, ettei päivä jää väliin";
+"onboarding.health.title" = "Apple Terveys";
+"onboarding.health.body" = "Kirjaa kävelyt automaattisesti askelistasi";
+"onboarding.permission.turnOn" = "Ota käyttöön";
+"health.menu.connect" = "Yhdistä Apple Terveys";
+"weather.location.title" = "Tiedä, milloin kannattaa kävellä";
+"weather.location.body" = "Salli sijainti, niin saat paikallisia sää- ja ilmavinkkejä.";
+"weather.location.settings" = "Ota sijainti käyttöön Asetuksissa, niin saat paikallisia sää- ja ilmavinkkejä.";
+
+// MARK: - 2.0
+"amount.avoided" = "%@ vältetty";
+"budget.cut10" = "10 % alle arviosi";
+"budget.cut20" = "20 % alle arviosi";
+"budget.cut30" = "30 % alle arviosi";
+"budget.footer" = "Perustuu matkoihin, ruokaan ja kotiin. Tavarat ja palvelut eivät ole mukana, koska niitä ei voi kirjata päivittäin.";
+"budget.remaining" = "%@ kg jäljellä";
+"country.eu" = "Euroopan unioni";
+"day.farOver" = "Selvästi yli budjetin";
+"day.near" = "Lähellä budjettia";
+"day.over" = "Yli budjetin";
+"day.under" = "Alle budjetin";
+"day.wellUnder" = "Selvästi alle budjetin";
+"estimate.car" = "Auto";
+"estimate.flights" = "Lennot";
+"estimate.food" = "Ruoka";
+"estimate.goods" = "Tavarat ja palvelut";
+"estimate.home" = "Kodin energia";
+"footprint.note" = "Arvio vastaustesi perusteella, CO₂e. Maan keskiarvo sisältää vain CO₂:n, myös tuontitavarat.";
+"footprint.parts" = "Mistä se syntyy";
+"footprint.title" = "Vuosittainen jalanjälkeni";
+"footprint.you" = "Sinä";
+"insight.avoided" = "Verrattuna autoon tai verkkosähköön. Se ei koskaan kumoa päästöjäsi.";
+"insight.better" = "Sen sijaan %1$@: %2$@, eli %3$@ vähemmän.";
+"insight.custom" = "Oma arvosi.";
+"insight.equals" = "Yhtä paljon kuin %@ ajoa bensa-autolla.";
+"insight.estimate" = "Nyrkkisääntö, ei yksittäistä lähdettä.";
+"insight.source" = "Lähde: %@";
+"learn.section" = "Paras askel ja oppitunnit";
+"lesson.done" = "Selvä";
+"lesson.header" = "Minuutin oppitunti";
+"lesson.share.title" = "Jaa kyyti";
+"lesson.share.body" = "Keskiverto bensa-auto päästää noin 0,17 kg CO₂e kilometrillä, oli kyydissä kuinka monta tahansa. Kahdestaan kummankin osuus puolittuu.";
+"lesson.beef.title" = "Naudanliha on omassa sarjassaan";
+"lesson.beef.body" = "Kilo lihakarjan naudanlihaa aiheuttaa noin 99 kg CO₂e. Kilo kanaa noin 10 ja kilo herneitä noin 1.";
+"lesson.flight.title" = "Yksi lento, monta ajomatkaa";
+"lesson.flight.body" = "Lyhyt 3 000 km:n meno-paluulento aiheuttaa noin 450 kg CO₂e henkeä kohti. Se vastaa yli 2 600 km:n ajoa bensa-autolla.";
+"lesson.grid.title" = "Sama vedenkeitin, eri sähköverkko";
+"lesson.grid.body" = "Yksi kWh sähköä aiheuttaa Ruotsissa noin 35 g ja Puolassa noin 590 g CO₂e. Siksi Emi kysyy maatasi.";
+"lesson.heat.title" = "Yhdellä asteella on väliä";
+"lesson.heat.body" = "1 m³ maakaasua tuottaa poltettaessa noin 2 kg CO₂. Lämmityksen laskeminen 1 °C:lla säästää noin 7 % energiasta.";
+"lesson.walk.title" = "Nolla ei ole miinus";
+"lesson.walk.body" = "Kävely tai pyöräily ei poista CO₂:ta ilmasta. Se välttää auton päästöt, joten Emi näyttää sen erikseen eikä koskaan vähennä sitä.";
+"lesson.train.title" = "Viisinkertainen ero";
+"lesson.train.body" = "Juna päästää noin 35 g CO₂e henkilökilometriä kohti. Bensa-auto yhdellä matkustajalla noin 170 g, lähes viisi kertaa enemmän.";
+"lesson.cheese.title" = "Juustokin lasketaan";
+"lesson.cheese.body" = "Kilo juustoa aiheuttaa noin 24 kg CO₂e, enemmän kuin kilo sikaa tai kanaa. Litra maitoa noin 3 ja soijajuomaa noin 1.";
+"lesson.stream.title" = "Kaikki ei paina yhtä paljon";
+"lesson.stream.body" = "Tunti videon suoratoistoa aiheuttaa noin 36 g CO₂e, kuin ajaisi bensa-autolla noin 200 m. Matkat, ruoka ja lämmitys ovat parempi alku.";
+"lesson.trees.title" = "Puut tarvitsevat aikaa";
+"lesson.trees.body" = "Puu sitoo CO₂:ta hitaasti, vuosikymmenten ajan ja vain pystyssä ollessaan. Istuta monesta hyvästä syystä, mutta vähennä ensin päästöjä.";
+"milestone.body" = "Olet välttänyt yhteensä %@ CO₂. Jatka samaan malliin! 🌱";
+"onboarding.home.body" = "Ruoka ja lämmitys ovat useimmilla jalanjäljen suurimpia osia.";
+"onboarding.home.cta" = "Näytä jalanjälkeni";
+"onboarding.home.title" = "Mitä syöt?";
+"onboarding.result.title" = "Vuotesi hiilidioksidina";
+"onboarding.result.top" = "Suurin osuutesi: %@";
+"onboarding.travel.body" = "Maasi määrää sähkösi hiilidioksidin. Karkeat vastaukset riittävät.";
+"onboarding.travel.bubble" = "Missä asut ja miten liikut?";
+"onboarding.travel.title" = "Maasi ja matkasi";
+"onboarding.trip.bubble" = "Oletko lähdössä? Ota minut mukaan!";
+"onboarding.trip.bubble.on" = "Matkaan! Minä lasken.";
+"onboarding.welcome.title" = "Tässä on Emi!";
+"paywall.feature.report" = "Jalanjälkiraportti";
+"paywall.feature.report.detail" = "Kuusi kuukautta osa kerrallaan";
+"premium.report.message" = "Vertaa kuuden kuukauden liikennettä, ruokaa ja kotia, ja näe raskaimmat kirjaukset.";
+"premium.report.title" = "Näe, mistä CO₂-päästösi tulevat";
+"profile.car" = "Auto";
+"profile.car.diesel" = "Diesel";
+"profile.car.electric" = "Sähkö";
+"profile.car.none" = "Ei autoa";
+"profile.car.petrol" = "Bensiini";
+"profile.car.pluginHybrid" = "Ladattava hybridi";
+"profile.country" = "Maa";
+"profile.diet" = "Ruoka";
+"profile.diet.meatDaily" = "Lihaa lähes joka päivä";
+"profile.diet.meatSome" = "Vähän lihaa";
+"profile.diet.vegan" = "Vegaaninen";
+"profile.diet.vegetarian" = "Kasvisruoka";
+"profile.heating" = "Lämmitys";
+"profile.heating.district" = "Kaukolämpö";
+"profile.heating.electric" = "Sähkö";
+"profile.heating.gas" = "Maakaasu";
+"profile.heating.heatPump" = "Lämpöpumppu";
+"profile.heating.oil" = "Öljy";
+"profile.heating.wood" = "Puu";
+"profile.kmPerWeek" = "Ajoa viikossa";
+"profile.liters" = "Kulutus, l/100 km";
+"profile.longFlights" = "Pitkät lennot vuodessa";
+"profile.passengers" = "Henkilöitä autossa";
+"profile.shortFlights" = "Lyhyet lennot vuodessa";
+"profile.title" = "Sinusta";
+"report.biggest" = "Kuukauden suurimmat kirjaukset";
+"report.home" = "Koti ja tavarat";
+"report.lastMonth" = "Viime kuussa: %@";
+"report.sixMonths" = "Viimeiset kuusi kuukautta";
+"report.thisMonth" = "Tässä kuussa";
+"report.title" = "Tarkka raportti";
+"report.transport" = "Liikenne";
+"share.footer" = "Seurattu Emi & CO2 -sovelluksella";
+"sources.note" = "Arvot ovat keskiarvoja, joten todellinen lukusi voi olla suurempi tai pienempi. Puut, kierrätys, vaatteet ja kaasu perustuvat nyrkkisääntöihin.";
+"sources.title" = "Mistä luvut tulevat";
+"step.accept" = "Teen sen";
+"step.check" = "Emi tarkistaa tuloksen: %@.";
+"step.flat" = "Ei laskua tällä kertaa. Sellaista sattuu. Kokeile toista askelta.";
+"step.header" = "Viikon paras askeleesi";
+"step.next" = "Seuraava askel";
+"step.nodata" = "Liian vähän kirjauksia vertailuun. Kirjaa hieman enemmän, niin Emi voi tarkistaa ensi kerralla.";
+"step.other" = "Jokin muu";
+"step.saves" = "Säästää noin %@";
+"step.worked" = "Se toimi: %@ vähemmän kuin edellisviikolla.";
+"step.train" = "Vaihda yksi automatka junaan tai bussiin";
+"step.walk" = "Kulje seuraava lyhyt matka kävellen tai pyörällä";
+"step.share" = "Jaa yksi automatka jonkun kanssa";
+"step.beef" = "Vaihda yksi naudanliha-ateria papuihin tai kanaan";
+"step.flight" = "Valitse juna yhden lyhyen lennon sijaan";
+"step.gas" = "Laske lämmitystä 1 °C";
+"trip.autostop.body" = "Et ole liikkunut 20 minuuttiin. Tarkista ja tallenna.";
+"trip.autostop.title" = "Matkasi on päättynyt";
+"trip.avoided" = "Vältetty";
+"trip.denied" = "Emi tarvitsee sijaintisi matkan aikana. Ota se käyttöön Asetuksissa.";
+"trip.discard" = "Hylkää matka";
+"trip.discard.confirm" = "Hylätäänkö matka? Sitä ei voi palauttaa.";
+"trip.history" = "Matkasi";
+"trip.history.empty" = "Seuratut matkat näkyvät täällä.";
+"trip.live.title" = "Matka käynnissä";
+"trip.planner.body" = "Vertaa eri kulkutapojen CO₂-päästöjä.";
+"trip.planner.left" = "Ilmaisia vertailuja jäljellä: %d";
+"trip.planner.title" = "Reittisuunnittelu";
+"trip.review.title" = "Miten matka meni?";
+"trip.save" = "Tallenna matka";
+"trip.start" = "Aloita matka";
+"trip.start.body" = "Emi erottaa kävelyn, pyöräilyn ja ajamisen ja näyttää CO₂:n reaaliajassa, myös lukitulla näytöllä. Reitti pysyy tässä iPhonessa.";
+"trip.start.title" = "Seuraa matkaa reaaliajassa";
+"trip.stop" = "Lopeta matka";
+"trip.vehicle.now" = "Jos olet kyydissä, se on…";
+"trip.vehicle.which" = "Mikä kulkuneuvo se oli? Emi muistaa reitin.";
+"whats_new.v20.name" = "Claud on nyt Emi, ja sovellus on Emi & CO2. Tietosi ja ostoksesi pysyvät ennallaan.";
+"whats_new.v20.tracker" = "Reaaliaikaiset matkat: paina Aloita ja seuraa matkan CO₂:ta lukitulla näytöllä.";
+"whats_new.v20.data" = "Uudet CO₂-arvot maallesi ja avattavat lähteet. Aiemmat kirjaukset säilyttävät arvonsa.";
+"whats_new.v20.learn" = "Yksi paras askel viikossa, tarkistus toimiko se ja minuutin oppitunnit.";
+"Today" = "Tänään";
+"Better" = "Parempi";
+"Worse" = "Huonompi";
+"No data" = "Ei tietoja";
+"Presets" = "Esiasetukset";
+"Emi" = "Emi";
+"whats_new.v20.auto" = "Automaattiset ajomatkat: Emi voi huomata, kun olet kulkuneuvossa, ja tallentaa matkan.";
+"whats_new.v20.tips" = "Omiin tapoihisi perustuvat vinkit, jotka Apple Intelligence kirjoittaa iPhonessasi.";
+"review.title" = "Auta muita löytämään Emi";
+"review.body" = "Arvostelu App Storessa auttaa muita löytämään apin ja kertoo meille, mitä parantaa.";
+"review.cta" = "Kirjoita arvostelu";
+"ai.title" = "Sinulle";
+"ai.writing" = "Emi kirjoittaa vinkkejäsi…";
+"ai.failed" = "Emi ei voinut kirjoittaa vinkkejä juuri nyt. Yritä myöhemmin uudelleen.";
+"ai.again" = "Kirjoita uudet vinkit";
+"ai.note" = "Apple Intelligence kirjoitti tämän iPhonessa ja voi erehtyä. Emi laskee säästön.";
+"ai.enable" = "Ota Apple Intelligence käyttöön Asetuksissa, niin saat sinulle kirjoitettuja vinkkejä.";
+"auto.title" = "Tallenna ajomatkat automaattisesti";
+"auto.body" = "Emi huomaa, kun olet kulkuneuvossa, ja tallentaa matkan. Tallennus alkaa noin 500 metrin jälkeen, joten alku puuttuu ja lyhyet matkat voivat jäädä pois.";
+"auto.always" = "Jotta Emi voi tallentaa ajomatkat itse, aseta sijainnin käyttöoikeudeksi Aina Asetuksissa.";
+"auto.saved.title" = "Matka tallennettu";
+"auto.saved.body" = "%1$@, %2$@ CO₂e. Väärä kulkuneuvo? Vaihda se avaamalla matka.";
+"trip.vehicle.label" = "Kulkuneuvo";
+"ai.fact" = "Viimeiset 4 viikkoa: %1$@ %2$@×, %3$@ CO₂e";
+"chart.byActivity" = "Aktiviteeteittain";
+"chart.previous" = "Edellinen jakso: %@";
+"chart.previousNow" = "Edellinen jakso tähän mennessä: %@";
+"chart.average" = "Keskiarvo %@";
+"chart.earlier" = "Aiempi";
+"chart.later" = "Myöhempi";
+"trends.usual" = "Suunnilleen kuten yleensä";
+"trends.new" = "Uutta tällä viikolla";
+"trends.more" = "%@ enemmän kuin yleensä";
+"trends.less" = "%@ vähemmän kuin yleensä";
+"trends.note" = "Viimeiset 7 päivää verrattuna keskimääräiseen viikkoosi enintään 4 edelliseltä viikolta. Jokainen palkki on yksi viikko.";
+"trends.ideas" = "Ideoita ensi viikolle";
+"trends.ai.note" = "Apple Intelligence kirjoittaa ideat tässä iPhonessa ja voi erehtyä. Emi laskee luvut.";
+"chart.style" = "Kaavion tyyppi";
+"chart.style.timeline" = "Yhteensä ja keskiarvo";
+"chart.style.groups" = "Luokittain";
+"chart.style.comparison" = "Edellinen jakso";
+"days" = "päivää";
+"streak.day" = "päivä";
+"Checking weather…" = "Tarkistetaan säätä…";

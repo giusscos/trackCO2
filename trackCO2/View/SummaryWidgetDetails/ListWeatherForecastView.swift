@@ -33,7 +33,7 @@ struct ListWeatherForecastView: View {
 
                         VStack(alignment: .leading, spacing: 3) {
                             Text(forecast.date.formatted(.dateTime.weekday(.wide).day().month(.abbreviated)))
-                                .font(.subheadline.weight(.semibold))
+                                .font(.emi(.headline, .bold))
 
                             Text(suggestionLabel(for: forecast.suggestion))
                                 .font(.caption)
@@ -64,8 +64,7 @@ struct ListWeatherForecastView: View {
                         Spacer()
 
                         Text(temperatureRange(for: forecast))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .font(.emi(.headline))
                             .multilineTextAlignment(.trailing)
                     }
                     .padding(.vertical, 4)

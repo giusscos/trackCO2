@@ -10,26 +10,28 @@ import SwiftData
 import TipKit
 import UserNotifications
 
+/// iOS can start the app in the background for a drive, without any window, so tracking is set up here.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // Set here and not in the App initializer: that is too early and drops the app's accent colour.
+        // Large titles in the same rounded, heavy type as the numbers. They still follow the text size setting.
+        let title = UIFont.preferredFont(forTextStyle: .largeTitle)
+        let heavy = UIFont.systemFont(ofSize: title.pointSize, weight: .heavy)
+        if let rounded = heavy.fontDescriptor.withDesign(.rounded) {
+            UINavigationBar.appearance().largeTitleTextAttributes = [.font: UIFont(descriptor: rounded, size: 0)]
+        }
+        EmissionUpdater.run(in: AppDatabase.container.mainContext)
+        _ = TripTracker.shared
+        return true
+    }
+}
+
 @main
 struct trackCO2App: App {
+    @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var store = Store()
 
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Activity.self,
-            FavoritePlace.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-        // To enable iCloud sync, replace the line above with:
-        //   ModelConfiguration(schema: schema, isStoredInMemoryOnly: false, cloudKitDatabase: .automatic)
-        // and add the iCloud + CloudKit entitlements in Xcode → Signing & Capabilities.
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    private let sharedModelContainer = AppDatabase.container
 
     init() {
         do {

@@ -12,7 +12,7 @@ enum MascotType: String, CaseIterable, Identifiable {
     var id: Self { self }
     var name: String {
         switch self {
-        case .claud: return "Claud"
+        case .claud: return "Emi"
         case .tri:   return "Tri"
         case .ert:   return "Ert"
         }
@@ -86,35 +86,6 @@ struct ClaudHealth {
         case 0.25..<0.5: return 0.82
         case 0.1..<0.25: return 0.62
         default: return 0.46
-        }
-    }
-}
-
-// MARK: - Life Bar
-
-struct LifeBar: View {
-    let score: Double
-
-    private var barColor: Color {
-        score >= 0.6 ? .green : score >= 0.3 ? .yellow : .red
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4).fill(.secondary.opacity(0.2))
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(barColor)
-                        .frame(width: max(4, geo.size.width * score))
-                        .animation(.spring(duration: 0.6), value: score)
-                }
-            }
-            .frame(height: 8)
-
-            Text("\(Int(score * 100))% health")
-                .font(.caption2)
-                .foregroundStyle(.secondary)
         }
     }
 }
@@ -523,6 +494,7 @@ private struct SpeechBubbleBackground: ViewModifier {
 
 struct ClaudMascotView: View {
     let healthScore: Double
+    let week: WidgetWeek
 
     @AppStorage("appIcon") private var appIcon: String = "claud"
 
@@ -539,6 +511,18 @@ struct ClaudMascotView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // On top, where the speech bubble never covers it.
+            HStack(alignment: .top) {
+                WeekFigure(week: week, size: 60)
+                Spacer(minLength: 8)
+                Text(health.label)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(health.tintColor)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(health.tintColor.opacity(0.15), in: Capsule())
+            }
+            .padding([.horizontal, .top], 20)
+
             mascotDrawing
                 .offset(x: shakeOffset)
                 .contentShape(Rectangle())
@@ -546,21 +530,11 @@ struct ClaudMascotView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 4)
 
-            VStack(spacing: 8) {
-                Text(activeMascot.name)
-                    .font(.title3).fontWeight(.bold)
-
-                Text(health.label)
-                    .font(.subheadline).fontWeight(.semibold)
-                    .foregroundStyle(health.tintColor)
-                    .padding(.horizontal, 12).padding(.vertical, 5)
-                    .background(health.tintColor.opacity(0.15))
-                    .clipShape(Capsule())
-
-                LifeBar(score: healthScore)
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 16)
+            WeekBars(week: week, width: 18)
+                .frame(height: 110)
+                .padding(.horizontal, 20)
+                .padding(.top, 10)
+                .padding(.bottom, 18)
             .overlay(alignment: .top) {
                 if showBubble {
                     SpeechBubble(
@@ -579,7 +553,7 @@ struct ClaudMascotView: View {
             .animation(.spring(duration: 0.35, bounce: 0.1), value: showBubble)
         }
         .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .homeCard(padding: 0)
         .task(id: bubbleScheduleStarted) {
             guard bubbleScheduleStarted else { return }
             await runBubbleSchedule()
@@ -663,9 +637,9 @@ struct ClaudMascotView: View {
 #Preview {
     ScrollView {
         VStack(spacing: 12) {
-            ClaudMascotView(healthScore: 0.9)
-            ClaudMascotView(healthScore: 0.5)
-            ClaudMascotView(healthScore: 0.05)
+            ClaudMascotView(healthScore: 0.9, week: WidgetWeek(.sample(), on: .now))
+            ClaudMascotView(healthScore: 0.5, week: WidgetWeek(.sample(), on: .now))
+            ClaudMascotView(healthScore: 0.05, week: WidgetWeek(.sample(), on: .now))
         }
         .padding()
     }

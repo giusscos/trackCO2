@@ -8,40 +8,18 @@
 import Foundation
 import SwiftData
 
+/// Ready-to-log activities with sourced values for the user's country and car.
 var defaultActivities: [Activity] {
-    [
-        // Vehicles
-        Activity(type: .car, name: ActivityEmissionType.car.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.15),
-        Activity(type: .airplane, name: ActivityEmissionType.airplane.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.2),
-        Activity(type: .boat, name: ActivityEmissionType.boat.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.1),
-        Activity(type: .motorcycle, name: ActivityEmissionType.motorcycle.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.1),
-        Activity(type: .bus, name: ActivityEmissionType.bus.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.08),
-        Activity(type: .train, name: ActivityEmissionType.train.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: 0.04),
-
-        // Foods
-        Activity(type: .beef, name: ActivityEmissionType.beef.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: 60.0),
-        Activity(type: .chicken, name: ActivityEmissionType.chicken.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: 6.0),
-        Activity(type: .vegetables, name: ActivityEmissionType.vegetables.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: 1.0),
-        Activity(type: .rice, name: ActivityEmissionType.rice.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: 4.0),
-        Activity(type: .dairy, name: ActivityEmissionType.dairy.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: 10.0),
-
-        // Energy
-        Activity(type: .electricity, name: ActivityEmissionType.electricity.localizedDefaultName, quantityUnit: .kWh, emissionUnit: .kgCO2e, co2Emission: 0.53),
-        Activity(type: .naturalGas, name: ActivityEmissionType.naturalGas.localizedDefaultName, quantityUnit: .m3, emissionUnit: .kgCO2e, co2Emission: 2.0),
-        Activity(type: .solarEnergy, name: ActivityEmissionType.solarEnergy.localizedDefaultName, quantityUnit: .kWh, emissionUnit: .kgCO2e, co2Emission: -0.53),
-
-        // Digital
-        Activity(type: .streaming, name: ActivityEmissionType.streaming.localizedDefaultName, quantityUnit: .hour, emissionUnit: .kgCO2e, co2Emission: 0.036),
-
-        // Consumer
-        Activity(type: .clothing, name: ActivityEmissionType.clothing.localizedDefaultName, quantityUnit: .item, emissionUnit: .kgCO2e, co2Emission: 33.0),
-
-        // CO2 Reduction
-        Activity(type: .walking, name: ActivityEmissionType.walking.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: -0.15),
-        Activity(type: .biking, name: ActivityEmissionType.biking.localizedDefaultName, quantityUnit: .km, emissionUnit: .kgCO2e, co2Emission: -0.15),
-        Activity(type: .treePlanting, name: ActivityEmissionType.treePlanting.localizedDefaultName, quantityUnit: .tree, emissionUnit: .kgCO2e, co2Emission: -20.0),
-        Activity(type: .recycling, name: ActivityEmissionType.recycling.localizedDefaultName, quantityUnit: .kg, emissionUnit: .kgCO2e, co2Emission: -0.5)
-    ]
+    let profile = FootprintProfile.current
+    return ActivityEmissionType.allCases.map { type in
+        Activity(
+            type: type,
+            name: type.localizedDefaultName,
+            quantityUnit: type.quantityUnit,
+            emissionUnit: .kgCO2e,
+            co2Emission: EmissionCatalog.factor(for: type, profile: profile)
+        )
+    }
 }
 
 @Model
@@ -52,7 +30,7 @@ class Activity {
     var activityDescription: String = ""
     var quantityUnit: QuantityUnit = QuantityUnit.km
     var emissionUnit: EmissionUnit = EmissionUnit.kgCO2e
-    var co2Emission: Double = 0.0 // Calculated as quantity * emission factor
+    var co2Emission: Double = 0.0 // kg per unit; negative means avoided, see EmissionCatalog
     var createdAt: Date = Date()
 
     @Relationship(deleteRule: .cascade) var events: [ActivityEvent]?
@@ -223,7 +201,7 @@ enum ActivityEmissionType: String, CaseIterable, Identifiable, Codable {
         String(localized: String.LocalizationValue(defaultNameKey))
     }
 
-    private static let supportedLocales = ["en", "en-GB", "en-CA", "de", "es", "fr", "it", "nb", "nl", "pt", "pt-BR", "sv"]
+    private static let supportedLocales = ["en", "en-GB", "en-CA", "da", "de", "es", "fi", "fr", "it", "nb", "nl", "pl", "pt", "pt-BR", "sv"]
 
     static func isKnownDefaultName(_ name: String, for type: ActivityEmissionType) -> Bool {
         if name == type.defaultNameKey { return true }

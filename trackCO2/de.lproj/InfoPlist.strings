@@ -1,4 +1,6 @@
 /* Permission prompts shown by iOS. Keys match Info.plist. */
-"NSLocationWhenInUseUsageDescription" = "Claud nutzt deinen Standort für lokale Wetter- und Lufttipps und um grünere Wege zu planen.";
-"NSHealthShareUsageDescription" = "Claud liest deine Schritte und Gehstrecke aus der Health-App, um deine Spaziergänge automatisch zu erfassen.";
-"NSHealthUpdateUsageDescription" = "Claud liest deine Schritte und Gehstrecke aus der Health-App, um deine Spaziergänge automatisch zu erfassen.";
+"NSLocationWhenInUseUsageDescription" = "Emi nutzt deinen Standort, um gestartete Fahrten zu messen, Routen zu planen und lokales Wetter zu zeigen.";
+"NSHealthShareUsageDescription" = "Emi liest deine Schritte und Gehstrecke aus der Health-App, um deine Spaziergänge automatisch zu erfassen.";
+"NSHealthUpdateUsageDescription" = "Emi liest deine Schritte und Gehstrecke aus der Health-App, um deine Spaziergänge automatisch zu erfassen.";
+"NSMotionUsageDescription" = "Emi nutzt Bewegungsdaten, um während einer Fahrt Gehen, Radfahren und Fahren zu unterscheiden.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Mit „Immer“ erkennt Emi, wenn du in einem Fahrzeug sitzt, und zeichnet die Fahrt auf. Deine Routen bleiben auf diesem iPhone.";

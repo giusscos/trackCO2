@@ -10,19 +10,7 @@ struct BudgetView: View {
     @AppStorage("weeklyBudgetKg") private var weeklyBudgetKg: Double = 115.0
     @Query var activities: [Activity]
 
-    var weeklyConsumption: Double {
-        let calendar = Calendar.current
-        let now = Date()
-        let weekStart = calendar.date(byAdding: .day, value: -7, to: now) ?? now
-        var total = 0.0
-        for activity in activities {
-            for event in activity.events ?? [] where event.createdAt >= weekStart {
-                let e = event.quantity * activity.co2Emission
-                if e > 0 { total += e }
-            }
-        }
-        return total
-    }
+    var weeklyConsumption: Double { calculateWeeklyEmitted(activities: activities) }
 
     var progress: Double {
         weeklyBudgetKg > 0 ? min(weeklyConsumption / weeklyBudgetKg, 1.0) : 0
@@ -31,51 +19,22 @@ struct BudgetView: View {
     var isOverBudget: Bool { weeklyConsumption > weeklyBudgetKg }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             NavigationLink {
                 BudgetSettingsView()
             } label: {
-                HStack {
-                    Text("Budget")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Label("Navigate to", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                }
+                CardHeader(title: "Budget")
             }
-            .font(.headline)
+            .buttonStyle(.plain)
 
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text("\(weeklyConsumption, specifier: "%.0f")")
-                    .font(.title)
-                    .fontWeight(.bold)
-                    .foregroundStyle(isOverBudget ? .red : .primary)
-                Text("/\(weeklyBudgetKg, specifier: "%.0f") kg")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            GeometryReader { geo in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Color.secondary.opacity(0.2))
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(isOverBudget ? Color.red : Color.green)
-                        .frame(width: max(4, geo.size.width * progress))
-                        .animation(.spring(duration: 0.6), value: progress)
-                }
-            }
-            .frame(height: 8)
-
-            Text(isOverBudget
-                 ? "Over budget this week"
-                 : "\(weeklyBudgetKg - weeklyConsumption, specifier: "%.0f") kg remaining")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            BigNumber(
+                weeklyConsumption.formatted(.number.precision(.fractionLength(0))),
+                unit: "/ \(weeklyBudgetKg.formatted(.number.precision(.fractionLength(0)))) kg",
+                color: isOverBudget ? .red : .primary
+            )
+            ThickBar(progress: progress, color: isOverBudget ? .red : .green)
         }
-        .padding()
-        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 
@@ -91,30 +50,32 @@ struct BudgetSettingsView: View {
     @AppStorage("weeklyBudgetKg") private var weeklyBudgetKg: Double = 115.0
     @State private var draft: Double = 115.0
 
-    private let presets: [BudgetPreset] = [
-        BudgetPreset(label: "Strict — 50 kg", value: 50),
-        BudgetPreset(label: "1.5°C target — 115 kg", value: 115),
-        BudgetPreset(label: "Global average — 180 kg", value: 180),
-        BudgetPreset(label: "No limit — 500 kg", value: 500),
-    ]
+    private var presets: [BudgetPreset] {
+        let estimate = FootprintEstimate(profile: .current)
+        return [
+            BudgetPreset(label: String(localized: "budget.cut10"), value: estimate.weeklyBudget(cut: 0.1)),
+            BudgetPreset(label: String(localized: "budget.cut20"), value: estimate.weeklyBudget(cut: 0.2)),
+            BudgetPreset(label: String(localized: "budget.cut30"), value: estimate.weeklyBudget(cut: 0.3)),
+        ]
+    }
 
     var body: some View {
         Form {
             Section {
-                HStack {
-                    Text("Weekly limit")
-                    Spacer()
-                    TextField("kg", value: $draft, format: .number)
-                        .keyboardType(.decimalPad)
-                        .multilineTextAlignment(.trailing)
-                        .frame(width: 80)
-                    Text("kg CO₂")
-                        .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Weekly limit").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        TextField("kg", value: $draft, format: .number.precision(.fractionLength(0...1)))
+                            .keyboardType(.decimalPad)
+                            .font(.system(size: 60, weight: .heavy, design: .rounded))
+                            .fixedSize()
+                        Text("kg CO₂").font(.emi(.title3))
+                    }
                 }
             } header: {
                 Text("CO₂ Budget")
             } footer: {
-                Text("The 1.5°C climate target implies roughly 115 kg CO₂ per person per week.")
+                Text("budget.footer")
             }
 
             Section("Presets") {
@@ -125,6 +86,7 @@ struct BudgetSettingsView: View {
                         HStack {
                             Text(preset.label)
                             Spacer()
+                            Text("\(Int(preset.value)) kg").font(.emi(.headline))
                             if draft == preset.value {
                                 Image(systemName: "checkmark")
                                     .foregroundStyle(Color.accentColor)

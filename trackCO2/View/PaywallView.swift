@@ -23,7 +23,6 @@ struct PaywallView: View {
     @State private var isPurchasing = false
     @State private var isRestoring = false
     @State private var message: String? = nil
-    @State private var showingFamilyLifetime = false
     @State private var headerAppeared = false
 
     private let happyHealth = ClaudHealth(score: 0.95)
@@ -41,7 +40,7 @@ struct PaywallView: View {
 
     var body: some View {
         ZStack {
-            Color(.systemBackground).ignoresSafeArea()
+            Color(.systemGroupedBackground).ignoresSafeArea()
 
             if didUnlock {
                 ClaudPlusWelcomeView {
@@ -61,10 +60,6 @@ struct PaywallView: View {
             withAnimation(.spring(duration: 0.5, bounce: 0.2)) { didUnlock = true }
         }
         .task(id: products.map(\.id)) { await loadTrialEligibility() }
-        .sheet(isPresented: $showingFamilyLifetime) {
-            PaywallLifetimeView()
-                .presentationDetents([.medium])
-        }
     }
 
     private func hasEligibleTrial(_ product: Product) -> Bool {
@@ -93,8 +88,8 @@ struct PaywallView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     header
-                    featureGrid
                     pricingSection
+                    featureGrid
                     footer
                 }
             }
@@ -105,7 +100,7 @@ struct PaywallView: View {
                     .padding(.bottom, 8)
                     .background(
                         LinearGradient(
-                            colors: [Color(.systemBackground).opacity(0), Color(.systemBackground)],
+                            colors: [Color(.systemGroupedBackground).opacity(0), Color(.systemGroupedBackground)],
                             startPoint: .top,
                             endPoint: .center
                         )
@@ -161,13 +156,13 @@ struct PaywallView: View {
                 withAnimation(.spring(duration: 0.62, bounce: 0.3).delay(0.05)) { headerAppeared = true }
             }
 
-            Text("Claud+")
+            Text(verbatim: "Emi+")
                 .font(.caption.weight(.bold))
                 .textCase(.uppercase)
                 .foregroundStyle(.secondary)
 
             Text(highlighted?.headline ?? "paywall.title")
-                .font(.system(.title2, design: .rounded, weight: .bold))
+                .font(.emi(.title))
                 .multilineTextAlignment(.center)
 
             Text(highlighted?.message ?? "paywall.subtitle")
@@ -208,10 +203,10 @@ struct PaywallView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
                 .overlay {
                     if isHighlighted {
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
                             .strokeBorder(feature.accent.opacity(0.6), lineWidth: 1.5)
                     }
                 }
@@ -234,6 +229,7 @@ struct PaywallView: View {
                 }
             }
             .padding(.horizontal, 20)
+            .padding(.bottom, 20)
         }
     }
 
@@ -250,7 +246,7 @@ struct PaywallView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
                         Text(planName(for: product))
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                         if hasEligibleTrial(product), let trial = product.freeTrialText {
                             badge(String(format: String(localized: "paywall.badge.trial"), trial).uppercased())
                         } else if isYearly {
@@ -265,7 +261,7 @@ struct PaywallView: View {
                 Spacer()
 
                 Text(product.displayPrice)
-                    .font(.headline)
+                    .font(.emi(.title3))
 
                 ZStack {
                     Circle()
@@ -279,12 +275,12 @@ struct PaywallView: View {
                 }
             }
             .padding(14)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 1.5)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 2.5)
             }
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selectedProductID)
@@ -335,15 +331,15 @@ struct PaywallView: View {
 
     private var placeholderPricing: some View {
         VStack(spacing: 10) {
-            ForEach(["paywall.plan.monthly", "paywall.plan.yearly", "paywall.plan.lifetime"], id: \.self) { key in
+            ForEach(["paywall.plan.lifetime", "paywall.plan.yearly", "paywall.plan.monthly"], id: \.self) { key in
                 HStack {
                     Text(LocalizedStringKey(key))
-                        .font(.headline)
+                        .font(.emi(.headline, .bold))
                     Spacer()
                     Text(verbatim: "–")
                 }
                 .padding(14)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             }
         }
         .padding(.horizontal, 20)
@@ -383,13 +379,13 @@ struct PaywallView: View {
                             .tint(Color(.systemBackground))
                     } else {
                         Text(verbatim: ctaTitle)
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                             .contentTransition(.opacity)
                     }
                 }
                 .foregroundStyle(Color(.systemBackground))
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: 58)
                 .background(Color.accentColor, in: Capsule())
             }
             .disabled(isPurchasing || products.isEmpty)
@@ -453,14 +449,6 @@ struct PaywallView: View {
                 }
             }
             .disabled(isRestoring)
-
-            Button {
-                showingFamilyLifetime = true
-            } label: {
-                Label("paywall.familyLifetime", systemImage: "person.2.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
 
             if let onClose {
                 Button(action: onClose) {
@@ -528,7 +516,7 @@ private struct ClaudPlusWelcomeView: View {
                 .padding(.bottom, 56)
 
                 Text("paywall.welcome.title")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .font(.emi(.largeTitle))
                     .multilineTextAlignment(.center)
                     .opacity(appeared ? 1 : 0)
                     .offset(y: appeared ? 0 : 12)
@@ -545,10 +533,10 @@ private struct ClaudPlusWelcomeView: View {
 
                 Button(action: onContinue) {
                     Text("paywall.welcome.cta")
-                        .font(.headline)
+                        .font(.emi(.headline, .bold))
                         .foregroundStyle(Color(.systemBackground))
                         .frame(maxWidth: .infinity)
-                        .frame(height: 54)
+                        .frame(height: 58)
                         .background(Color.accentColor, in: Capsule())
                 }
                 .padding(.horizontal, 20)

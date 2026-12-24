@@ -3,12 +3,11 @@
 //  trackCO2
 //
 
+import FoundationModels
 import SwiftUI
 
 struct WhatsNewView: View {
     @Environment(\.dismiss) private var dismiss
-
-    private let health = ClaudHealth(score: 0.95)
 
     private struct Feature: Identifiable {
         var id: String { icon }
@@ -17,65 +16,121 @@ struct WhatsNewView: View {
         let text: LocalizedStringKey
     }
 
-    private let features: [Feature] = [
-        Feature(icon: "person.2.fill", accent: .green, text: "whats_new.v109.free"),
-        Feature(icon: "bolt.fill", accent: .orange, text: "whats_new.v109.seed"),
-        Feature(icon: "sparkles", accent: .purple, text: "whats_new.v109.plus")
+    /// Only mentions Apple Intelligence where it can really be used.
+    private var features: [Feature] {
+        allFeatures.filter { $0.icon != "sparkles" || Self.canWriteTips }
+    }
+
+    private static var canWriteTips: Bool {
+        guard #available(iOS 26.0, *) else { return false }
+        return SystemLanguageModel.default.isAvailable && SystemLanguageModel.default.supportsLocale()
+    }
+
+    private let allFeatures: [Feature] = [
+        Feature(icon: "location.fill", accent: .green, text: "whats_new.v20.tracker"),
+        Feature(icon: "car.fill", accent: .teal, text: "whats_new.v20.auto"),
+        Feature(icon: "globe.europe.africa.fill", accent: .blue, text: "whats_new.v20.data"),
+        Feature(icon: "graduationcap.fill", accent: .orange, text: "whats_new.v20.learn"),
+        Feature(icon: "sparkles", accent: .pink, text: "whats_new.v20.tips"),
+        Feature(icon: "cloud.fill", accent: .purple, text: "whats_new.v20.name")
     ]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    VStack(spacing: 6) {
-                        ClaudCloudView(
-                            color: health.cloudBodyColor,
-                            baseEyeOpenness: health.baseEyeOpenness,
-                            isHungry: false
-                        )
-                        .scaleEffect(1.2)
-                        .padding(.vertical, 8)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                Text("whats_new.title")
+                    .font(.system(size: 44, weight: .heavy, design: .rounded))
+                    .padding(.top, 40)
+                    .padding(.bottom, 8)
+                    .accessibilityAddTraits(.isHeader)
 
-                        Text("whats_new.title")
-                            .font(.title2)
-                            .fontWeight(.bold)
-                            .multilineTextAlignment(.center)
-
-                        Text("whats_new.subtitle")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-
-                    VStack(alignment: .leading, spacing: 10) {
-                        ForEach(Array(features.enumerated()), id: \.element.id) { index, feature in
-                            PaywallBenefitRow(
-                                icon: feature.icon,
-                                accent: feature.accent,
-                                text: feature.text,
-                                index: index
-                            )
-                        }
-                    }
-
-                    Spacer(minLength: 8)
-                }
-                .padding(.vertical)
-                .padding(.horizontal, 20)
-            }
-            .toolbar {
-                ToolbarItem(placement: .bottomBar) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Text("whats_new.cta")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
+                ForEach(features) { feature in
+                    HStack(spacing: 16) {
+                        RoundIcon(symbol: feature.icon, color: feature.accent)
+                        Text(feature.text)
+                            .font(.body.weight(.medium))
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 24)
         }
+        // Same pinned button as the paywall.
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            CapsuleButton("whats_new.cta") { dismiss() }
+                .padding(.horizontal, 20)
+                .padding(.top, 28)
+                .padding(.bottom, 8)
+                .background(
+                    LinearGradient(
+                        colors: [Color(.systemBackground).opacity(0), Color(.systemBackground)],
+                        startPoint: .top,
+                        endPoint: .center
+                    )
+                    .ignoresSafeArea()
+                )
+        }
+    }
+}
+
+struct CapsuleButton: View {
+    let title: LocalizedStringKey
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
+        self.title = title
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.emi(.headline, .bold))
+                .foregroundStyle(Color(.systemBackground))
+                .frame(maxWidth: .infinity, minHeight: 58)
+                .background(Color.accentColor, in: Capsule())
+        }
+    }
+}
+
+/// Follows What's New: a link to the App Store review page, and an easy way out.
+struct ReviewInviteView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var answered = false
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 14) {
+                ClaudCloudView(color: ClaudHealth(score: 0.95).cloudBodyColor, baseEyeOpenness: 1, isHungry: false)
+                    .padding(.top, 28)
+                Text("review.title")
+                    .font(.emi(.title))
+                Text("review.body")
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 28)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 14) {
+                CapsuleButton("review.cta") {
+                    answered = true
+                    AppReviewManager.markReviewRequested()
+                    openURL(AppReviewManager.writeReviewURL)
+                    dismiss()
+                }
+                Button("Not now") { dismiss() }
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .onDisappear { if !answered { AppReviewManager.snooze() } }
     }
 }
 

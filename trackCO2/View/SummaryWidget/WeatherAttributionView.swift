@@ -16,7 +16,8 @@ struct WeatherAttributionView: View {
 
     var body: some View {
         if let attribution {
-            VStack(alignment: compact ? .leading : .center, spacing: compact ? 4 : 6) {
+            let layout = compact ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 6))
+            layout {
                 AsyncImage(
                     url: colorScheme == .dark
                         ? attribution.combinedMarkDarkURL

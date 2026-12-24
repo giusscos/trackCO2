@@ -5,136 +5,178 @@
 //  Created by Giuseppe Cosenza on 05/07/25.
 //
 
-import SwiftUI
+import Charts
+import FoundationModels
 import SwiftData
+import SwiftUI
 
 struct ListTrendsView: View {
-    @Query var activities: [Activity] = []
-    
-    var allActivitiesWithUsage: [(activity: Activity, weeklyUsage: Double, weeklyCO2: Double)] {
-        activities.map { activity in
-            let weeklyUsage = calculateWeeklyUsage(activity: activity)
-            let weeklyCO2 = weeklyUsage * activity.co2Emission
-            return (activity: activity, weeklyUsage: weeklyUsage, weeklyCO2: weeklyCO2)
-        }
-        .filter { $0.weeklyUsage > 0 && hasEnoughDataForTrends(activity: $0.activity) }
-        .sorted { $0.weeklyCO2 > $1.weeklyCO2 }
-    }
-    
+    @Query private var activities: [Activity]
+
     var body: some View {
+        let trends = ActivityTrend.all(activities: activities)
         List {
-            if allActivitiesWithUsage.isEmpty {
-                Section {
-                    VStack(alignment: .center, spacing: 16) {
-                        Image(systemName: "chart.line.uptrend.xyaxis")
-                            .font(.system(size: 48))
-                            .foregroundStyle(.secondary)
-                        
-                        Text("No Activity Data")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                        
-                                        Text("You need at least 5 days of activity data to see trends")
-                    .font(.body)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 40)
-                }
+            if trends.isEmpty {
+                ContentUnavailableView(
+                    "No Activity Data",
+                    systemImage: "chart.line.uptrend.xyaxis",
+                    description: Text("You need at least 5 days of activity data to see trends")
+                )
             } else {
-                Section {
-                    ForEach(allActivitiesWithUsage, id: \.activity.id) { item in
-                        HStack(spacing: 16) {
-                            // Activity Icon
-                            Text(item.activity.type.emoji)
-                                .font(.title2)
-                                .frame(width: 40, height: 40)
-                                .background(.ultraThinMaterial)
-                                .clipShape(Circle())
-                            
-                            // Activity Details
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(item.activity.type.rawValue)
-                                    .font(.headline)
-                                    .lineLimit(1)
-                                
-                                Text("\(item.weeklyUsage, specifier: "%.1f") \(item.activity.quantityUnit.rawValue) this week")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
-                            
-                            Spacer()
-                            
-                            // CO2 Impact
-                            VStack(alignment: .trailing, spacing: 4) {
-                                Text("\(item.weeklyCO2, specifier: "%.1f") kg CO₂")
-                                    .font(.headline)
-                                    .foregroundStyle(item.activity.type.isCO2Reducing ? .green : .red)
-                                
-                                Text(item.activity.type.isCO2Reducing ? "Saved" : "Emitted")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        .padding(.vertical, 4)
-                    }
-                } header: {
-                    Text("Weekly Trends")
-                        .font(.headline)
-                        .textCase(.none)
-                } footer: {
-                    Text("Sorted by CO₂ impact (highest to lowest)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                if #available(iOS 26.0, *) {
+                    TrendIdeasSection(trends: ActivityTrend.worthATip(trends))
                 }
-                
-                // Summary Section
-                Section {
-                    let totalEmitted = allActivitiesWithUsage
-                        .filter { !$0.activity.type.isCO2Reducing }
-                        .reduce(0.0) { $0 + $1.weeklyCO2 }
-                    
-                    let totalSaved = allActivitiesWithUsage
-                        .filter { $0.activity.type.isCO2Reducing }
-                        .reduce(0.0) { $0 + abs($1.weeklyCO2) }
-                    
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Total Emitted")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                            Text("\(totalEmitted, specifier: "%.1f") kg CO₂")
-                                .font(.headline)
-                                .foregroundStyle(.red)
-                        }
-                        
-                        Spacer()
-                        
-                        VStack(alignment: .trailing, spacing: 4) {
-                            Text("Total Saved")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-                            Text("\(totalSaved, specifier: "%.1f") kg CO₂")
-                                .font(.headline)
-                                .foregroundStyle(.green)
-                        }
-                    }
-                    .padding(.vertical, 8)
-                } header: {
-                    Text("Weekly Summary")
-                        .font(.headline)
-                        .textCase(.none)
-                }
+                section(trends.filter { !$0.activity.type.isCO2Reducing }, title: "CO₂ emitted", footer: "trends.note")
+                section(trends.filter { $0.activity.type.isCO2Reducing }, title: "Compensation Events", footer: nil)
             }
         }
         .navigationTitle("Trends")
-        .navigationBarTitleDisplayMode(.large)
+    }
+
+    @ViewBuilder
+    private func section(_ trends: [ActivityTrend], title: LocalizedStringKey, footer: LocalizedStringKey?) -> some View {
+        if !trends.isEmpty {
+            Section {
+                ForEach(trends) { TrendRow(trend: $0) }
+            } header: {
+                Text(title)
+            } footer: {
+                if let footer { Text(footer) }
+            }
+        }
+    }
+}
+
+struct TrendRow: View {
+    let trend: ActivityTrend
+
+    private var avoids: Bool { trend.activity.type.isCO2Reducing }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            RoundIcon(emoji: trend.activity.type.emoji)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: trend.activity.displayName).font(.subheadline.weight(.semibold))
+                Text(verbatim: TripFormat.kg(trend.current)).font(.emi(.title3))
+                Text(verbatim: trend.change.text)
+                    .font(.caption)
+                    .foregroundStyle(changeColor)
+            }
+            Spacer(minLength: 8)
+            TrendMiniChart(weeks: trend.weeks, color: avoids ? .green : .blue)
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var changeColor: Color {
+        switch trend.change {
+        case .new, .same: return .secondary
+        case .more: return avoids ? .green : .orange
+        case .less: return avoids ? .secondary : .green
+        }
+    }
+}
+
+extension ActivityTrend.Change {
+    var text: String {
+        switch self {
+        case .new: return String(localized: "trends.new")
+        case .same: return String(localized: "trends.usual")
+        case .more(let kg): return String(format: String(localized: "trends.more"), TripFormat.kg(kg))
+        case .less(let kg): return String(format: String(localized: "trends.less"), TripFormat.kg(kg))
+        }
+    }
+}
+
+/// Eight weeks in the same thin capsules as the step count card. This week is the solid one.
+private struct TrendMiniChart: View {
+    let weeks: [Double]
+    let color: Color
+
+    var body: some View {
+        Chart(Array(weeks.enumerated()), id: \.offset) { index, kg in
+            BarMark(x: .value("Week", index), y: .value("kg", kg), width: 7)
+                .clipShape(Capsule())
+                .foregroundStyle(color.opacity(index == weeks.count - 1 ? 1 : 0.4))
+        }
+        .chartXScale(domain: -0.5...7.5)
+        .chartXAxis {
+            AxisMarks(values: Array(0...7)) { _ in AxisGridLine().foregroundStyle(Color.gray.opacity(0.25)) }
+        }
+        .chartYAxis(.hidden)
+        .frame(width: 96, height: 44)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Ideas for what went up, written by Apple Intelligence. The app states the change itself.
+@available(iOS 26.0, *)
+private struct TrendIdeasSection: View {
+    let trends: [ActivityTrend]
+
+    private struct Cached: Codable { let key: String; let ideas: [String: [String]] }
+    @AppStorage("trendIdeas") private var stored = Data()
+    @State private var isWriting = false
+    @State private var failed = false
+
+    private var key: String {
+        ([Date.now.formatted(.iso8601.year().month().day()), Locale.current.identifier] + trends.map(\.activity.type.rawValue)).joined(separator: "|")
+    }
+
+    var body: some View {
+        let model = SystemLanguageModel.default
+        if !trends.isEmpty, model.isAvailable, model.supportsLocale() {
+            let cached = try? JSONDecoder().decode(Cached.self, from: stored)
+            let ideas = cached?.key == key ? cached?.ideas ?? [:] : [:]
+            Section {
+                ForEach(trends) { trend in
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: "\(trend.activity.type.emoji) \(trend.activity.displayName)").font(.emi(.headline, .bold))
+                        Text(verbatim: trend.change.text).font(.subheadline).foregroundStyle(.orange)
+                        ForEach(ideas[trend.activity.type.rawValue] ?? [], id: \.self) { idea in
+                            Label { Text(verbatim: idea) } icon: { Image(systemName: "checkmark").foregroundStyle(.green) }
+                                .font(.subheadline)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                if isWriting {
+                    HStack(spacing: 12) {
+                        ProgressView()
+                        Text("ai.writing").foregroundStyle(.secondary)
+                    }
+                } else if failed {
+                    Text("ai.failed").font(.subheadline).foregroundStyle(.secondary)
+                }
+            } header: {
+                Label("trends.ideas", systemImage: "sparkles")
+            } footer: {
+                Text("trends.ai.note")
+            }
+            .task(id: key) {
+                guard ideas.isEmpty else { return }
+                isWriting = true
+                failed = false
+                defer { isWriting = false }
+                var written: [String: [String]] = [:]
+                do {
+                    for trend in trends {
+                        let type = trend.activity.type
+                        guard written[type.rawValue] == nil, let goal = TrendIdeas.goal(for: type) else { continue }
+                        written[type.rawValue] = try await PersonalTipWriter.actions(goal: goal.goal, ideas: goal.ideas)
+                    }
+                } catch is CancellationError {
+                    return
+                } catch {}
+                written = written.filter { !$0.value.isEmpty }
+                failed = written.isEmpty
+                if !written.isEmpty { stored = (try? JSONEncoder().encode(Cached(key: key, ideas: written))) ?? Data() }
+            }
+        }
     }
 }
 
 #Preview {
-    NavigationView {
-        ListTrendsView()
-    }
+    NavigationStack { ListTrendsView() }
 }

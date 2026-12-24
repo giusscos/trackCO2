@@ -1,0 +1,6 @@
+/* Permission prompts shown by iOS. Keys match Info.plist. */
+"NSLocationWhenInUseUsageDescription" = "Emi używa Twojej lokalizacji, aby mierzyć rozpoczęte podróże, planować trasy i pokazywać lokalną pogodę.";
+"NSHealthShareUsageDescription" = "Emi odczytuje kroki i dystans pieszy z aplikacji Zdrowie, aby automatycznie zapisywać spacery.";
+"NSHealthUpdateUsageDescription" = "Emi odczytuje kroki i dystans pieszy z aplikacji Zdrowie, aby automatycznie zapisywać spacery.";
+"NSMotionUsageDescription" = "Emi używa danych o ruchu, aby podczas podróży odróżniać chodzenie, rower i jazdę.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Przy ustawieniu „Zawsze” Emi wykrywa, że jedziesz pojazdem, i zapisuje przejazd. Trasy zostają na tym iPhonie.";

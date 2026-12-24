@@ -11,6 +11,7 @@ import SwiftUI
 
 struct CO2Data: Identifiable {
     var type: String
+    var emoji: String
     var count: Double
     var id = UUID()
 }
@@ -48,12 +49,14 @@ struct CO2ChartView: View {
             let total = (activity.events ?? []).filter { event in
                 let date = event.createdAt
                 return date >= weekRange.start && date < weekRange.end
-            }.reduce(0.0) { $0 + ($1.quantity * activity.co2Emission) }
+            }.reduce(0.0) { $0 + ($1.emittedKg) }
             return (activity.events?.contains { event in
                 let date = event.createdAt
                 return date >= weekRange.start && date < weekRange.end
-            } == true) ? CO2Data(type: activity.displayName, count: total) : nil
+            } == true) ? CO2Data(type: activity.displayName, emoji: activity.type.emoji, count: total) : nil
         }
+        .filter { $0.count > 0 }
+        .sorted { $0.count > $1.count }
     }
     
     var weekLabel: String {
@@ -68,28 +71,21 @@ struct CO2ChartView: View {
     var body: some View {
         VStack(alignment: .leading)  {
             NavigationLink {
-                ListAllActivityEventView()
+                EntriesView(kind: .all)
             } label: {
-                HStack {
-                    Text("This week CO2")
-                        .fontWeight(.bold)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                
-                    Label("Navigate to", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                        .font(.headline)
-                }
+                CardHeader(title: "This week CO2")
             }
-            .font(.title2)
+            .buttonStyle(.plain)
             
+            BigNumber(BigNumber.kg(data.reduce(0) { $0 + $1.count }), unit: "kg")
             Text(weekLabel)
-                .font(.subheadline)
+                .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
             
             Group {
                 if data.isEmpty {
                     Text("No data for this week.")
-                        .font(.headline)
+                        .font(.emi(.headline, .bold))
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, minHeight: 120)
                 } else {
@@ -98,12 +94,28 @@ struct CO2ChartView: View {
                             BarMark(
                                 x: .value("Shape Type", data.type),
                                 y: .value("Total Count", data.count),
-                                width: 16
+                                width: 22
                             )
                             .clipShape(Capsule())
+                            .foregroundStyle(.blue)
                         }
                     }
-                    .frame(minHeight: 120)
+                    .chartYAxis(.hidden)
+                    .chartXAxis {
+                        AxisMarks { value in
+                            AxisValueLabel(centered: true) {
+                                if let name = value.as(String.self), let item = data.first(where: { $0.type == name }) {
+                                    VStack(spacing: 0) {
+                                        Text(verbatim: item.emoji).font(.title3)
+                                        Text(verbatim: BigNumber.kg(item.count))
+                                            .font(.emi(.caption))
+                                            .foregroundStyle(.primary)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .frame(minHeight: 150)
                 }
             }
             .gesture(
@@ -121,10 +133,7 @@ struct CO2ChartView: View {
                     }
             )
         }
-        .padding()
-        .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 

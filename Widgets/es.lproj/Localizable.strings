@@ -1,0 +1,7 @@
+"widget.name" = "Esta semana";
+"widget.description" = "Mira cuánto CO₂ te queda de tu límite, día a día.";
+"widget.left" = "quedan de %@";
+"widget.over" = "por encima de %@";
+"widget.empty" = "límite para 7 días";
+"widget.log" = "Registrar";
+"widget.trip" = "Viajes";

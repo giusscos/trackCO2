@@ -21,16 +21,19 @@ struct ListMostUsedView: View {
         List {
             ForEach(sortedActivities, id: \.id) { activity in
                 HStack {
-                    Text(activity.type.emoji)
-                    
+                    RoundIcon(emoji: activity.type.emoji)
+
                     VStack(alignment: .leading) {
                         Text(activity.displayName)
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                         
                         Text(usageText(for: activity))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
+                    Spacer()
+                    BigNumber("\(activity.events?.count ?? 0)", size: 28)
+                        .accessibilityHidden(true)
                 }
                 .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                     Button(role: .destructive) {

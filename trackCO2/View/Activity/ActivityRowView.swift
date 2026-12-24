@@ -12,18 +12,12 @@ struct ActivityRowView: View {
     
     var body: some View {
         VStack (alignment: .leading) {
-            HStack {
-                Text(activity.type.emoji)
-                    .font(.largeTitle)
+            HStack(spacing: 12) {
+                RoundIcon(emoji: activity.type.emoji)
                 
                 VStack (alignment: .leading) {
-                    Text(activity.createdAt, format: .dateTime.year().month(.abbreviated).day())
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                    
                     Text(activity.displayName)
-                        .font(.title)
-                        .fontWeight(.bold)
+                        .font(.emi(.title3))
                     
                     if activity.activityDescription != "" {
                         Text(activity.activityDescription)
@@ -32,12 +26,12 @@ struct ActivityRowView: View {
                     }
                     
                     Text("\(activity.co2Emission, specifier: "%.2f") \(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
-                        .font(.headline)
-                        .foregroundStyle(activity.type.isCO2Reducing ? .green : activity.co2Emission > 0 ? .red : .blue)
+                        .font(.emi(.headline, .bold))
+                        .foregroundStyle(activity.type.isCO2Reducing ? .green : activity.co2Emission > 0 ? .orange : .blue)
                 }
             }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

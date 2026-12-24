@@ -43,7 +43,7 @@ struct MapSearchView: View {
                                     Image(systemName: "mappin")
                                 }
                             }
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                             .foregroundStyle(.white)
                             .padding(4)
                             .background(.red)
@@ -51,7 +51,7 @@ struct MapSearchView: View {
 
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(completion.title)
-                                    .font(.headline)
+                                    .font(.emi(.headline, .bold))
 
                                 Text(completion.subTitle)
                                     .font(.subheadline)

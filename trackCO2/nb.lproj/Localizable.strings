@@ -1,4 +1,4 @@
-/* Localizable.strings - Claud (Norwegian Bokmål) */
+/* Localizable.strings - Emi & CO2 (Norwegian Bokmål) */
 
 // MARK: - Tab Bar
 "Home" = "Hjem";
@@ -20,7 +20,6 @@
 
 // MARK: - Activity CRUD
 "Create Activity" = "Opprett aktivitet";
-"Edit Activity" = "Rediger aktivitet";
 "Activity type" = "Aktivitetstype";
 "Type" = "Type";
 "Name" = "Navn";
@@ -53,7 +52,7 @@
 "Selected" = "Valgt";
 "Save Trip" = "Lagre reise";
 "Calculating routes…" = "Beregner ruter…";
-"CO₂ saved" = "CO₂ spart";
+"CO₂ saved" = "CO₂ unngått";
 "CO₂ emitted" = "CO₂ utslipp";
 "Pinned" = "Festet";
 "Frequent" = "Hyppige";
@@ -66,11 +65,7 @@
 "To" = "Til";
 "Current Location" = "Nåværende posisjon";
 "Choose destination" = "Velg destinasjon";
-"Choose start" = "Velg start";
-"Search start" = "Søk start";
-"Search for a start" = "Søk etter en start";
 "Search" = "Søk";
-"Use Current Location" = "Bruk nåværende posisjon";
 "Pick on Map" = "Velg på kartet";
 "Tap the map to set your start" = "Trykk på kartet for å angi start";
 "Start" = "Start";
@@ -79,8 +74,8 @@
 "This week CO2" = "CO2 denne uken";
 "Navigate to" = "Naviger til";
 "No data for this week." = "Ingen data for denne uken.";
-"Compensation" = "Kompensasjon";
-"Consumption" = "Forbruk";
+"Compensation" = "Unngått";
+"Consumption" = "Utslipp";
 "Most used" = "Mest brukt";
 "Step Count" = "Skrittelling";
 "Step Distance" = "Skrittavstand";
@@ -92,10 +87,9 @@
 
 // MARK: - Detail Views
 "All Events" = "Alle hendelser";
-"Compensation Events" = "Kompensasjonshendelser";
-"Consumption Events" = "Forbrukshendelser";
+"Compensation Events" = "Unngått CO₂";
+"Consumption Events" = "CO₂-utslipp";
 "Most Used Activities" = "Mest brukte aktiviteter";
-"Activity Tips" = "Aktivitetstips";
 "Range" = "Periode";
 "All" = "Alle";
 "Day" = "Dag";
@@ -108,10 +102,10 @@
 "You need at least 5 days of activity data to see trends" = "Du trenger minst 5 dager med aktivitetsdata for å se trender";
 "Weekly Trends" = "Ukentlige trender";
 "Weekly Summary" = "Ukeoppsummering";
-"Saved" = "Spart";
+"Saved" = "Unngått";
 "Emitted" = "Utslipp";
 "Total Emitted" = "Totalt utslipp";
-"Total Saved" = "Totalt spart";
+"Total Saved" = "Totalt unngått";
 "Sorted by CO₂ impact (highest to lowest)" = "Sortert etter CO₂-påvirkning (høyest til lavest)";
 "No activities found. Start tracking your activities to get personalized tips!" = "Ingen aktiviteter funnet. Begynn å spore aktivitetene dine for å få personlige tips!";
 "Used %lld times" = "Brukt %lld ganger";
@@ -126,11 +120,11 @@
 "Sick" = "Syk";
 "I feel amazing!\nKeep saving the planet! 🌱" = "Jeg føler meg fantastisk!\nFortsett å redde planeten! 🌱";
 "I'm doing well!\nNice CO₂ tracking this week!" = "Jeg har det bra!\nFin CO₂-sporing denne uken!";
-"I'm okay…\nTry to offset a bit more?" = "Det går greit…\nPrøv å kompensere litt mer?";
+"I'm okay…\nTry to offset a bit more?" = "Det går greit…\nKanskje én biltur mindre?";
 "Feeling tired…\nMore green choices, please!" = "Føler meg trøtt…\nFlere grønne valg, takk!";
 "I'm not well…\nToo much CO₂ this week!" = "Jeg har det ikke bra…\nFor mye CO₂ denne uken!";
 "Hey, I'm peckish!\nGive me a green snack! 🌿" = "Hei, jeg er sulten!\nGi meg en grønn snack! 🌿";
-"My tummy's rumbling!\nMore compensation, please! 🍃" = "Magen rumler!\nMer kompensasjon, takk! 🍃";
+"My tummy's rumbling!\nMore compensation, please! 🍃" = "Magen rumler!\nEn tur hadde vært fint! 🍃";
 "I'M STARVING!\nWay too much CO₂! 😰" = "JEG SULTER!\nAltfor mye CO₂! 😰";
 "% health" = "% helse";
 
@@ -145,40 +139,17 @@
 "Tap the checkmark to save this trip and record its CO₂ emissions to your activity log." = "Trykk på haken for å lagre denne reisen og registrere CO₂-utslippene i aktivitetsloggen.";
 
 // MARK: - Paywall
-"Unlock Premium" = "Lås opp Premium";
-"Understand your impact and make greener choices every day." = "Forstå påvirkningen din og ta grønnere valg hver dag.";
-"Log daily activities and see your real CO₂ footprint grow over time." = "Logg daglige aktiviteter og se ditt faktiske CO₂-fotavtrykk vokse over tid.";
-"Compare transport options and always pick the greenest route." = "Sammenlign transportalternativer og velg alltid den grønneste ruten.";
-"Auto-sync steps and walking distance from Apple Health." = "Synkroniser automatisk skritt og gåavstand fra Apple Helse.";
-"Get weekly insights and tips to reduce your impact." = "Få ukentlige innsikter og tips for å redusere påvirkningen din.";
-"Save with Lifetime plans" = "Spar med livstidsplaner";
-"Meet Claud!" = "Møt Claud!";
-"I'm here to help you track your carbon footprint by logging daily activities. Discover how your choices impact the environment and make a difference!" = "Jeg er her for å hjelpe deg med å spore karbonavtrykket ditt ved å logge daglige aktiviteter. Oppdag hvordan valgene dine påvirker miljøet og gjør en forskjell!";
-"Track your carbon footprint." = "Spor karbonavtrykket ditt.";
-"Add your personal activities and see how much CO2 you're saving every day." = "Legg til personlige aktiviteter og se hvor mye CO2 du sparer hver dag.";
-"See Your Impact." = "Se din påvirkning.";
-"Visualize your progress, set goals, and get tips to reduce your emissions. Start your journey to a greener lifestyle today!" = "Visualiser fremgangen din, sett mål og få tips for å redusere utslippene. Start reisen mot en grønnere livsstil i dag!";
 "Terms of use" = "Vilkår for bruk";
 "and" = "og";
 
 // MARK: - Onboarding
 "Get Started" = "Kom i gang";
 "Next" = "Neste";
-"Track Your Activities" = "Spor aktivitetene dine";
-"Log your daily activities — driving, flying, food, energy — and see your real CO₂ footprint build up over time." = "Logg daglige aktiviteter — kjøring, fly, mat, energi — og se ditt faktiske CO₂-fotavtrykk bygge seg opp over tid.";
-"Plan Greener Trips" = "Planlegg grønnere reiser";
-"Use the map to compare transport options side by side. The greenest route is always shown first." = "Bruk kartet til å sammenligne transportalternativer side om side. Den grønneste ruten vises alltid først.";
-"Sync Your Steps" = "Synkroniser stegene dine";
-"I can read your step count and walking distance from Apple Health to automatically log eco-friendly movement." = "Jeg kan lese skrittellingen og gåavstanden din fra Apple Helse for å automatisk logge miljøvennlig bevegelse.";
-"Allow Health Access" = "Tillat helsetilgang";
 "Continue" = "Fortsett";
 "Skip" = "Hopp over";
 "Maybe Later" = "Kanskje senere";
 
 // MARK: - Weather
-"Walk When It's Worth It" = "Gå når det lønner seg";
-"Claud checks local weather and air conditions to nudge you toward walking or cycling when the sky is clear — and warns you when poor air quality makes driving the smarter call." = "Claud sjekker lokalt vær og luftkvalitet for å oppmuntre deg til å gå eller sykle når himmelen er klar — og advarer deg når dårlig luftkvalitet gjør bil til det smartere valget.";
-"Weather-smart nudges: get prompted to walk or cycle when air is clean and skies are clear." = "Vær-smarte påminnelser: bli oppfordret til å gå eller sykle når luften er ren og himmelen klar.";
 "Great time to walk!" = "Flott tid å gå!";
 "Skies are clear. Skip the car and log some green steps." = "Himmelen er klar. Hopp over bilen og logg grønne skritt.";
 "Walking is possible" = "Gåing er mulig";
@@ -202,16 +173,9 @@
 // MARK: - App Icon
 "Select Icon" = "Velg ikon";
 
-// MARK: - Dynamic Tips
-"Great job! Your most frequent activity is %@ %@. Keep it up! 🌱" = "Bra jobbet! Din mest brukte aktivitet er %1$@ %2$@. Fortsett sånn! 🌱";
-"Try to reduce your %@ %@ activity." = "Prøv å redusere %1$@ %2$@-aktiviteten din.";
-"Great job! Your %@ activity is helping reduce CO2 emissions. Keep it up! 🌱" = "Bra jobbet! %@-aktiviteten din bidrar til å redusere CO2-utslipp. Fortsett sånn! 🌱";
-"Consider reducing your %@ usage or balancing it with CO2 reducing activities." = "Vurder å redusere bruken av %@ eller balansere den med CO2-reduserende aktiviteter.";
-
 // MARK: - Smart Tips
 "tip.title.high_impact_emitter" = "Største utslippskilde";
 "tip.title.trend" = "Brukstrend";
-"tip.title.offset_gap" = "Kompensasjonsgap";
 "tip.title.substitution" = "Grønnere alternativ";
 "tip.title.food_swap" = "Matbytte";
 "tip.title.streak" = "Streak";
@@ -220,12 +184,11 @@
 "tip.title.fallback" = "Kom i gang";
 "tip.high_impact_emitter" = "%1$@ %2$@ er din største kilde — %3$.0f kg CO₂ denne måneden. Det er %4$.0f%% av de totale utslippene dine.";
 "tip.trend_increase" = "%1$@ Bruken av %2$@ er opp %3$.0f%% fra forrige uke (+%4$.1f kg CO₂). Små endringer teller — prøv en bilfri dag.";
-"tip.offset_gap" = "Denne måneden slapp du ut %1$.0f kg CO₂, men kompenserte bare %2$.0f kg. Å plante %3$d flere trær ville kompensert %4$.0f kg.";
 "tip.substitution" = "Din %1$@ %2$@ utgjorde %3$.0f km denne uken. Å erstatte %4$d turer med %5$@ %6$@ ville spart ~%7$.1f kg CO₂ (%8$.0f%% mindre per km).";
 "tip.food_swap" = "%1$@ %2$@ har et veldig høyt fotavtrykk (%3$.0f kg CO₂/kg). Å bytte ett måltid i uken til %4$@ grønnsaker sparer ~%5$.1f kg CO₂/måned.";
 "tip.streak" = "Du har %1$@ %2$@ %3$d dager på rad! Det er %4$.2f kg CO₂ unngått — tilsvarende %5$.0f km med bil.";
-"tip.milestone" = "Du har kompensert %1$.0f kg CO₂ totalt! Det er som å ta en bil av veien i %2$.1f uker.";
-"tip.inactivity" = "Du har ikke logget %1$@ %2$@ på %3$d dager. Selv en %4$.0f km lang spasertur kompenserer %5$.0f g CO₂.";
+"tip.milestone" = "Du har unngått %1$.0f kg CO₂ totalt. Det er som å la være å kjøre %2$.0f km.";
+"tip.inactivity" = "Du har ikke loggført %1$@ %2$@ på %3$d dager. Å gå %4$.0f km i stedet for å kjøre unngår %5$.0f g CO₂.";
 
 // MARK: - Default Activities
 "Car Travel" = "Bilreise";
@@ -246,13 +209,7 @@
 "Recycling" = "Resirkulering";
 
 // MARK: - What's New
-"whats_new.title" = "Nytt i Claud";
-"whats_new.subtitle" = "Her er hva vi har jobbet med for deg.";
-"whats_new.feature.mascot" = "Møt din nye maskot — Claud reagerer nå på CO₂-scoren din i sanntid.";
-"whats_new.feature.weather" = "Værbevisste tips — Claud sjekker lokale forhold og foreslår beste tidspunkt for å gå, sykle eller ta kollektivtransport.";
-"whats_new.feature.tips" = "Smartere aktivitetstips — datadrevne innsikter med ekte CO₂-tall, brukstrender og konkrete forslag fra dine loggede aktiviteter.";
-"whats_new.feature.ui" = "En renere og raskere opplevelse — redesignede kort, jevnere navigasjon og et mer intuitivt oppsett i hele appen.";
-"whats_new.feature.maps" = "Ny kartopplevelse — planlegg grønnere reiser med sanntidssammenligning av transport og CO₂-estimater på kartet.";
+"whats_new.title" = "Nyheter";
 "whats_new.cta" = "Fortsett";
 
 // MARK: - New Activity Types
@@ -263,26 +220,23 @@
 
 // MARK: - Customize Home Order
 "Customize Home" = "Tilpass hjem";
-"Claud" = "Claud";
 "Weather" = "Vær";
 "Steps & Distance" = "Skritt og Avstand";
-"Compensation & Consumption" = "Kompensasjon og Forbruk";
+"Compensation & Consumption" = "Unngått og utslipp";
 "Budget & Streak" = "Budsjett og Streak";
 "Most used & Tips" = "Mest brukt og Tips";
 "Drag to change the order of sections on the Home screen." = "Dra for å endre rekkefølgen på seksjonene på startsiden.";
 "Reset" = "Tilbakestill";
 "Done" = "Ferdig";
 
-// MARK: - Claud+ (freemium)
-"premium.cta" = "Lås opp med Claud+";
+// MARK: - Emi+ (freemium)
+"premium.cta" = "Lås opp med Emi+";
 "premium.footnote" = "Logging, CO₂-oversikten din, rekker og påminnelser er alltid gratis.";
-"premium.banner.title" = "Få mer med Claud+";
+"premium.banner.title" = "Få mer med Emi+";
 "premium.banner.message" = "Reiseplanlegger, smarte tips, trender og hele historikken. Prøv gratis med årsabonnementet.";
-"premium.menu.upgrade" = "Oppgrader til Claud+";
-"paywall.title" = "Lås opp Claud+";
+"premium.menu.upgrade" = "Oppgrader til Emi+";
+"paywall.title" = "Lås opp Emi+";
 "paywall.subtitle" = "Planlegg grønnere turer, få smartere tips og se hele historikken din.";
-"paywall.benefit.history" = "Se langsiktige trender og hele aktivitetskalenderen din.";
-"paywall.benefit.personalize" = "Lag egne aktiviteter, velg appikon og organiser Hjem slik du vil.";
 "premium.trips.title" = "Planlegg grønnere turer";
 "premium.trips.message" = "Sammenlign gange, sykkel, kollektivt og bil side om side med CO₂ for hver rute, og logg turen med ett trykk.";
 "premium.tips.title" = "Smarte tips fra dataene dine";
@@ -295,18 +249,15 @@
 "premium.calendar.message" = "Bla gjennom alle loggede dager i den fargekodede kalenderen, med månedsoversikter.";
 "premium.customActivities.title" = "Følg med på alt";
 "premium.customActivities.message" = "Lag egne aktiviteter med tilpassede CO₂-faktorer for det som betyr noe for deg.";
-"premium.appIcons.title" = "Gjør Claud til din";
+"premium.appIcons.title" = "Gjør Emi til din";
 "premium.appIcons.message" = "Velg et alternativt appikon for Hjem-skjermen.";
 "premium.customizeHome.title" = "Ditt Hjem, på din måte";
 "premium.customizeHome.message" = "Endre rekkefølgen på seksjonene på Hjem slik at innsikten du bryr deg om kommer først.";
 "Not now" = "Ikke nå";
-"Claud+" = "Claud+";
+"Claud+" = "Emi+";
 "Activity Calendar" = "Aktivitetskalender";
-"whats_new.v109.free" = "Del Claud med venner – appen er nå gratis å laste ned og begynne å følge fotavtrykket sitt.";
-"whats_new.v109.seed" = "Raskere start – de vanligste aktivitetene er klare til logging fra første dag.";
-"whats_new.v109.plus" = "Med Claud+ er alt låst opp: reiseplanlegger, smarte tips, trender, hele historikken og tilpasning.";
 
-// MARK: - Claud+ paywall
+// MARK: - Emi+ paywall
 "paywall.feature.trips" = "Reiseplanlegger";
 "paywall.feature.trips.detail" = "Den grønneste ruten, hver gang";
 "paywall.feature.tips" = "Smarte tips";
@@ -342,52 +293,36 @@
 "paywall.plan.billedMonthly" = "Faktureres månedlig";
 "paywall.plan.oneTime" = "Engangskjøp";
 "paywall.cta.trial" = "Prøv %@ gratis";
-"paywall.cta.unlock" = "Lås opp Claud+";
+"paywall.cta.unlock" = "Lås opp Emi+";
 "paywall.disclosure.lifetime" = "Engangskjøp. Ditt for alltid.";
 "paywall.disclosure.trial" = "%1$@ gratis, deretter %2$@. Avslutt når du vil.";
 "paywall.disclosure.subscription" = "%@. Avslutt når du vil.";
 "paywall.error.purchase" = "Kjøpet kunne ikke fullføres. Prøv igjen.";
 "paywall.restore" = "Gjenopprett kjøp";
 "paywall.restore.none" = "Fant ingen tidligere kjøp for denne Apple-kontoen.";
-"paywall.familyLifetime" = "Livstid for familien din";
 "paywall.continueFree" = "Fortsett gratis";
 "paywall.autoRenew" = "Abonnementer fornyes automatisk med mindre de avsluttes minst 24 timer før perioden er over. Administrer dem i Innstillinger.";
-"paywall.welcome.title" = "Velkommen til Claud+";
-"paywall.welcome.message" = "Reiseplanlegger, smarte tips, trender og hele historikken din er nå dine. Takk for at du støtter Claud!";
+"paywall.welcome.title" = "Velkommen til Emi+";
+"paywall.welcome.message" = "Reiseplanlegger, smarte tips, trender og hele historikken din er nå dine. Takk for at du støtter Emi!";
 "paywall.welcome.cta" = "Sett i gang";
 
 // MARK: - Onboarding v2
 "onboarding.back" = "Tilbake";
-"onboarding.welcome.bubble" = "Hei, jeg er Claud! 👋";
-"onboarding.welcome.body" = "En liten sky som har det bedre når du tar grønnere valg. Vi setter deg i gang – det tar under ett minutt.";
-"onboarding.react.title" = "Claud kjenner valgene dine";
-"onboarding.react.body" = "Hver aktivitet du logger, endrer hvordan Claud har det. Prøv:";
-"onboarding.react.bubble.idle" = "Kom igjen, velg en!";
-"onboarding.react.bubble.drive" = "Host… det er %@ kg CO₂ 😮‍💨";
-"onboarding.react.bubble.walk" = "Hurra! Du sparte nettopp %@ kg CO₂ 🌱";
-"onboarding.react.drive" = "Kjør 10 km";
-"onboarding.react.walk" = "Gå 5 km";
-"onboarding.react.hint" = "Trykk på et valg for å se Claud reagere";
+"onboarding.welcome.bubble" = "Hei, jeg er Emi! 👋";
+"onboarding.welcome.body" = "En liten sky som har det bedre når du tar grønnere valg. Vi setter deg i gang – det tar et minutt eller to.";
 "onboarding.budget.title" = "Sett ukebudsjettet ditt";
-"onboarding.budget.body" = "Claud sammenligner uken din med det. Du kan endre det når som helst.";
-"onboarding.budget.bubble" = "Hvor mye CO₂ sikter vi mot?";
-"onboarding.budget.ambitious" = "Ambisiøs";
-"onboarding.budget.target" = "1,5 °C-målet";
-"onboarding.budget.average" = "Globalt snitt";
-"onboarding.budget.perWeek" = "%d kg i uken";
-"onboarding.budget.recommended" = "Anbefalt";
 "onboarding.log.title" = "Logg din første aktivitet";
 "onboarding.log.body" = "Velg noe du har gjort i dag for å starte rekken din.";
 "onboarding.log.bubble" = "Hva har du gjort i dag?";
 "onboarding.log.bubble.green" = "For en start! Jeg har det strålende 🌱";
-"onboarding.log.bubble.emit" = "Logget! Vi utligner det sammen 💪";
+"onboarding.log.bubble.emit" = "Loggført! Nå vet vi hvor vi starter 💪";
 "onboarding.log.walk" = "Gikk 2 km";
 "onboarding.log.bike" = "Syklet 5 km";
 "onboarding.log.recycle" = "Resirkulerte 1 kg";
 "onboarding.log.bus" = "Tok bussen, 10 km";
 "onboarding.log.train" = "Tok toget, 20 km";
 "onboarding.log.car" = "Kjørte 10 km";
-"onboarding.log.saved" = "%@ kg CO₂ spart";
+"onboarding.log.saved" = "%@ kg CO₂ unngått";
 "onboarding.log.emitted" = "+%@ kg CO₂";
 "onboarding.log.cta" = "Logg";
 "onboarding.streak.title" = "Hold rekken i live";
@@ -402,3 +337,213 @@
 "weather.location.title" = "Se når det lønner seg å gå";
 "weather.location.body" = "Tillat posisjon for å få lokale vær- og lufttips.";
 "weather.location.settings" = "Slå på posisjon i Innstillinger for å få lokale vær- og lufttips.";
+
+// MARK: - 2.0
+"amount.avoided" = "%@ unngått";
+"budget.cut10" = "10 % under anslaget ditt";
+"budget.cut20" = "20 % under anslaget ditt";
+"budget.cut30" = "30 % under anslaget ditt";
+"budget.footer" = "Basert på reiser, mat og bolig. Varer og tjenester er ikke med, fordi de ikke kan loggføres dag for dag.";
+"budget.remaining" = "%@ kg igjen";
+"country.eu" = "Den europeiske union";
+"day.farOver" = "Langt over budsjettet";
+"day.near" = "Nær budsjettet";
+"day.over" = "Over budsjettet";
+"day.under" = "Under budsjettet";
+"day.wellUnder" = "Godt under budsjettet";
+"estimate.car" = "Bil";
+"estimate.flights" = "Flyreiser";
+"estimate.food" = "Mat";
+"estimate.goods" = "Varer og tjenester";
+"estimate.home" = "Energi hjemme";
+"footprint.note" = "Et anslag ut fra svarene dine, i CO₂e. Landsgjennomsnittet teller bare CO₂, inkludert importerte varer.";
+"footprint.parts" = "Hvor det kommer fra";
+"footprint.title" = "Mitt årlige fotavtrykk";
+"footprint.you" = "Du";
+"insight.avoided" = "Sammenlignet med bil eller strøm fra nettet. Det visker aldri ut utslippene dine.";
+"insight.better" = "%1$@ i stedet: %2$@, altså %3$@ mindre.";
+"insight.custom" = "Din egen verdi.";
+"insight.equals" = "Like mye som å kjøre %@ med bensinbil.";
+"insight.estimate" = "Tommelfingerregel, uten én bestemt kilde.";
+"insight.source" = "Kilde: %@";
+"learn.section" = "Beste steg og leksjoner";
+"lesson.done" = "Skjønner";
+"lesson.header" = "Ett minutts leksjon";
+"lesson.share.title" = "Del turen";
+"lesson.share.body" = "En vanlig bensinbil slipper ut rundt 0,17 kg CO₂e per km, uansett hvor mange som sitter i den. Er dere to, halveres andelen til hver.";
+"lesson.beef.title" = "Storfekjøtt er i en egen liga";
+"lesson.beef.body" = "Én kilo storfekjøtt fra kjøttfe gir rundt 99 kg CO₂e. Én kilo kylling gir rundt 10, og én kilo erter rundt 1.";
+"lesson.flight.title" = "Én flytur, mange bilturer";
+"lesson.flight.body" = "En kort tur-retur-flytur på 3 000 km gir rundt 450 kg CO₂e per person. Det tilsvarer over 2 600 km med bensinbil.";
+"lesson.grid.title" = "Samme vannkoker, ulikt strømnett";
+"lesson.grid.body" = "Én kWh strøm gir rundt 35 g CO₂e i Sverige og rundt 590 g i Polen. Derfor spør Emi hvilket land du bor i.";
+"lesson.heat.title" = "Én grad teller";
+"lesson.heat.body" = "Å brenne 1 m³ naturgass slipper ut rundt 2 kg CO₂. Skru varmen ned 1 °C, så sparer du omtrent 7 % av energien.";
+"lesson.walk.title" = "Null er ikke minus";
+"lesson.walk.body" = "Å gå eller sykle fjerner ikke CO₂ fra luften. Det unngår det en bil ville ha sluppet ut, så Emi viser det for seg og trekker det aldri fra.";
+"lesson.train.title" = "Femgangeren";
+"lesson.train.body" = "Et tog slipper ut rundt 35 g CO₂e per person per km. En bensinbil med én person slipper ut rundt 170 g, nesten fem ganger så mye.";
+"lesson.cheese.title" = "Ost teller også";
+"lesson.cheese.body" = "Én kilo ost gir rundt 24 kg CO₂e, mer enn én kilo svin eller kylling. Én liter melk gir rundt 3, soyadrikk rundt 1.";
+"lesson.stream.title" = "Alt betyr ikke like mye";
+"lesson.stream.body" = "En time med videostrømming gir rundt 36 g CO₂e, som å kjøre bensinbil i cirka 200 m. Reiser, mat og oppvarming er bedre steder å begynne.";
+"lesson.trees.title" = "Trær trenger tid";
+"lesson.trees.body" = "Et tre tar opp CO₂ sakte, over tiår, og bare så lenge det står. Plant gjerne av mange gode grunner, men kutt utslippene først.";
+"milestone.body" = "Du har unngått %@ CO₂ totalt. Fortsett sånn! 🌱";
+"onboarding.home.body" = "Mat og oppvarming er to av de største delene av de fleste fotavtrykk.";
+"onboarding.home.cta" = "Se fotavtrykket mitt";
+"onboarding.home.title" = "Hva spiser du?";
+"onboarding.result.title" = "Året ditt i CO₂";
+"onboarding.result.top" = "Din største del: %@";
+"onboarding.travel.body" = "Landet ditt avgjør CO₂-en i strømmen din. Omtrentlige svar holder.";
+"onboarding.travel.bubble" = "Hvor bor du, og hvordan kommer du deg rundt?";
+"onboarding.travel.title" = "Landet ditt og reisene dine";
+"onboarding.trip.bubble" = "Skal du noe sted? Ta meg med!";
+"onboarding.trip.bubble.on" = "Vi er i gang! Jeg teller.";
+"onboarding.welcome.title" = "Møt Emi!";
+"paywall.feature.report" = "Fotavtrykkrapport";
+"paywall.feature.report.detail" = "Seks måneder, del for del";
+"premium.report.message" = "Se seks måneder med transport, mat og hjem side om side, og hva som veier mest.";
+"premium.report.title" = "Se hvor CO₂-en din kommer fra";
+"profile.car" = "Bil";
+"profile.car.diesel" = "Diesel";
+"profile.car.electric" = "Elektrisk";
+"profile.car.none" = "Ingen bil";
+"profile.car.petrol" = "Bensin";
+"profile.car.pluginHybrid" = "Ladbar hybrid";
+"profile.country" = "Land";
+"profile.diet" = "Mat";
+"profile.diet.meatDaily" = "Kjøtt nesten hver dag";
+"profile.diet.meatSome" = "Litt kjøtt";
+"profile.diet.vegan" = "Vegansk";
+"profile.diet.vegetarian" = "Vegetarisk";
+"profile.heating" = "Oppvarming";
+"profile.heating.district" = "Fjernvarme";
+"profile.heating.electric" = "Strøm";
+"profile.heating.gas" = "Naturgass";
+"profile.heating.heatPump" = "Varmepumpe";
+"profile.heating.oil" = "Fyringsolje";
+"profile.heating.wood" = "Ved";
+"profile.kmPerWeek" = "Kjøring per uke";
+"profile.liters" = "Forbruk, l/100 km";
+"profile.longFlights" = "Lange flyreiser i året";
+"profile.passengers" = "Personer i bilen";
+"profile.shortFlights" = "Korte flyreiser i året";
+"profile.title" = "Om deg";
+"report.biggest" = "Største oppføringer denne måneden";
+"report.home" = "Hjem og varer";
+"report.lastMonth" = "Forrige måned: %@";
+"report.sixMonths" = "Siste seks måneder";
+"report.thisMonth" = "Denne måneden";
+"report.title" = "Detaljert rapport";
+"report.transport" = "Transport";
+"share.footer" = "Registrert med Emi & CO2";
+"sources.note" = "Verdiene er gjennomsnitt, så ditt virkelige tall kan være høyere eller lavere. Trær, gjenvinning, klær og gass bruker tommelfingerregler.";
+"sources.title" = "Hvor tallene kommer fra";
+"step.accept" = "Det gjør jeg";
+"step.check" = "Emi sjekker resultatet %@.";
+"step.flat" = "Ingen nedgang denne gangen. Det skjer. Prøv et annet steg.";
+"step.header" = "Ditt beste steg denne uken";
+"step.next" = "Neste steg";
+"step.nodata" = "For få oppføringer til å sammenligne. Loggfør litt mer, så kan Emi sjekke neste gang.";
+"step.other" = "Et annet";
+"step.saves" = "Sparer omtrent %@";
+"step.worked" = "Det virket: %@ mindre enn uken før.";
+"step.train" = "Ta tog eller buss i stedet for bil én gang";
+"step.walk" = "Gå eller sykle den neste korte turen";
+"step.share" = "Del én biltur med noen";
+"step.beef" = "Bytt ett måltid med storfe mot bønner eller kylling";
+"step.flight" = "Ta toget i stedet for én kort flytur";
+"step.gas" = "Skru varmen ned 1 °C";
+"trip.autostop.body" = "Du har ikke beveget deg på 20 minutter. Se over og lagre.";
+"trip.autostop.title" = "Turen din er avsluttet";
+"trip.avoided" = "Unngått";
+"trip.denied" = "Emi trenger posisjonen din under en tur. Slå den på i Innstillinger.";
+"trip.discard" = "Forkast turen";
+"trip.discard.confirm" = "Forkaste turen? Den kan ikke gjenopprettes.";
+"trip.history" = "Turene dine";
+"trip.history.empty" = "Registrerte turer vises her.";
+"trip.live.title" = "Tur nå";
+"trip.planner.body" = "Sammenlign CO₂ for hver måte å komme dit på.";
+"trip.planner.left" = "Gratis sammenligninger igjen: %d";
+"trip.planner.title" = "Ruteplanlegger";
+"trip.review.title" = "Hvordan var turen?";
+"trip.save" = "Lagre tur";
+"trip.start" = "Start tur";
+"trip.start.body" = "Emi skiller mellom gange, sykling og kjøring og viser CO₂ direkte, også på låst skjerm. Ruten blir på denne iPhonen.";
+"trip.start.title" = "Følg en tur direkte";
+"trip.stop" = "Avslutt tur";
+"trip.vehicle.now" = "Hvis du kjører, er det med…";
+"trip.vehicle.which" = "Hvilket kjøretøy var det? Emi husker ruten.";
+"whats_new.v20.name" = "Claud heter nå Emi, og appen heter Emi & CO2. Data og kjøp er som før.";
+"whats_new.v20.tracker" = "Direkte turer: trykk Start og se CO₂ for turen på låst skjerm.";
+"whats_new.v20.data" = "Nye CO₂-verdier for landet ditt, med kilder du kan åpne. Tidligere oppføringer beholder verdien.";
+"whats_new.v20.learn" = "Ett beste steg i uken, en sjekk av om det virket, og leksjoner på ett minutt.";
+"Today" = "I dag";
+"Better" = "Bedre";
+"Worse" = "Dårligere";
+"No data" = "Ingen data";
+"Presets" = "Forvalg";
+"Emi" = "Emi";
+"Location Access Needed" = "Trenger posisjon";
+"Open Settings" = "Åpne Innstillinger";
+"Not Now" = "Ikke nå";
+"Allow location access in Settings to see your position on the map and find nearby places." = "Tillat posisjon i Innstillinger for å se deg selv på kartet og finne steder i nærheten.";
+"Budget" = "Budsjett";
+"CO₂ Budget" = "CO₂-budsjett";
+"Weekly limit" = "Ukegrense";
+"Over budget this week" = "Over budsjettet denne uken";
+"Streak" = "Rekke";
+"Log today to start a streak!" = "Loggfør i dag for å starte en rekke!";
+"Good start — keep it going!" = "God start, fortsett!";
+"Building momentum!" = "Du får opp farten!";
+"One full week — amazing!" = "En hel uke, fantastisk!";
+"Incredible consistency!" = "Utrolig jevnt!";
+"Monthly Summary" = "Månedsoversikt";
+"Days logged" = "Dager loggført";
+"Avg/day" = "Snitt/dag";
+"Share my stats" = "Del tallene mine";
+"My CO₂ Footprint" = "Mitt CO₂-avtrykk";
+"Log Your Activities" = "Loggfør aktivitetene dine";
+"Don't forget to record today's CO₂ activities! 🌍" = "Husk å loggføre dagens CO₂! 🌍";
+"Milestone Reached! 🎉" = "Milepæl nådd! 🎉";
+"Enable daily reminder" = "Slå på daglig påminnelse";
+"Turn off reminders" = "Slå av påminnelser";
+"whats_new.v20.auto" = "Automatiske kjøreturer: Emi kan merke når du er i et kjøretøy og registrere turen.";
+"whats_new.v20.tips" = "Personlige tips ut fra vanene dine, skrevet på iPhonen din av Apple Intelligence.";
+"review.title" = "Hjelp flere med å finne Emi";
+"review.body" = "En anmeldelse i App Store hjelper andre med å oppdage appen og viser oss hva vi kan forbedre.";
+"review.cta" = "Skriv en anmeldelse";
+"ai.title" = "For deg";
+"ai.writing" = "Emi skriver tipsene dine …";
+"ai.failed" = "Emi kunne ikke skrive tips nå. Prøv igjen senere.";
+"ai.again" = "Skriv nye tips";
+"ai.note" = "Skrevet på denne iPhonen av Apple Intelligence, som kan ta feil. Emi beregner besparelsen.";
+"ai.enable" = "Slå på Apple Intelligence i Innstillinger for å få tips skrevet til deg.";
+"auto.title" = "Registrer kjøreturer automatisk";
+"auto.body" = "Emi merker når du er i et kjøretøy og lagrer turen. Det starter etter omtrent 500 m, så begynnelsen mangler og korte turer kan bli hoppet over.";
+"auto.always" = "For å registrere kjøreturer selv må Emi ha posisjonstilgang satt til Alltid i Innstillinger.";
+"auto.saved.title" = "Tur lagret";
+"auto.saved.body" = "%1$@, %2$@ CO₂e. Feil kjøretøy? Åpne turen for å endre det.";
+"trip.vehicle.label" = "Kjøretøy";
+"ai.fact" = "Siste 4 uker: %1$@ %2$@×, %3$@ CO₂e";
+"chart.byActivity" = "Per aktivitet";
+"chart.previous" = "Perioden før: %@";
+"chart.previousNow" = "Perioden før, på dette tidspunktet: %@";
+"chart.average" = "Snitt %@";
+"chart.earlier" = "Tidligere";
+"chart.later" = "Senere";
+"trends.usual" = "Omtrent som vanlig";
+"trends.new" = "Nytt denne uken";
+"trends.more" = "%@ mer enn vanlig";
+"trends.less" = "%@ mindre enn vanlig";
+"trends.note" = "De siste 7 dagene, sammenlignet med gjennomsnittsuken din i inntil 4 uker før. Hver søyle er én uke.";
+"trends.ideas" = "Ideer til neste uke";
+"trends.ai.note" = "Ideene skrives på denne iPhonen av Apple Intelligence, som kan ta feil. Emi beregner tallene.";
+"chart.style" = "Diagramtype";
+"chart.style.timeline" = "Totalt med snitt";
+"chart.style.groups" = "Per kategori";
+"chart.style.comparison" = "Med forrige periode";
+"days" = "dager";
+"streak.day" = "dag";
+"Checking weather…" = "Sjekker været …";

@@ -7,113 +7,51 @@
 
 import SwiftUI
 
+/// One activity in the log screen: what this entry comes to, large, and the value it is based on.
 struct ActivityEventTabView: View {
     @Environment(\.verticalSizeClass) var verticalSizeClass
-    
+
     var activity: Activity
-    
-    var currentCO2Emission: Double = 0.00
-    
-    var isHorizontal: Bool { verticalSizeClass == .compact }
-    
+    var currentCO2Emission: Double = 0
+
+    private var isHorizontal: Bool { verticalSizeClass == .compact }
+
     var body: some View {
-        VStack (alignment: .leading) {
-            HStack {
-                Text(activity.type.emoji)
-                    .font(.largeTitle)
-                
+        VStack(alignment: .leading, spacing: isHorizontal ? 4 : 12) {
+            HStack(spacing: 12) {
+                RoundIcon(emoji: activity.type.emoji)
                 Text(activity.displayName)
-                    .font(.title)
+                    .font(.emi(.title2))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+            }
+
+            VStack(alignment: .leading, spacing: 0) {
+                BigNumber(
+                    abs(currentCO2Emission).formatted(.number.precision(.fractionLength(2))), unit: "kg",
+                    size: isHorizontal ? 40 : 60,
+                    color: currentCO2Emission > 0 ? .orange : currentCO2Emission < 0 ? .green : .primary
+                )
+                Text(activity.type.isCO2Reducing ? "trip.avoided" : "CO₂ emitted")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: 4) {
+                Text("Reference")
+                Spacer(minLength: 8)
+                Text(verbatim: "\(abs(activity.co2Emission).formatted(.number.precision(.fractionLength(2)))) \(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
                     .fontWeight(.bold)
-                    .lineLimit(1)
             }
-                        
-            Group {
-                if isHorizontal {
-                    HStack(alignment: .center, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text("Reference")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            
-                            HStack (alignment: .lastTextBaseline, spacing: 2) {
-                                Text("\(activity.co2Emission, specifier: "%.2f")")
-                                    .font(.largeTitle)
-                                    .fontWeight(.bold)
-                                
-                                Text("\(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        
-                        Image(systemName: "arrow.left")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                        
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text("Actual")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            
-                            HStack (alignment: .lastTextBaseline, spacing: 2) {
-                                Text("\(currentCO2Emission, specifier: "%.2f")")
-                                    .font(.largeTitle)
-                                    .fontWeight(.bold)
-                                    .contentTransition(.numericText(value: currentCO2Emission))
-                                
-                                Text("\(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
-                                    .font(.caption)
-                            }
-                            .foregroundStyle(currentCO2Emission > 0 ? .red : currentCO2Emission == 0 ? .blue : .green)
-                        }
-                    }
-                } else {
-                    VStack(alignment: .leading, spacing: 2) {
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text("Reference")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            
-                            HStack (alignment: .lastTextBaseline, spacing: 2) {
-                                Text("\(activity.co2Emission, specifier: "%.2f")")
-                                    .font(.largeTitle)
-                                    .fontWeight(.bold)
-                                
-                                Text("\(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                        Image(systemName: "arrow.up")
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                        
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text("Actual")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            
-                            HStack (alignment: .lastTextBaseline, spacing: 2) {
-                                Text("\(currentCO2Emission, specifier: "%.2f")")
-                                    .font(.largeTitle)
-                                    .fontWeight(.bold)
-                                    .contentTransition(.numericText(value: currentCO2Emission))
-                                
-                                Text("\(activity.emissionUnit.rawValue)/\(activity.quantityUnit.rawValue)")
-                                    .font(.caption)
-                            }
-                            .foregroundStyle(currentCO2Emission > 0 ? .red : currentCO2Emission == 0 ? .blue : .green)
-                        }
-                    }
-                }
-            }
-            .padding(.top, 8)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
         }
-        .padding()
-        .frame(maxWidth: isHorizontal ? 400 : 300, alignment: .topLeading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .homeCard(padding: 20)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: 480)
+        .padding(.horizontal)
     }
 }
 

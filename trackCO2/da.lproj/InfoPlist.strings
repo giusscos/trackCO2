@@ -1,0 +1,6 @@
+/* Permission prompts shown by iOS. Keys match Info.plist. */
+"NSLocationWhenInUseUsageDescription" = "Emi bruger din lokalitet til at måle ture, du starter, planlægge ruter og vise lokalt vejr.";
+"NSHealthShareUsageDescription" = "Emi læser dine skridt og din gådistance fra appen Sundhed for at logge dine gåture automatisk.";
+"NSHealthUpdateUsageDescription" = "Emi læser dine skridt og din gådistance fra appen Sundhed for at logge dine gåture automatisk.";
+"NSMotionUsageDescription" = "Emi bruger bevægelsesdata til at skelne mellem gang, cykling og kørsel under en tur.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Med “Altid” mærker Emi, når du er i et køretøj, og registrerer turen. Dine ruter bliver på denne iPhone.";

@@ -50,7 +50,7 @@ struct EditActivityView: View {
                         }
                     } label: {
                         Text("Activity type")
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                     }
                 } header: {
                     Text("Type")
@@ -82,7 +82,7 @@ struct EditActivityView: View {
                             }
                         } label: {
                             Text("CO2 unit")
-                                .font(.headline)
+                                .font(.emi(.headline, .bold))
                         }
                         
                         Text("CO2e that is equivalent to CO2eq")
@@ -91,7 +91,7 @@ struct EditActivityView: View {
                     }
                     
                     Text("CO2 amount")
-                        .font(.headline)
+                        .font(.emi(.headline, .bold))
                     
                     HStack (spacing: 24) {
                         Button {
@@ -99,10 +99,8 @@ struct EditActivityView: View {
                                 co2Emission -= stepSize
                             }
                         } label: {
-                            Label("Minus", systemImage: "minus")
-                                .font(.title)
-                                .fontWeight(.bold)
-                                .labelStyle(.iconOnly)
+                            StepButtonLabel(symbol: "minus")
+                                .accessibilityLabel(Text("Minus"))
                         }
                         .contextMenu {
                             ForEach(stepOptions, id: \..self) { option in
@@ -126,8 +124,9 @@ struct EditActivityView: View {
                                 .foregroundStyle(.secondary)
                             
                             Text("\(co2Emission, specifier: "%.2f")")
-                                .font(.largeTitle)
-                                .fontWeight(.bold)
+                                .font(.system(size: 44, weight: .heavy, design: .rounded))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.5)
                                 .contentTransition(.numericText(value: co2Emission))
                             
                             Text("x\(stepSize, specifier: "%.2f")")
@@ -140,10 +139,8 @@ struct EditActivityView: View {
                                 co2Emission += stepSize
                             }
                         } label: {
-                            Label("Plus", systemImage: "plus")
-                                .font(.title)
-                                .fontWeight(.bold)
-                                .labelStyle(.iconOnly)
+                            StepButtonLabel(symbol: "plus")
+                                .accessibilityLabel(Text("Plus"))
                         }
                         .contextMenu {
                             ForEach(stepOptions, id: \..self) { option in
@@ -174,7 +171,7 @@ struct EditActivityView: View {
                     } label: {
                         Text("Delete activity".capitalized)
                             .padding(8)
-                            .font(.headline)
+                            .font(.emi(.headline, .bold))
                             .frame(maxWidth: .infinity, alignment: .center)
                     }
                     .buttonStyle(.borderedProminent)

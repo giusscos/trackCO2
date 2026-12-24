@@ -25,9 +25,10 @@ class Store {
     static let yearlyID = "fp_1999_1y_1w"
     static let lifetimeID = "com.giusscos.footprintLifetime"
     /// Plans offered on the paywall, in display order. The yearly plan (with free trial) sits in the middle and is preselected.
-    static let paywallProductIds: [String] = [monthlyID, yearlyID, lifetimeID]
+    static let paywallProductIds: [String] = [lifetimeID, yearlyID, monthlyID]
     let groupId: String = "21727569"
 
+    /// The family plan is no longer sold; its id stays so people who bought it keep access.
     let productLifetimeIds: [String] = ["com.giusscos.footprintFamilyLifetime", "com.giusscos.footprintLifetime"]
 
     var paywallProducts: [Product] {
@@ -87,10 +88,11 @@ class Store {
     @MainActor
     func requestProducts() async {
         do {
-            storeProducts = try await Product.products(for: productLifetimeIds)
-            
-            // request from the app store using the product ids (hardcoded)
-            subscriptions = try await Product.products(for: productIds)
+            // Assigned together: with only one list loaded, the paywall button could point at the wrong plan.
+            async let lifetime = Product.products(for: productLifetimeIds)
+            async let recurring = Product.products(for: productIds)
+            let loaded = try await (lifetime, recurring)
+            (storeProducts, subscriptions) = loaded
         } catch {
             print("Failed product request from app store server: \(error)")
         }

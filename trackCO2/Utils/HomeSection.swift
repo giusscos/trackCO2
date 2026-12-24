@@ -9,20 +9,24 @@ import SwiftUI
 /// Reorderable blocks on the Summary (Home) screen.
 enum HomeSection: String, CaseIterable, Identifiable, Codable, Hashable {
     case mascot
+    case learn
     case co2Chart
-    case weather
+    case footprint
     case healthKit
     case balance
     case budgetStreak
     case insights
     case trends
+    case weather
     case calendar
 
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
-        case .mascot: return "Claud"
+        case .mascot: return "Emi"
+        case .learn: return "learn.section"
+        case .footprint: return "footprint.title"
         case .co2Chart: return "This week CO2"
         case .weather: return "Weather"
         case .healthKit: return "Steps & Distance"
@@ -37,6 +41,8 @@ enum HomeSection: String, CaseIterable, Identifiable, Codable, Hashable {
     var systemImage: String {
         switch self {
         case .mascot: return "cloud.fill"
+        case .learn: return "graduationcap.fill"
+        case .footprint: return "globe.europe.africa.fill"
         case .co2Chart: return "chart.bar.fill"
         case .weather: return "cloud.sun.fill"
         case .healthKit: return "figure.walk"

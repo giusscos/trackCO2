@@ -12,32 +12,20 @@ struct StreakView: View {
     var streak: Int { calculateCurrentStreak(activities: activities) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Streak")
-                .font(.headline)
-
+        VStack(alignment: .leading, spacing: 6) {
+            CardHeader(title: "Streak", opens: false)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(streakEmoji)
-                    .font(.title2)
-                Text("\(streak)")
-                    .font(.title)
-                    .fontWeight(.bold)
-                    .foregroundStyle(streakValueColor)
-                Text("days")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                BigNumber("\(streak)", color: streak == 0 ? .secondary : .primary)
+                Text(streak == 1 ? "streak.day" : "days").font(.subheadline.weight(.bold))
+                Spacer(minLength: 0)
+                Text(streakEmoji).font(.title2)
             }
-
             Text(streakMessage)
-                .font(.caption)
-                .foregroundStyle(streak >= 1 ? streakValueColor.opacity(0.85) : .secondary)
-                .lineLimit(2)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding()
-        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 
     private var streakEmoji: String {
@@ -50,16 +38,7 @@ struct StreakView: View {
         }
     }
 
-    private var streakValueColor: Color {
-        switch streak {
-        case 0: return .secondary
-        case 1...6: return .green
-        case 7...13: return .mint
-        default: return .orange
-        }
-    }
-
-    private var streakMessage: String {
+    private var streakMessage: LocalizedStringKey {
         switch streak {
         case 0: return "Log today to start a streak!"
         case 1: return "Good start — keep it going!"

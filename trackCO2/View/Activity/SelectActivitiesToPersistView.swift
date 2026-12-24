@@ -17,9 +17,9 @@ struct SelectActivitiesToPersistView: View {
         NavigationStack {
             List(unpersistedActivities, id: \.type, selection: $selectedTypes) { activity in
                 HStack {
-                    Text(activity.type.emoji)
+                    RoundIcon(emoji: activity.type.emoji)
                     VStack(alignment: .leading) {
-                        Text(activity.displayName).font(.headline)
+                        Text(activity.displayName).font(.emi(.headline, .bold))
                         if !activity.activityDescription.isEmpty {
                             Text(activity.activityDescription).font(.subheadline).foregroundStyle(.secondary)
                         }

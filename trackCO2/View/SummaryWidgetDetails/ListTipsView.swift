@@ -17,9 +17,12 @@ struct ListTipsView: View {
 
     var body: some View {
         List {
+            if #available(iOS 26.0, *) {
+                PersonalTipsSection(events: activities.flatMap { $0.events ?? [] })
+            }
             if tips.isEmpty {
                 Text("No activities found. Start tracking your activities to get personalized tips!")
-                    .font(.headline)
+                    .font(.emi(.headline, .bold))
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding()
@@ -28,12 +31,11 @@ struct ListTipsView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             if let activity = tip.activity {
-                                Text(activity.type.emoji)
-                                    .font(.title2)
+                                RoundIcon(emoji: activity.type.emoji)
 
                                 VStack(alignment: .leading) {
                                     Text(activity.displayName)
-                                        .font(.headline)
+                                        .font(.emi(.headline, .bold))
                                     Text(tip.title)
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
@@ -41,7 +43,7 @@ struct ListTipsView: View {
                             } else {
                                 VStack(alignment: .leading) {
                                     Text(tip.title)
-                                        .font(.headline)
+                                        .font(.emi(.headline, .bold))
                                 }
                             }
 
@@ -63,7 +65,7 @@ struct ListTipsView: View {
                 }
             }
         }
-        .navigationTitle("Activity Tips")
+        .navigationTitle("Tips")
     }
 }
 

@@ -14,7 +14,7 @@ func calculateCO2Totals(activities: [Activity]) -> (consumption: Double, compens
     for activity in activities {
         guard let events = activity.events else { continue }
         for event in events {
-            let emission = event.quantity * activity.co2Emission
+            let emission = event.signedKg
 
             if emission > .zero {
                 totalConsumption += emission
@@ -67,38 +67,35 @@ func hasEnoughDataForTrends(activity: Activity) -> Bool {
     return uniqueDays.count >= 5
 }
 
-func getTopActivitiesByWeeklyUsage(activities: [Activity], limit: Int = 2) -> [Activity] {
-    let activitiesWithUsage = activities.map { activity in
-        (activity: activity, weeklyUsage: calculateWeeklyUsage(activity: activity))
-    }
-
-    return activitiesWithUsage
-        .filter { $0.weeklyUsage > 0 && hasEnoughDataForTrends(activity: $0.activity) }
-        .sorted { $0.weeklyUsage > $1.weeklyUsage }
-        .prefix(limit)
-        .map { $0.activity }
+/// The last seven days, counted as whole days and including today, so totals match the daily bars.
+func weekStart(now: Date = .now) -> Date {
+    let today = Calendar.current.startOfDay(for: now)
+    return Calendar.current.date(byAdding: .day, value: -6, to: today) ?? today
 }
 
-func calculateWeeklyCO2Health(activities: [Activity]) -> Double {
-    let calendar = Calendar.current
-    let now = Date()
-    let sevenDaysAgo = calendar.date(byAdding: .day, value: -7, to: now) ?? now
+/// Emissions of the last seven days, in kg.
+func calculateWeeklyEmitted(activities: [Activity], now: Date = .now) -> Double {
+    let start = weekStart(now: now)
+    let end = Calendar.current.date(byAdding: .day, value: 7, to: start) ?? now
+    return activities
+        .flatMap { $0.events ?? [] }
+        .filter { $0.createdAt >= start && $0.createdAt < end }
+        .reduce(0) { $0 + $1.emittedKg }
+}
 
-    var consumption: Double = 0
-    var compensation: Double = 0
+/// Mood from 0 to 1, based on the last seven days against the weekly budget. Avoided CO₂ never cancels emissions.
+func calculateWeeklyCO2Health(activities: [Activity], budget: Double? = nil) -> Double {
+    let start = weekStart()
+    guard activities.contains(where: { ($0.events ?? []).contains { $0.createdAt >= start } }) else { return 0.5 }
+    let stored = UserDefaults.standard.double(forKey: "weeklyBudgetKg")
+    let limit = budget ?? (stored > 0 ? stored : 115)
+    return healthScore(emitted: calculateWeeklyEmitted(activities: activities), budget: limit)
+}
 
-    for activity in activities {
-        guard let events = activity.events else { continue }
-        for event in events where event.createdAt >= sevenDaysAgo {
-            let emission = event.quantity * activity.co2Emission
-            if emission > 0 { consumption += emission }
-            else if emission < 0 { compensation += abs(emission) }
-        }
-    }
-
-    let total = consumption + compensation
-    guard total > 0 else { return 0.5 }
-    return min(compensation / total, 1.0)
+/// 1 with nothing emitted, 0.5 on budget, 0 at twice the budget.
+func healthScore(emitted: Double, budget: Double) -> Double {
+    guard budget > 0 else { return 0 }
+    return min(1, max(0, 1 - emitted / budget / 2))
 }
 
 func hasAnyTrendsData(activities: [Activity]) -> Bool {
@@ -107,42 +104,32 @@ func hasAnyTrendsData(activities: [Activity]) -> Bool {
     }
 }
 
-/// Returns the number of consecutive days (ending today) on which at least one activity event was logged.
-func calculateCurrentStreak(activities: [Activity]) -> Int {
+/// Days in a row with at least one entry, ending today unless told otherwise.
+func calculateCurrentStreak(activities: [Activity], endingOn end: Date = .now) -> Int {
     let calendar = Calendar.current
-    let allEvents = activities.flatMap { $0.events ?? [] }
-    guard !allEvents.isEmpty else { return 0 }
-
+    let days = dailyEmissions(activities: activities)
     var streak = 0
-    var checkDate = calendar.startOfDay(for: Date())
-
-    while true {
-        guard let nextDay = calendar.date(byAdding: .day, value: 1, to: checkDate) else { break }
-        let hasEvent = allEvents.contains { $0.createdAt >= checkDate && $0.createdAt < nextDay }
-        guard hasEvent else { break }
+    var day = calendar.startOfDay(for: end)
+    while days[day] != nil {
         streak += 1
-        guard let prevDay = calendar.date(byAdding: .day, value: -1, to: checkDate) else { break }
-        checkDate = prevDay
+        guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+        day = calendar.startOfDay(for: previous)
     }
-
     return streak
 }
 
-/// Returns the net CO₂ (kg) for a given calendar day, or nil if no events were logged that day.
-func calculateDailyNetCO2(activities: [Activity], for date: Date) -> Double? {
+/// CO₂ emitted (kg) per logged day, keyed by the start of the day. Reads every entry once.
+func dailyEmissions(activities: [Activity]) -> [Date: Double] {
     let calendar = Calendar.current
-    let startOfDay = calendar.startOfDay(for: date)
-    guard let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay) else { return nil }
-
-    var hasData = false
-    var net = 0.0
-
-    for activity in activities {
-        for event in activity.events ?? [] where event.createdAt >= startOfDay && event.createdAt < endOfDay {
-            net += event.quantity * activity.co2Emission
-            hasData = true
+    var days: [Date: Double] = [:]
+    // Entries come in runs of the same day, so remember the last day instead of asking the calendar each time.
+    var current: DateInterval?
+    for event in activities.flatMap({ $0.events ?? [] }) {
+        let date = event.createdAt
+        if current == nil || date < current!.start || date >= current!.end {
+            current = calendar.dateInterval(of: .day, for: date)
         }
+        if let start = current?.start { days[start, default: 0] += event.emittedKg }
     }
-
-    return hasData ? net : nil
+    return days
 }

@@ -18,5 +18,9 @@
 	</array>
 	<key>com.apple.developer.weatherkit</key>
 	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.giusscos.trackCO2</string>
+	</array>
 </dict>
 </plist>

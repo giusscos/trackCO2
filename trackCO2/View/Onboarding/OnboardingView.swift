@@ -10,7 +10,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     private enum Step: Int, CaseIterable {
-        case welcome, react, budget, firstLog, streak, paywall
+        case welcome, travel, home, result, firstLog, trip, streak, paywall
     }
 
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
@@ -19,13 +19,15 @@ struct OnboardingView: View {
     @State private var step: Step = .welcome
     @State private var isMovingForward = true
     @State private var isHealthConnected = false
+    @State private var profile = FootprintProfile.current
+    @Environment(\.modelContext) private var modelContext
 
     /// Steps shown with progress dots; the paywall stands on its own.
     private var progressSteps: [Step] { Step.allCases.filter { $0 != .paywall } }
 
     var body: some View {
         ZStack {
-            Color(.systemBackground).ignoresSafeArea()
+            Color(.systemGroupedBackground).ignoresSafeArea()
 
             if step == .paywall {
                 PaywallView(
@@ -43,6 +45,9 @@ struct OnboardingView: View {
             }
         }
         .animation(.spring(duration: 0.45, bounce: 0.15), value: step)
+        #if DEBUG
+        .onAppear { step = Step(rawValue: UserDefaults.standard.integer(forKey: "onboardingStep")) ?? .welcome }
+        #endif
     }
 
     private var pageTransition: AnyTransition {
@@ -58,7 +63,7 @@ struct OnboardingView: View {
                 goBack()
             } label: {
                 Image(systemName: "chevron.left")
-                    .font(.headline)
+                    .font(.emi(.headline, .bold))
                     .frame(width: 36, height: 36)
                     .contentShape(Rectangle())
             }
@@ -87,12 +92,19 @@ struct OnboardingView: View {
         switch step {
         case .welcome:
             OnboardingWelcomeStep(onNext: goForward)
-        case .react:
-            OnboardingReactStep(onNext: goForward)
-        case .budget:
-            OnboardingBudgetStep(onNext: goForward)
+        case .travel:
+            OnboardingTravelStep(profile: $profile, onNext: goForward)
+        case .home:
+            OnboardingHomeStep(profile: $profile) {
+                EmissionUpdater.apply(profile, in: modelContext)
+                goForward()
+            }
+        case .result:
+            OnboardingResultStep(profile: profile, onNext: goForward)
         case .firstLog:
             OnboardingFirstLogStep(onNext: goForward)
+        case .trip:
+            OnboardingTripStep(onNext: goForward)
         case .streak:
             OnboardingStreakStep(isHealthConnected: $isHealthConnected, onNext: goForward)
         case .paywall:
@@ -122,7 +134,7 @@ struct OnboardingView: View {
 
 // MARK: - Shared Layout
 
-/// Claud with a speech bubble above, used at the top of every step.
+/// Emi with a speech bubble above, used at the top of every step.
 private struct OnboardingClaud: View {
     let score: Double
     let message: String
@@ -168,7 +180,7 @@ private struct OnboardingStepLayout<Header: View, Content: View, Footer: View>: 
 
                     VStack(spacing: 8) {
                         Text(title)
-                            .font(.system(.title, design: .rounded, weight: .bold))
+                            .font(.emi(.largeTitle))
                         Text(message)
                             .font(.body)
                             .foregroundStyle(.secondary)
@@ -202,10 +214,10 @@ private struct OnboardingPrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.headline)
+                .font(.emi(.headline, .bold))
                 .foregroundStyle(Color(.systemBackground))
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: 58)
                 .background(Color.accentColor.opacity(isEnabled ? 1 : 0.3), in: Capsule())
         }
         .disabled(!isEnabled)
@@ -247,7 +259,7 @@ private struct OnboardingOptionCard<Trailing: View>: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: title)
-                        .font(.headline)
+                        .font(.emi(.headline, .bold))
                     if let subtitle {
                         Text(verbatim: subtitle)
                             .font(.caption)
@@ -259,12 +271,12 @@ private struct OnboardingOptionCard<Trailing: View>: View {
                 trailing()
             }
             .padding(12)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 1.5)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 2.5)
             }
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: isSelected)
@@ -278,7 +290,7 @@ private struct OnboardingWelcomeStep: View {
 
     var body: some View {
         OnboardingStepLayout(
-            title: "Meet Claud!",
+            title: "onboarding.welcome.title",
             message: "onboarding.welcome.body",
             header: {
                 OnboardingClaud(
@@ -295,149 +307,236 @@ private struct OnboardingWelcomeStep: View {
     }
 }
 
-// MARK: - 2. Claud reacts
+// MARK: - 2. Travel
 
-private struct OnboardingReactStep: View {
-    let onNext: () -> Void
-
-    private enum Choice { case drive, walk }
-
-    @State private var choice: Choice? = nil
-
-    private var score: Double {
-        switch choice {
-        case .drive: return 0.12
-        case .walk: return 0.95
-        case nil: return 0.5
-        }
-    }
-
-    private var bubble: String {
-        switch choice {
-        case .drive: return String(format: String(localized: "onboarding.react.bubble.drive"), 1.5.formatted())
-        case .walk: return String(format: String(localized: "onboarding.react.bubble.walk"), 0.75.formatted())
-        case nil: return String(localized: "onboarding.react.bubble.idle")
-        }
-    }
+/// One question with a menu, in the same card style as the other steps.
+private struct OnboardingMenuCard<Value: Hashable & Identifiable>: View {
+    let emoji: String
+    let title: LocalizedStringKey
+    let options: [Value]
+    let label: (Value) -> String
+    @Binding var selection: Value
 
     var body: some View {
-        OnboardingStepLayout(
-            title: "onboarding.react.title",
-            message: "onboarding.react.body",
-            header: {
-                OnboardingClaud(score: score, message: bubble)
-            },
-            content: {
-                HStack(spacing: 12) {
-                    choiceButton(.drive, emoji: "🚗", title: String(localized: "onboarding.react.drive"),
-                                 detail: String(format: String(localized: "onboarding.log.emitted"), 1.5.formatted()), color: .orange)
-                    choiceButton(.walk, emoji: "🚶", title: String(localized: "onboarding.react.walk"),
-                                 detail: String(format: String(localized: "onboarding.log.saved"), 0.75.formatted()), color: .green)
+        HStack(spacing: 12) {
+            Text(verbatim: emoji).font(.title2)
+                .frame(width: 44, height: 44)
+                .background(Color.secondary.opacity(0.1), in: Circle())
+            Text(title).font(.emi(.headline, .bold))
+            Spacer()
+            Menu {
+                Picker(title, selection: $selection) {
+                    ForEach(options) { Text(verbatim: label($0)).tag($0) }
                 }
-            },
-            footer: {
-                OnboardingPrimaryButton(title: "Next", isEnabled: choice != nil, action: onNext)
-                Text("onboarding.react.hint")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .opacity(choice == nil ? 1 : 0)
+            } label: {
+                HStack(spacing: 4) {
+                    Text(verbatim: label(selection)).multilineTextAlignment(.trailing)
+                    Image(systemName: "chevron.up.chevron.down").font(.caption)
+                }
+                .font(.subheadline.weight(.semibold))
             }
-        )
-        .sensoryFeedback(trigger: choice) { _, new in
-            new == .walk ? .success : .warning
         }
-    }
-
-    private func choiceButton(_ value: Choice, emoji: String, title: String, detail: String, color: Color) -> some View {
-        let isSelected = choice == value
-        return Button {
-            withAnimation(.spring(duration: 0.4, bounce: 0.3)) { choice = value }
-        } label: {
-            VStack(spacing: 6) {
-                Text(verbatim: emoji)
-                    .font(.system(size: 40))
-                    .scaleEffect(isSelected ? 1.15 : 1)
-                Text(verbatim: title)
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                Text(verbatim: detail)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(color)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .strokeBorder(isSelected ? color : .clear, lineWidth: 2)
-            }
-            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        }
-        .buttonStyle(.plain)
+        .padding(12)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
 }
 
-// MARK: - 3. Weekly budget
+private struct OnboardingStepperCard: View {
+    let emoji: String
+    let title: LocalizedStringKey
+    let value: String
+    let onStep: (Int) -> Void
 
-private struct OnboardingBudgetStep: View {
-    let onNext: () -> Void
-
-    @AppStorage("weeklyBudgetKg") private var weeklyBudgetKg: Double = 115.0
-
-    private struct Option: Identifiable {
-        let emoji: String
-        let titleKey: String.LocalizationValue
-        let kg: Double
-        var id: Double { kg }
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(verbatim: emoji).font(.title2)
+                .frame(width: 44, height: 44)
+                .background(Color.secondary.opacity(0.1), in: Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.emi(.headline, .bold))
+                Text(verbatim: value).font(.subheadline).foregroundStyle(.secondary).monospacedDigit()
+            }
+            Spacer()
+            Stepper(title, onIncrement: { onStep(1) }, onDecrement: { onStep(-1) }).labelsHidden()
+        }
+        .padding(12)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
     }
+}
 
-    private let options: [Option] = [
-        Option(emoji: "🌱", titleKey: "onboarding.budget.ambitious", kg: 50),
-        Option(emoji: "🌍", titleKey: "onboarding.budget.target", kg: 115),
-        Option(emoji: "🏙️", titleKey: "onboarding.budget.average", kg: 180),
-    ]
+private struct OnboardingTravelStep: View {
+    @Binding var profile: FootprintProfile
+    let onNext: () -> Void
 
     var body: some View {
         OnboardingStepLayout(
-            title: "onboarding.budget.title",
-            message: "onboarding.budget.body",
+            title: "onboarding.travel.title",
+            message: "onboarding.travel.body",
             header: {
-                OnboardingClaud(score: 0.75, message: String(localized: "onboarding.budget.bubble"), scale: 1.1)
+                OnboardingClaud(score: 0.75, message: String(localized: "onboarding.travel.bubble"), scale: 0.7)
             },
             content: {
                 VStack(spacing: 10) {
-                    ForEach(options) { option in
+                    OnboardingMenuCard(
+                        emoji: profile.country.flag, title: "profile.country", options: CountryData.sortedByName,
+                        label: \.name,
+                        selection: Binding(get: { profile.country }, set: { profile.countryCode = $0.code })
+                    )
+                    OnboardingMenuCard(
+                        emoji: "🚗", title: "profile.car", options: CarType.allCases,
+                        label: \.title, selection: $profile.car
+                    )
+                    if profile.car != .none {
+                        OnboardingStepperCard(emoji: "🛣️", title: "profile.kmPerWeek", value: DistanceFormat.string(km: profile.carKmPerWeek)) {
+                            profile.carKmPerWeek = min(1500, max(0, profile.carKmPerWeek + Double($0) * 25))
+                        }
+                    }
+                    OnboardingStepperCard(emoji: "✈️", title: "profile.shortFlights", value: "\(profile.shortFlightsPerYear)") {
+                        profile.shortFlightsPerYear = min(50, max(0, profile.shortFlightsPerYear + $0))
+                    }
+                    OnboardingStepperCard(emoji: "🌏", title: "profile.longFlights", value: "\(profile.longFlightsPerYear)") {
+                        profile.longFlightsPerYear = min(50, max(0, profile.longFlightsPerYear + $0))
+                    }
+                }
+                .animation(.spring(duration: 0.3), value: profile.car)
+            },
+            footer: { OnboardingPrimaryButton(title: "Next", action: onNext) }
+        )
+    }
+}
+
+// MARK: - 3. Home and food
+
+private struct OnboardingHomeStep: View {
+    @Binding var profile: FootprintProfile
+    let onNext: () -> Void
+
+    var body: some View {
+        OnboardingStepLayout(
+            title: "onboarding.home.title",
+            message: "onboarding.home.body",
+            header: { MascotFace(mascot: .tri, width: 120) },
+            content: {
+                VStack(spacing: 10) {
+                    ForEach(Diet.allCases) { diet in
                         OnboardingOptionCard(
-                            emoji: option.emoji,
-                            title: String(localized: option.titleKey),
-                            subtitle: String(format: String(localized: "onboarding.budget.perWeek"), Int(option.kg)),
-                            isSelected: weeklyBudgetKg == option.kg,
-                            trailing: {
-                                if option.kg == 115 {
-                                    Text("onboarding.budget.recommended")
-                                        .font(.system(size: 10, weight: .heavy, design: .rounded))
-                                        .textCase(.uppercase)
-                                        .foregroundStyle(.white)
-                                        .padding(.horizontal, 7)
-                                        .padding(.vertical, 3)
-                                        .background(Color.green, in: Capsule())
-                                }
-                            },
-                            action: {
-                                withAnimation(.spring(duration: 0.25)) { weeklyBudgetKg = option.kg }
-                            }
+                            emoji: diet.emoji, title: diet.title, isSelected: profile.diet == diet,
+                            trailing: { EmptyView() },
+                            action: { profile.diet = diet }
                         )
                     }
+                    OnboardingMenuCard(
+                        emoji: "🌡️", title: "profile.heating", options: Heating.allCases,
+                        label: \.title, selection: $profile.heating
+                    )
+                }
+            },
+            footer: { OnboardingPrimaryButton(title: "onboarding.home.cta", action: onNext) }
+        )
+    }
+}
+
+// MARK: - 4. Estimate and weekly budget
+
+private struct OnboardingResultStep: View {
+    let profile: FootprintProfile
+    let onNext: () -> Void
+
+    @AppStorage("weeklyBudgetKg") private var weeklyBudgetKg: Double = 115.0
+    @State private var cut = 0.2
+
+    var body: some View {
+        let estimate = FootprintEstimate(profile: profile)
+        OnboardingStepLayout(
+            title: "onboarding.result.title",
+            message: "footprint.note",
+            header: { MascotFace(mascot: .ert, width: 110) },
+            content: {
+                VStack(alignment: .leading, spacing: 16) {
+                    FootprintComparison(profile: profile)
+                        .padding()
+                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    // Goods are a flat assumption, so they never count as "your" biggest part.
+                    if let top = estimate.parts.first(where: { $0.part != .goods }) {
+                        Text(verbatim: String(format: String(localized: "onboarding.result.top"), "\(top.part.emoji) \(top.part.title)"))
+                            .font(.emi(.headline, .bold))
+                    }
+                    Text("onboarding.budget.title").font(.emi(.headline, .bold))
+                    HStack(spacing: 8) {
+                        ForEach([0.1, 0.2, 0.3], id: \.self) { value in
+                            Button {
+                                cut = value
+                            } label: {
+                                VStack(spacing: 2) {
+                                    Text(verbatim: "−\(Int(value * 100))%").font(.emi(.title2))
+                                    Text(verbatim: "\(Int(estimate.weeklyBudget(cut: value))) kg").font(.caption).foregroundStyle(.secondary)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 72)
+                                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(cut == value ? Color.primary : .clear, lineWidth: 2.5)
+                                }
+                                .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(cut == value ? .isSelected : [])
+                        }
+                    }
+                    .sensoryFeedback(.selection, trigger: cut)
                 }
             },
             footer: {
-                OnboardingPrimaryButton(title: "Next", action: onNext)
+                OnboardingPrimaryButton(title: "Next") {
+                    weeklyBudgetKg = estimate.weeklyBudget(cut: cut)
+                    onNext()
+                }
             }
         )
     }
 }
 
-// MARK: - 4. First activity
+// MARK: - 6. First live trip
+
+private struct OnboardingTripStep: View {
+    let onNext: () -> Void
+    @State private var tracker = TripTracker.shared
+
+    var body: some View {
+        OnboardingStepLayout(
+            title: "trip.start.title",
+            message: "trip.start.body",
+            header: {
+                OnboardingClaud(
+                    score: 0.9,
+                    message: String(localized: tracker.phase == .tracking ? "onboarding.trip.bubble.on" : "onboarding.trip.bubble"),
+                    scale: 1.3
+                )
+            },
+            content: {
+                HStack(spacing: 24) {
+                    ForEach(["figure.walk", "bicycle", "car.fill", "bus.fill", "tram.fill"], id: \.self) {
+                        Image(systemName: $0).font(.title2)
+                    }
+                }
+                .foregroundStyle(.green)
+                .accessibilityHidden(true)
+                if tracker.locationDenied {
+                    Text("trip.denied").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+            },
+            footer: {
+                if tracker.phase == .tracking || tracker.locationDenied {
+                    OnboardingPrimaryButton(title: "Next", action: onNext)
+                } else {
+                    OnboardingPrimaryButton(title: "trip.start") { tracker.start() }
+                    OnboardingSecondaryButton(title: "Maybe Later", action: onNext)
+                }
+            }
+        )
+    }
+}
+
+// MARK: - 5. First activity
 
 private struct OnboardingFirstLogStep: View {
     let onNext: () -> Void
@@ -542,13 +641,13 @@ private struct OnboardingFirstLogStep: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 1.5)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(isSelected ? Color.primary : .clear, lineWidth: 2.5)
             }
             .opacity(loggedEmission != nil && !isSelected ? 0.4 : 1)
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: isSelected)
@@ -579,7 +678,7 @@ private struct OnboardingFirstLogStep: View {
     }
 }
 
-// MARK: - 5. Streak, reminder and Apple Health
+// MARK: - 7. Streak, reminder and Apple Health
 
 private struct OnboardingStreakStep: View {
     @Binding var isHealthConnected: Bool

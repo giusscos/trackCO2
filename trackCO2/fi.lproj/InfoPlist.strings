@@ -1,0 +1,6 @@
+/* Permission prompts shown by iOS. Keys match Info.plist. */
+"NSLocationWhenInUseUsageDescription" = "Emi käyttää sijaintiasi aloittamiesi matkojen mittaamiseen, reittien suunnitteluun ja paikalliseen säähän.";
+"NSHealthShareUsageDescription" = "Emi lukee askeleesi ja kävelymatkasi Terveys-apista ja kirjaa kävelyt automaattisesti.";
+"NSHealthUpdateUsageDescription" = "Emi lukee askeleesi ja kävelymatkasi Terveys-apista ja kirjaa kävelyt automaattisesti.";
+"NSMotionUsageDescription" = "Emi erottaa liiketietojen avulla kävelyn, pyöräilyn ja ajamisen matkan aikana.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Kun valitset ”Aina”, Emi huomaa, kun olet kulkuneuvossa, ja tallentaa matkan. Reittisi pysyvät tässä iPhonessa.";

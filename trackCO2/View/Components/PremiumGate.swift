@@ -7,6 +7,7 @@ import SwiftUI
 
 enum PremiumFeature: String, CaseIterable, Identifiable {
     case trips
+    case report
     case tips
     case trends
     case weatherForecast
@@ -20,6 +21,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .trips: return "map.fill"
+        case .report: return "chart.pie.fill"
         case .tips: return "lightbulb.fill"
         case .trends: return "chart.line.uptrend.xyaxis"
         case .weatherForecast: return "cloud.sun.fill"
@@ -33,6 +35,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var accent: Color {
         switch self {
         case .trips: return .blue
+        case .report: return .teal
         case .tips: return .yellow
         case .trends: return .purple
         case .weatherForecast: return .cyan
@@ -47,6 +50,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var paywallTitle: LocalizedStringKey {
         switch self {
         case .trips: return "paywall.feature.trips"
+        case .report: return "paywall.feature.report"
         case .tips: return "paywall.feature.tips"
         case .trends: return "paywall.feature.trends"
         case .weatherForecast: return "paywall.feature.weather"
@@ -60,6 +64,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var paywallSubtitle: LocalizedStringKey {
         switch self {
         case .trips: return "paywall.feature.trips.detail"
+        case .report: return "paywall.feature.report.detail"
         case .tips: return "paywall.feature.tips.detail"
         case .trends: return "paywall.feature.trends.detail"
         case .weatherForecast: return "paywall.feature.weather.detail"
@@ -72,8 +77,9 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
 
     var navigationTitle: LocalizedStringKey {
         switch self {
-        case .trips: return "Trips"
-        case .tips: return "Activity Tips"
+        case .trips: return "trip.planner.title"
+        case .report: return "report.title"
+        case .tips: return "Tips"
         case .trends: return "Trends"
         case .weatherForecast: return "Weather Forecast"
         case .calendar: return "Activity Calendar"
@@ -86,6 +92,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var headline: LocalizedStringKey {
         switch self {
         case .trips: return "premium.trips.title"
+        case .report: return "premium.report.title"
         case .tips: return "premium.tips.title"
         case .trends: return "premium.trends.title"
         case .weatherForecast: return "premium.weather.title"
@@ -99,6 +106,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     var message: LocalizedStringKey {
         switch self {
         case .trips: return "premium.trips.message"
+        case .report: return "premium.report.message"
         case .tips: return "premium.tips.message"
         case .trends: return "premium.trends.message"
         case .weatherForecast: return "premium.weather.message"
@@ -110,7 +118,7 @@ enum PremiumFeature: String, CaseIterable, Identifiable {
     }
 }
 
-/// Shows `content` to Claud+ members and an upsell screen to everyone else.
+/// Shows `content` to Emi+ members and an upsell screen to everyone else.
 struct PremiumGate<Content: View>: View {
     enum Presentation {
         /// Pushed inside an existing NavigationStack.
@@ -172,13 +180,13 @@ struct PremiumLockedView: View {
                 .padding(.top, 32)
 
                 VStack(spacing: 8) {
-                    Text("Claud+")
+                    Text(verbatim: "Emi+")
                         .font(.caption.weight(.bold))
                         .textCase(.uppercase)
                         .foregroundStyle(.tint)
 
                     Text(feature.headline)
-                        .font(.title2.weight(.bold))
+                        .font(.emi(.title))
 
                     Text(feature.message)
                         .font(.body)
@@ -186,16 +194,7 @@ struct PremiumLockedView: View {
                 }
                 .multilineTextAlignment(.center)
 
-                Button {
-                    showPaywall = true
-                } label: {
-                    Text("premium.cta")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
+                CapsuleButton("premium.cta") { showPaywall = true }
                 .padding(.top, 8)
 
                 Text("premium.footnote")
@@ -206,6 +205,7 @@ struct PremiumLockedView: View {
             .padding(.horizontal, 32)
             .frame(maxWidth: .infinity)
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle(feature.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -229,7 +229,7 @@ struct PremiumLockedView: View {
     }
 }
 
-/// Small Home card inviting free users to try Claud+.
+/// Small Home card inviting free users to try Emi+.
 struct ClaudPlusBannerView: View {
     @State private var showPaywall = false
 
@@ -246,7 +246,7 @@ struct ClaudPlusBannerView: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("premium.banner.title")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.emi(.headline))
                         .foregroundStyle(.primary)
                     Text("premium.banner.message")
                         .font(.caption)
@@ -256,12 +256,10 @@ struct ClaudPlusBannerView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 Image(systemName: "chevron.right")
-                    .font(.headline)
+                    .font(.emi(.headline, .bold))
                     .foregroundStyle(.secondary)
             }
-            .padding()
-            .background(.ultraThinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .homeCard()
         }
         .buttonStyle(.plain)
         .sheet(isPresented: $showPaywall) {

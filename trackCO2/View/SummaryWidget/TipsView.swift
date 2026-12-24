@@ -20,33 +20,25 @@ struct TipsView: View {
     }
 
     var body: some View {
-        VStack (alignment: .leading) {
+        VStack(alignment: .leading, spacing: 6) {
             NavigationLink {
                 PremiumGate(feature: .tips) {
                     ListTipsView()
                 }
             } label: {
-                HStack {
-                    Text("Tips")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    Label("Navigate to", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                }
+                CardHeader(title: "Tips")
             }
-            .font(.headline)
+            .buttonStyle(.plain)
 
             if let tip = topTip {
                 Text(tip.message)
-                    .fontWeight(.bold)
-                    .lineLimit(2)
+                    .font(.emi(.headline))
+                    .lineLimit(6)
+                    .minimumScaleFactor(0.85)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding()
-        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 

@@ -1,0 +1,7 @@
+"widget.name" = "Den här veckan";
+"widget.description" = "Se hur mycket CO₂ som är kvar i din budget, dag för dag.";
+"widget.left" = "kvar av %@";
+"widget.over" = "över din budget på %@";
+"widget.empty" = "budget för 7 dagar";
+"widget.log" = "Logga";
+"widget.trip" = "Resor";

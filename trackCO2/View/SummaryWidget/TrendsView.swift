@@ -11,28 +11,19 @@ import SwiftData
 struct TrendsView: View {
     @Query var activities: [Activity] = []
     
-    var topActivities: [Activity] {
-        getTopActivitiesByWeeklyUsage(activities: activities, limit: 4)
-    }
-    
     var body: some View {
+        let trends = ActivityTrend.all(activities: activities).prefix(3)
         VStack (alignment: .leading) {
             NavigationLink {
                 PremiumGate(feature: .trends) {
                     ListTrendsView()
                 }
             } label: {
-                HStack {
-                    Text("Trends")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                    Label("Navigate to", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                }
+                CardHeader(title: "Trends")
             }
-            .font(.headline)
+            .buttonStyle(.plain)
             
-            if topActivities.isEmpty {
+            if trends.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("No activity data yet")
                         .font(.subheadline)
@@ -44,34 +35,16 @@ struct TrendsView: View {
                 }
                 .padding(.vertical)
             } else {
-                VStack(alignment: .leading, spacing: 24) {
-                    ForEach(Array(topActivities.enumerated()), id: \.element.id) { index, activity in
-                        HStack {
-                            Text(activity.type.emoji)
-                                .font(.title)
-                            
-                            Text(activity.type.rawValue)
-                                .font(.headline)
-                                .lineLimit(1)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            
-                            Text("\(calculateWeeklyUsage(activity: activity), specifier: "%.0f")\(activity.quantityUnit.rawValue)/Week")
-                                .font(.headline)
-                                .foregroundStyle(activity.type.isCO2Reducing ? .green : .red)
-                        }
-                        
-                        if index < topActivities.count - 1 {
-                            Divider()
-                        }
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(trends) { trend in
+                        TrendRow(trend: trend)
+                        if trend.id != trends.last?.id { Divider() }
                     }
                 }
-                .padding(.vertical)
+                .padding(.top, 4)
             }
         }
-        .padding()
-        .frame(maxWidth: .infinity)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 

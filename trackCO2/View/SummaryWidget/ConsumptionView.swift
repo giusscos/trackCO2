@@ -12,40 +12,20 @@ struct ConsumptionView: View {
     @Query var activities: [Activity] = []
     
     var body: some View {
-        VStack (alignment: .leading) {
+        VStack(alignment: .leading, spacing: 6) {
             NavigationLink {
-                ListConsumptionView()
+                EntriesView(kind: .emitted)
             } label: {
-                HStack {
-                    Text("Consumption")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .lineLimit(1)
-
-                    Label("Navigate to", systemImage: "chevron.right")
-                        .labelStyle(.iconOnly)
-                }
+                CardHeader(title: "Consumption")
             }
-            .font(.headline)
-
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: "smoke.fill")
-                    .font(.title3)
-                    .foregroundStyle(.orange)
-                (
-                    Text("\(calculateCO2Totals(activities: activities).consumption, specifier: "%.2f")")
-                        .font(.title)
-                        .fontWeight(.bold)
-                    +
-                    Text("kg")
-                        .font(.caption)
-                        .fontWeight(.medium)
-                )
+            .buttonStyle(.plain)
+            HStack(spacing: 8) {
+                BigNumber(BigNumber.kg(calculateCO2Totals(activities: activities).consumption), unit: "kg", size: 36)
+                Spacer(minLength: 0)
+                Image(systemName: "smoke.fill").font(.title2).foregroundStyle(.orange)
             }
         }
-        .padding()
-        .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 

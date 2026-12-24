@@ -54,16 +54,32 @@ class NotificationManager {
     /// Fires a one-shot milestone notification (deduped by milestone value).
     func sendMilestoneNotification(offsetKg: Double) {
         let id = "co2.milestone-\(Int(offsetKg))"
+        guard !UserDefaults.standard.bool(forKey: id) else { return }
+        UserDefaults.standard.set(true, forKey: id)
         UNUserNotificationCenter.current().getPendingNotificationRequests { pending in
             guard !pending.contains(where: { $0.identifier == id }) else { return }
             let content = UNMutableNotificationContent()
             content.title = String(localized: "Milestone Reached! 🎉")
-            content.body = String(localized: "You've offset \(String(format: "%.0f", offsetKg)) kg CO₂ total! Keep it up! 🌱")
+            content.body = String(format: String(localized: "milestone.body"), "\(Int(offsetKg)) kg")
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
             let request = UNNotificationRequest(identifier: id, content: content, trigger: trigger)
             UNUserNotificationCenter.current().add(request)
         }
+    }
+
+    /// Permission for trip messages only. Doesn't switch on the daily reminder.
+    func requestTripAlerts() async {
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
+        await checkAuthorization()
+    }
+
+    func tripSaved(distance: String, kg: String) {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "auto.saved.title")
+        content.body = String(format: String(localized: "auto.saved.body"), distance, kg)
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
     }
 
     func cancelReminders() {

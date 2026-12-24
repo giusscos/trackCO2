@@ -40,143 +40,146 @@ struct CalendarHeatmapView: View {
     }
 
     var body: some View {
+        let days = dailyEmissions(activities: activities)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                // Month navigation
-                HStack {
-                    Button {
-                        withAnimation(.spring(duration: 0.3)) { monthOffset -= 1 }
-                    } label: {
-                        Image(systemName: "chevron.left")
-                            .font(.title3)
-                    }
+                VStack(alignment: .leading, spacing: 16) {
+                    // Month navigation
+                    HStack {
+                        Button {
+                            withAnimation(.spring(duration: 0.3)) { monthOffset -= 1 }
+                        } label: {
+                            Image(systemName: "chevron.left")
+                                .font(.title3)
+                        }
 
-                    Text(monthTitle)
-                        .font(.title3).fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-
-                    Button {
-                        withAnimation(.spring(duration: 0.3)) { monthOffset = min(monthOffset + 1, 0) }
-                    } label: {
-                        Image(systemName: "chevron.right")
-                            .font(.title3)
-                    }
-                    .disabled(monthOffset == 0)
-                }
-
-                // Weekday headers
-                HStack(spacing: 4) {
-                    ForEach(weekdayHeaders, id: \.self) { symbol in
-                        Text(symbol)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                        Text(monthTitle)
+                            .font(.emi(.title2))
                             .frame(maxWidth: .infinity)
-                    }
-                }
 
-                // Day grid
-                LazyVGrid(columns: columns, spacing: 4) {
-                    ForEach(Array(daysInMonth.enumerated()), id: \.offset) { _, date in
-                        if let date {
-                            DayCell(
-                                date: date,
-                                net: calculateDailyNetCO2(activities: activities, for: date)
-                            )
-                        } else {
-                            Color.clear.aspectRatio(1, contentMode: .fill)
+                        Button {
+                            withAnimation(.spring(duration: 0.3)) { monthOffset = min(monthOffset + 1, 0) }
+                        } label: {
+                            Image(systemName: "chevron.right")
+                                .font(.title3)
+                        }
+                        .disabled(monthOffset == 0)
+                    }
+
+                    // Weekday headers
+                    HStack(spacing: 4) {
+                        ForEach(weekdayHeaders, id: \.self) { symbol in
+                            Text(symbol)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity)
                         }
                     }
-                }
 
-                // Legend
-                HStack(spacing: 6) {
-                    Text("Better")
-                        .font(.caption2).foregroundStyle(.secondary)
-                    ForEach(CO2DayStyle.legendSamples, id: \.self) { v in
-                        let style = CO2DayStyle.style(for: v)
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 3)
-                                .fill(style.color)
-                            if let glyph = style.glyph {
-                                Text(glyph)
-                                    .font(.system(size: 8))
+                    // Day grid
+                    LazyVGrid(columns: columns, spacing: 4) {
+                        ForEach(Array(daysInMonth.enumerated()), id: \.offset) { _, date in
+                            if let date {
+                                DayCell(
+                                    date: date,
+                                    emitted: days[Calendar.current.startOfDay(for: date)]
+                                )
+                            } else {
+                                Color.clear.aspectRatio(1, contentMode: .fill)
                             }
                         }
-                        .frame(width: 18, height: 18)
-                        .accessibilityLabel(style.accessibilityLabel)
                     }
-                    Text("Worse")
-                        .font(.caption2).foregroundStyle(.secondary)
-                    Spacer()
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(CO2DayStyle.style(for: nil).color)
-                        .frame(width: 18, height: 18)
-                    Text("No data")
-                        .font(.caption2).foregroundStyle(.secondary)
+
+                    // Legend
+                    HStack(spacing: 6) {
+                        Text("Better")
+                            .font(.caption2).foregroundStyle(.secondary)
+                        ForEach(CO2DayStyle.legendSamples, id: \.self) { v in
+                            let style = CO2DayStyle.style(for: v)
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 3)
+                                    .fill(style.color)
+                                if let glyph = style.glyph {
+                                    Text(glyph)
+                                        .font(.system(size: 8))
+                                }
+                            }
+                            .frame(width: 18, height: 18)
+                            .accessibilityLabel(style.accessibilityLabel)
+                        }
+                        Text("Worse")
+                            .font(.caption2).foregroundStyle(.secondary)
+                        Spacer()
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(CO2DayStyle.style(for: nil).color)
+                            .frame(width: 18, height: 18)
+                        Text("No data")
+                            .font(.caption2).foregroundStyle(.secondary)
+                    }
                 }
+                .homeCard()
 
                 // Monthly summary
-                monthSummary
+                monthSummary(days)
             }
             .padding()
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("Activity Calendar")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var monthSummary: some View {
+    private func monthSummary(_ days: [Date: Double]) -> some View {
         let allDays = daysInMonth.compactMap { $0 }
-        let netValues = allDays.compactMap { calculateDailyNetCO2(activities: activities, for: $0) }
-        let totalNet = netValues.reduce(0, +)
-        let loggedDays = netValues.count
+        let values = allDays.compactMap { days[Calendar.current.startOfDay(for: $0)] }
+        let total = values.reduce(0, +)
+        let loggedDays = values.count
+        let isWithinBudget = total <= Double(loggedDays) * CO2DayStyle.dailyBudget
 
         return VStack(alignment: .leading, spacing: 12) {
-            Label("Monthly Summary", systemImage: totalNet <= 0 ? "leaf.fill" : "cloud.fill")
-                .font(.headline)
-                .foregroundStyle(totalNet <= 0 ? .green : .orange)
+            Label("Monthly Summary", systemImage: isWithinBudget ? "leaf.fill" : "cloud.fill")
+                .font(.emi(.headline, .bold))
+                .foregroundStyle(isWithinBudget ? .green : .orange)
 
             HStack(spacing: 12) {
                 SummaryTile(title: "Days logged", value: "\(loggedDays)", color: .blue)
                 SummaryTile(
-                    title: "Net CO₂",
-                    value: "\(String(format: "%+.1f", totalNet)) kg",
-                    color: totalNet <= 0 ? .green : .red
+                    title: "Emitted",
+                    value: BigNumber.kg(total) + " kg",
+                    color: isWithinBudget ? .green : .red
                 )
                 SummaryTile(
                     title: "Avg/day",
-                    value: loggedDays > 0 ? "\(String(format: "%.1f", totalNet / Double(loggedDays))) kg" : "—",
-                    color: .secondary
+                    value: loggedDays > 0 ? BigNumber.kg(total / Double(loggedDays)) + " kg" : "—",
+                    color: .primary
                 )
             }
         }
-        .padding()
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 
 private struct DayCell: View {
     let date: Date
-    let net: Double?
+    let emitted: Double?
 
     private let calendar = Calendar.current
 
     var body: some View {
         let isToday = calendar.isDateInToday(date)
         let isFuture = date > Date()
-        let style = CO2DayStyle.style(for: isFuture ? nil : net)
+        let style = CO2DayStyle.style(for: isFuture ? nil : emitted)
 
         ZStack {
-            RoundedRectangle(cornerRadius: 6)
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
                 .fill(isFuture ? Color.secondary.opacity(0.05) : style.color)
 
             VStack(spacing: 1) {
                 Text("\(calendar.component(.day, from: date))")
-                    .font(.caption2)
-                    .fontWeight(isToday ? .bold : .regular)
+                    .font(.emi(.caption, isToday ? .heavy : .semibold))
                     .foregroundStyle(isFuture ? Color.secondary.opacity(0.4) : .primary)
 
-                if !isFuture, let glyph = style.glyph, net != nil {
+                if !isFuture, let glyph = style.glyph, emitted != nil {
                     Text(glyph)
                         .font(.system(size: 9))
                 }
@@ -185,8 +188,8 @@ private struct DayCell: View {
         .aspectRatio(1, contentMode: .fill)
         .overlay {
             if isToday {
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.green.opacity(0.85), lineWidth: 2)
+                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    .strokeBorder(Color.primary, lineWidth: 2.5)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -203,7 +206,7 @@ private struct DayCell: View {
 }
 
 private struct SummaryTile: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
     let color: Color
 
@@ -212,8 +215,10 @@ private struct SummaryTile: View {
             Text(title)
                 .font(.caption2).foregroundStyle(.secondary)
             Text(value)
-                .font(.subheadline).fontWeight(.semibold)
+                .font(.emi(.title3))
                 .foregroundStyle(color)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

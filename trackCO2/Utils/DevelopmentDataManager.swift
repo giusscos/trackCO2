@@ -5,8 +5,21 @@
 
 import Foundation
 import SwiftData
+import UserNotifications
+import WidgetKit
 
 #if DEBUG
+
+private struct SeededGenerator: RandomNumberGenerator {
+    var state: UInt64
+    mutating func next() -> UInt64 {
+        state &+= 0x9E3779B97F4A7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+        z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+        return z ^ (z >> 31)
+    }
+}
 
 enum DevelopmentDataManager {
     static func eraseAllData(in context: ModelContext) throws {
@@ -15,36 +28,52 @@ enum DevelopmentDataManager {
         try context.save()
     }
 
+    /// Back to a fresh install: entries, trips, places, settings and onboarding.
+    @MainActor static func fullReset(in context: ModelContext) throws {
+        try eraseAllData(in: context)
+        TripTracker.shared.discard()
+        TripTracker.shared.setDetectsDrives(false)
+        // One by one, so views that watch a setting notice it.
+        let defaults = UserDefaults.standard
+        let saved = Bundle.main.bundleIdentifier.flatMap { defaults.persistentDomain(forName: $0) } ?? [:]
+        for key in saved.keys { defaults.removeObject(forKey: key) }
+        defaults.set(false, forKey: "hasCompletedOnboarding")
+        UserDefaults(suiteName: WidgetSnapshot.appGroup)?.removePersistentDomain(forName: WidgetSnapshot.appGroup)
+        WidgetCenter.shared.reloadAllTimelines()
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+    }
+
     static func generateMockData(in context: ModelContext) throws {
         let activities = try ensureDefaultActivities(in: context)
         try insertMockEvents(for: activities, in: context)
+        try insertTrips(for: activities, in: context)
         try insertMockFavoritePlaces(in: context)
         try context.save()
     }
 
-    /// Greener, tidier dataset for App Store screenshots (launch with `-screenshotData`).
+    /// Tidy, realistic dataset for App Store screenshots (launch with `-screenshotData`).
     static func generateScreenshotData(in context: ModelContext) throws {
         try eraseAllData(in: context)
         let activities = try ensureDefaultActivities(in: context)
         try insertEvents(plans: [
-            (.car, 3, 5...10),
-            (.train, 2, 12...30),
-            (.bus, 4, 3...8),
-            (.walking, 1, 3...7),
-            (.biking, 1, 6...14),
-            (.vegetables, 1, 0.4...0.9),
-            (.beef, 9, 0.15...0.3),
-            (.electricity, 3, 4...8),
-            (.treePlanting, 3, 1...2),
-            (.recycling, 2, 2...5),
-        ], days: 70, for: activities, in: context)
+            (.car, 2, 12...24),
+            (.train, 3, 15...35),
+            (.bus, 4, 4...9),
+            (.walking, 1, 1...3),
+            (.biking, 2, 3...8),
+            (.vegetables, 1, 0.3...0.6),
+            (.chicken, 3, 0.15...0.25),
+            (.beef, 6, 0.15...0.25),
+            (.electricity, 1, 3...6),
+        ], days: 175, skipping: [12, 13], for: activities, in: context)
+        try insertTrips(for: activities, in: context)
         try insertMockFavoritePlaces(in: context)
         try context.save()
     }
 
     private static func ensureDefaultActivities(in context: ModelContext) throws -> [ActivityEmissionType: Activity] {
         let existing = try context.fetch(FetchDescriptor<Activity>())
-        var byType = Dictionary(uniqueKeysWithValues: existing.map { ($0.type, $0) })
+        var byType = Dictionary(existing.map { ($0.type, $0) }, uniquingKeysWith: { first, _ in first })
 
         for template in defaultActivities where byType[template.type] == nil {
             let activity = Activity(
@@ -72,7 +101,6 @@ enum DevelopmentDataManager {
             (.beef, 5, 0.2...0.6),
             (.vegetables, 2, 0.3...1.2),
             (.electricity, 7, 5...18),
-            (.treePlanting, 14, 1...3),
             (.recycling, 4, 1...5),
         ]
         try insertEvents(plans: eventPlans, days: 56, for: activities, in: context)
@@ -81,13 +109,17 @@ enum DevelopmentDataManager {
     private static func insertEvents(
         plans eventPlans: [(ActivityEmissionType, Int, ClosedRange<Double>)],
         days: Int,
+        skipping: Set<Int> = [],
         for activities: [ActivityEmissionType: Activity],
         in context: ModelContext
     ) throws {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
 
-        for dayOffset in 0..<days {
+        // The same numbers every time, so screenshots match across languages.
+        var random = SeededGenerator(state: 7)
+
+        for dayOffset in 0..<days where !skipping.contains(dayOffset) {
             guard let date = calendar.date(byAdding: .day, value: -dayOffset, to: today) else { continue }
 
             for (type, interval, quantityRange) in eventPlans {
@@ -95,15 +127,34 @@ enum DevelopmentDataManager {
                 guard let activity = activities[type] else { continue }
 
                 let event = ActivityEvent(
-                    quantity: Double.random(in: quantityRange),
+                    quantity: Double.random(in: quantityRange, using: &random),
                     activity: activity
                 )
                 event.createdAt = calendar.date(
-                    bySettingHour: Int.random(in: 8...20),
-                    minute: Int.random(in: 0...59),
+                    bySettingHour: Int.random(in: 8...20, using: &random),
+                    minute: Int.random(in: 0...59, using: &random),
                     second: 0,
                     of: date
                 ) ?? date
+                context.insert(event)
+            }
+        }
+    }
+
+    private static func insertTrips(for activities: [ActivityEmissionType: Activity], in context: ModelContext) throws {
+        let trips: [(Double, [(ActivityEmissionType, Double, Double)])] = [
+            (0.2, [(.walking, 0.9, 11), (.train, 18.4, 24)]),
+            (1.3, [(.biking, 6.2, 22)]),
+            (2.1, [(.car, 14.7, 21)]),
+            (3.4, [(.walking, 0.6, 7), (.bus, 7.8, 19)]),
+        ]
+        for (daysAgo, legs) in trips {
+            let id = UUID()
+            for (type, km, minutes) in legs {
+                let event = ActivityEvent(quantity: km, activity: activities[type])
+                event.createdAt = .now.addingTimeInterval(-daysAgo * 86_400)
+                event.tripID = id
+                event.duration = minutes * 60
                 context.insert(event)
             }
         }

@@ -17,32 +17,20 @@ struct MostUsedView: View {
     
     var body: some View {
         if let mostUsed = mostUsed {
-            VStack (alignment: .leading) {
+            VStack(alignment: .leading, spacing: 6) {
                 NavigationLink {
                     ListMostUsedView()
                 } label: {
-                    HStack {
-                        Text("Most used")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    
-                        Label("Navigate to", systemImage: "chevron.right")
-                            .labelStyle(.iconOnly)
-                    }
+                    CardHeader(title: "Most used")
                 }
-                .font(.headline)
-                .frame(maxHeight: .infinity, alignment: .top)
-                
-                Text("\(mostUsed.type.emoji) \(mostUsed.type.rawValue)")
-                    .font(.title)
-                    .fontWeight(.bold)
-                    .lineLimit(1)
+                .buttonStyle(.plain)
+                Text(mostUsed.type.emoji).font(.system(size: 36))
+                Text(mostUsed.displayName)
+                    .font(.emi(.title3))
+                    .lineLimit(2)
                     .minimumScaleFactor(0.7)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding()
-            .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(.ultraThinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            .homeCard()
         }
     }
 }

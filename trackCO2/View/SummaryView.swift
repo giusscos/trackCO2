@@ -32,8 +32,8 @@ struct SummaryView: View {
     }
 
     private static let widgetColumns = [
-        GridItem(.flexible(minimum: 0), spacing: 8),
-        GridItem(.flexible(minimum: 0), spacing: 8)
+        GridItem(.flexible(minimum: 0), spacing: 10),
+        GridItem(.flexible(minimum: 0), spacing: 10)
     ]
 
     /// Changes when a `claud://log` link arrives; opens the log-activity sheet.
@@ -42,6 +42,7 @@ struct SummaryView: View {
     @AppStorage("appIcon") var appIcon: String = defaultAppIcon
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage("skippedHealthInOnboarding") private var skippedHealthInOnboarding = false
+    @AppStorage("weeklyBudgetKg") private var weeklyBudgetKg: Double = 115
     @AppStorage("homeSectionOrder") private var homeSectionOrderRaw: String = HomeSection.defaultOrderRaw
 
     @Environment(\.modelContext) var modelContext
@@ -66,11 +67,25 @@ struct SummaryView: View {
 
     @State private var shareImage: UIImage?
     @State private var showShareSheet = false
+    @State private var entryCount = 0
+
+    @AppStorage(StepCommitment.storageKey) private var stepCommitment = Data()
 
     #if DEBUG
     @State private var showEraseAllDataConfirmation = false
     @State private var didGenerateScreenshotData = false
     #endif
+
+    /// People with a streak have seen the value, so the offer moves to the top.
+    private var showsBannerEarly: Bool { calculateCurrentStreak(activities: activities) >= 3 }
+
+    /// Changes whenever something the widget shows may have changed.
+    private var widgetKey: [Double] {
+        [
+            calculateWeeklyEmitted(activities: activities), weeklyBudgetKg,
+            Double(activities.reduce(0) { $0 + ($1.events?.count ?? 0) }), Double(stepCommitment.hashValue)
+        ]
+    }
 
     private var sectionOrder: [HomeSection] {
         HomeSection.resolvedOrder(from: homeSectionOrderRaw)
@@ -85,11 +100,11 @@ struct SummaryView: View {
                 .sheet(isPresented: $showShareSheet) { shareSheet }
                 .manageSubscriptionsSheet(isPresented: $manageSubscription, subscriptionGroupID: storeKit.groupId)
                 .onAppear(perform: handleAppear)
+                .onChange(of: widgetKey, initial: true) { _, _ in WidgetBridge.refresh(activities: activities) }
                 .onChange(of: logRequestID) { _, _ in
                     activeSheet = .createActivityEvent
                 }
                 .onChange(of: hasCompletedOnboarding, handleOnboardingChange)
-                .onChange(of: showAddYesterdayWalkingAlert, handleWalkingAlertChange)
                 .onChange(of: activeSheet, handleActiveSheetChange)
                 .onDisappear { reviewCheckTask?.cancel() }
                 .modifier(SummaryDebugDialogModifier(
@@ -109,11 +124,15 @@ struct SummaryView: View {
 
     private var summaryScrollContent: some View {
         ScrollView {
-            VStack(spacing: 8) {
+            VStack(spacing: 10) {
+                if !storeKit.hasPaid, showsBannerEarly {
+                    ClaudPlusBannerView()
+                }
+
                 if horizontalSizeClass == .regular {
                     // Two columns on regular width (iPhone Duo inner display, iPad),
                     // alternating sections so the user's order still reads left to right.
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(alignment: .top, spacing: 10) {
                         sectionColumn(sectionOrder.enumerated().filter { $0.offset.isMultiple(of: 2) }.map(\.element))
                         sectionColumn(sectionOrder.enumerated().filter { !$0.offset.isMultiple(of: 2) }.map(\.element))
                     }
@@ -123,20 +142,46 @@ struct SummaryView: View {
                     }
                 }
 
-                if !storeKit.hasPaid {
+                if !storeKit.hasPaid, !showsBannerEarly {
                     ClaudPlusBannerView()
                 }
+
+                HStack(spacing: 16) {
+                    Link("Terms of Service", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    Link("Privacy Policy", destination: URL(string: "https://giusscos.com/work/claud/privacy/")!)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 12)
+
+                #if DEBUG
+                HStack {
+                    Button("Add mock data", systemImage: "wand.and.stars", action: generateMockData)
+                    Button("Full reset", systemImage: "trash", role: .destructive) { showEraseAllDataConfirmation = true }
+                }
+                .buttonStyle(.bordered)
+                .padding(.top)
+                #endif
             }
             .padding()
             .frame(minWidth: 0, maxWidth: .infinity)
         }
+        .background(Color(.systemGroupedBackground))
     }
 
     @ViewBuilder
     private func sectionView(_ section: HomeSection) -> some View {
         switch section {
         case .mascot:
-            ClaudMascotView(healthScore: calculateWeeklyCO2Health(activities: activities))
+            ClaudMascotView(
+                healthScore: calculateWeeklyCO2Health(activities: activities),
+                week: WidgetBridge.week(activities: activities)
+            )
+        case .learn:
+            BestStepCard()
+            LessonCard()
+        case .footprint:
+            FootprintCard()
         case .co2Chart:
             CO2ChartView()
         case .weather:
@@ -180,16 +225,18 @@ struct SummaryView: View {
     }
 
     private func sectionColumn(_ sections: [HomeSection]) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             ForEach(sections) { section in
                 sectionView(section)
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .top)
+        // Cards keep their own height instead of stretching to match the longer column.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func pairedWidgets<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        LazyVGrid(columns: Self.widgetColumns, alignment: .leading, spacing: 8) {
+        LazyVGrid(columns: Self.widgetColumns, alignment: .leading, spacing: 10) {
             content()
         }
         .frame(minWidth: 0, maxWidth: .infinity)
@@ -309,20 +356,15 @@ struct SummaryView: View {
         Button {
             generateMockData()
         } label: {
-            Label("Generate mock data", systemImage: "wand.and.stars")
+            Label("Add mock data", systemImage: "wand.and.stars")
         }
 
         Button(role: .destructive) {
             showEraseAllDataConfirmation = true
         } label: {
-            Label("Erase all data", systemImage: "trash")
+            Label("Full reset", systemImage: "trash")
         }
         #endif
-
-        Divider()
-
-        Link("Terms of Service", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-        Link("Privacy Policy", destination: URL(string: "https://giusscos.com/work/claud/privacy/")!)
     }
 
     @ViewBuilder
@@ -381,24 +423,19 @@ struct SummaryView: View {
         #endif
         guard hasCompletedOnboarding else { return }
         loadHealthKitData()
-        scheduleReviewRequestIfAppropriate()
         checkMilestones()
     }
 
     private func handleOnboardingChange(_: Bool, completed: Bool) {
         guard completed else { return }
         loadHealthKitData()
-        scheduleReviewRequestIfAppropriate()
-    }
-
-    private func handleWalkingAlertChange(wasShowing: Bool, isShowing: Bool) {
-        guard wasShowing, !isShowing else { return }
-        scheduleReviewRequestIfAppropriate()
     }
 
     private func handleActiveSheetChange(_ previous: ActiveSheet?, sheet: ActiveSheet?) {
-        // Never ask for a rating right after someone closes the paywall.
-        guard sheet == nil, previous != .paywall else { return }
+        let count = activities.reduce(0) { $0 + ($1.events?.count ?? 0) }
+        if sheet == .createActivityEvent { entryCount = count }
+        // Ask only after something was really logged.
+        guard sheet == nil, previous == .createActivityEvent, count > entryCount else { return }
         scheduleReviewRequestIfAppropriate()
     }
 
@@ -419,7 +456,7 @@ struct SummaryView: View {
         guard notificationManager.isAuthorized else { return }
         let compensation = calculateCO2Totals(activities: activities).compensation
         let milestones: [Double] = [10, 50, 100, 250, 500, 1000]
-        for milestone in milestones where compensation >= milestone {
+        if let milestone = milestones.last(where: { compensation >= $0 }) {
             notificationManager.sendMilestoneNotification(offsetKg: milestone)
         }
     }
@@ -482,7 +519,7 @@ struct SummaryView: View {
 
     private func eraseAllData() {
         do {
-            try DevelopmentDataManager.eraseAllData(in: modelContext)
+            try DevelopmentDataManager.fullReset(in: modelContext)
         } catch {
             print("Failed to erase data: \(error.localizedDescription)")
         }
@@ -498,7 +535,6 @@ struct SummaryView: View {
     private func scheduleReviewRequestIfAppropriate() {
         reviewCheckTask?.cancel()
         reviewCheckTask = Task { @MainActor in
-            AppReviewManager.recordVisit()
             try? await Task.sleep(for: .seconds(AppReviewManager.promptDelay))
             guard !Task.isCancelled else { return }
             guard activeSheet == nil, !showAddYesterdayWalkingAlert else { return }
@@ -519,13 +555,13 @@ private struct SummaryDebugDialogModifier: ViewModifier {
         #if DEBUG
         content
             .confirmationDialog(
-                "Erase all data?",
+                "Reset everything?",
                 isPresented: $showEraseAllDataConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("Erase all data", role: .destructive, action: onErase)
+                Button("Full reset", role: .destructive, action: onErase)
             } message: {
-                Text("This permanently deletes all activities, events, and favorite places.")
+                Text("Deletes all entries, trips, places and settings, then shows onboarding again.")
             }
         #else
         content
@@ -545,21 +581,13 @@ private struct CalendarHeatmapPreviewRow: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 6) {
-                Image(systemName: "leaf.fill")
-                    .foregroundStyle(.green)
-                Text("Activity Calendar")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Label("Navigate to", systemImage: "chevron.right")
-                    .labelStyle(.iconOnly)
-                    .font(.headline)
-            }
+        VStack(alignment: .leading, spacing: 10) {
+            CardHeader(title: "Activity Calendar")
 
+            let days = dailyEmissions(activities: activities)
             HStack(spacing: 4) {
                 ForEach(last14Days, id: \.self) { date in
-                    let net = calculateDailyNetCO2(activities: activities, for: date)
+                    let net = days[calendar.startOfDay(for: date)]
                     let style = CO2DayStyle.style(for: net)
                     ZStack {
                         RoundedRectangle(cornerRadius: 4)
@@ -582,10 +610,7 @@ private struct CalendarHeatmapPreviewRow: View {
             }
             .frame(minWidth: 0, maxWidth: .infinity)
         }
-        .padding()
-        .frame(minWidth: 0, maxWidth: .infinity)
-        .background(.ultraThinMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .homeCard()
     }
 }
 

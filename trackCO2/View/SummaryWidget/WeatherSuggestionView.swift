@@ -70,7 +70,7 @@ struct WeatherSuggestionView: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("weather.location.title")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.emi(.headline))
                     Text(locationManager.needsSettingsRedirect ? "weather.location.settings" : "weather.location.body")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -82,9 +82,7 @@ struct WeatherSuggestionView: View {
                     .labelStyle(.iconOnly)
                     .foregroundStyle(.secondary)
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .homeCard()
         }
         .buttonStyle(.plain)
     }
@@ -114,7 +112,7 @@ struct WeatherSuggestionView: View {
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(config.title)
-                            .font(.subheadline.weight(.semibold))
+                            .font(.emi(.headline))
                             .foregroundStyle(weather.suggestion == .unknown ? .secondary : .primary)
                         if !weather.isLoading && weather.suggestion != .unknown {
                             Text(config.body)
@@ -144,16 +142,15 @@ struct WeatherSuggestionView: View {
                         .labelStyle(.iconOnly)
                         .foregroundStyle(.secondary)
                 }
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
             // Outside NavigationLink so the legal URL remains tappable (WeatherKit 5.2.5).
             WeatherAttributionView(attribution: weather.attribution, compact: true)
-                .padding(.horizontal, 4)
+                .padding(.leading, 58) // lines up with the text next to the 44 pt icon
         }
+        .homeCard()
         .onChange(of: locationManager.lastLocation) { _, location in
             guard location != nil else { return }
             Task {

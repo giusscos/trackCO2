@@ -1,0 +1,7 @@
+"widget.name" = "Tämä viikko";
+"widget.description" = "Katso, paljonko CO₂-budjetista on jäljellä, päivä päivältä.";
+"widget.left" = "jäljellä, raja %@";
+"widget.over" = "yli %@ budjetin";
+"widget.empty" = "7 päivän budjetti";
+"widget.log" = "Kirjaa";
+"widget.trip" = "Matkat";

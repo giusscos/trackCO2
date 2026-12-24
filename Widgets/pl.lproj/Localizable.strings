@@ -1,0 +1,7 @@
+"widget.name" = "Ten tydzień";
+"widget.description" = "Zobacz, ile CO₂ zostało w budżecie, dzień po dniu.";
+"widget.left" = "zostało z %@";
+"widget.over" = "ponad budżet %@";
+"widget.empty" = "budżet na 7 dni";
+"widget.log" = "Dodaj";
+"widget.trip" = "Podróże";

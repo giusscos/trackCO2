@@ -1,4 +1,6 @@
 /* Permission prompts shown by iOS. Keys match Info.plist. */
-"NSLocationWhenInUseUsageDescription" = "Claud bruker posisjonen din til å vise lokale vær- og lufttips og planlegge grønnere turer.";
-"NSHealthShareUsageDescription" = "Claud leser skrittene og gåavstanden din fra Helse-appen for å logge gåturene dine automatisk.";
-"NSHealthUpdateUsageDescription" = "Claud leser skrittene og gåavstanden din fra Helse-appen for å logge gåturene dine automatisk.";
+"NSLocationWhenInUseUsageDescription" = "Emi bruker posisjonen din til å måle turer du starter, planlegge ruter og vise lokalt vær.";
+"NSHealthShareUsageDescription" = "Emi leser skrittene og gåavstanden din fra Helse-appen for å logge gåturene dine automatisk.";
+"NSHealthUpdateUsageDescription" = "Emi leser skrittene og gåavstanden din fra Helse-appen for å logge gåturene dine automatisk.";
+"NSMotionUsageDescription" = "Emi bruker bevegelsesdata til å skille gange, sykling og kjøring under en tur.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Med «Alltid» merker Emi når du er i et kjøretøy og registrerer turen. Rutene dine blir på denne iPhonen.";

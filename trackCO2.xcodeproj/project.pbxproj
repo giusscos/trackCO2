@@ -6,8 +6,45 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E1C020000000000000000001 /* EmiWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E1C020000000000000000002 /* EmiWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E1C020000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6804AE5E2E11450E00A14237 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E1C020000000000000000004;
+			remoteInfo = EmiWidgets;
+		};
+		E1C020000000000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6804AE5E2E11450E00A14237 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6804AE652E11450E00A14237;
+			remoteInfo = trackCO2;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E1C020000000000000000006 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E1C020000000000000000001 /* EmiWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		6804AE662E11450E00A14237 /* trackCO2.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = trackCO2.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1C020000000000000000002 /* EmiWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EmiWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1C020000000000000000007 /* trackCO2Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = trackCO2Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -17,6 +54,13 @@
 				Info.plist,
 			);
 			target = 6804AE652E11450E00A14237 /* trackCO2 */;
+		};
+		E1C020000000000000000008 /* Exceptions for "Widgets" folder in "EmiWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E1C020000000000000000004 /* EmiWidgets */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -29,10 +73,42 @@
 			path = trackCO2;
 			sourceTree = "<group>";
 		};
+		E1C020000000000000000009 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E1C02000000000000000000A /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E1C020000000000000000008 /* Exceptions for "Widgets" folder in "EmiWidgets" target */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		E1C02000000000000000000B /* trackCO2Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = trackCO2Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		6804AE632E11450E00A14237 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C02000000000000000000C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C02000000000000000000D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +122,9 @@
 			isa = PBXGroup;
 			children = (
 				6804AE682E11450E00A14237 /* trackCO2 */,
+				E1C020000000000000000009 /* Shared */,
+				E1C02000000000000000000A /* Widgets */,
+				E1C02000000000000000000B /* trackCO2Tests */,
 				6804AE672E11450E00A14237 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +133,8 @@
 			isa = PBXGroup;
 			children = (
 				6804AE662E11450E00A14237 /* trackCO2.app */,
+				E1C020000000000000000002 /* EmiWidgets.appex */,
+				E1C020000000000000000007 /* trackCO2Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,13 +149,16 @@
 				6804AE622E11450E00A14237 /* Sources */,
 				6804AE632E11450E00A14237 /* Frameworks */,
 				6804AE642E11450E00A14237 /* Resources */,
+				E1C020000000000000000006 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E1C020000000000000000012 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				6804AE682E11450E00A14237 /* trackCO2 */,
+				E1C020000000000000000009 /* Shared */,
 			);
 			name = trackCO2;
 			packageProductDependencies = (
@@ -82,6 +166,52 @@
 			productName = trackCO2;
 			productReference = 6804AE662E11450E00A14237 /* trackCO2.app */;
 			productType = "com.apple.product-type.application";
+		};
+		E1C020000000000000000004 /* EmiWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1C020000000000000000014 /* Build configuration list for PBXNativeTarget "EmiWidgets" */;
+			buildPhases = (
+				E1C020000000000000000010 /* Sources */,
+				E1C02000000000000000000C /* Frameworks */,
+				E1C02000000000000000000E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1C020000000000000000009 /* Shared */,
+				E1C02000000000000000000A /* Widgets */,
+			);
+			name = EmiWidgets;
+			packageProductDependencies = (
+			);
+			productName = EmiWidgets;
+			productReference = E1C020000000000000000002 /* EmiWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E1C020000000000000000013 /* trackCO2Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1C020000000000000000015 /* Build configuration list for PBXNativeTarget "trackCO2Tests" */;
+			buildPhases = (
+				E1C020000000000000000011 /* Sources */,
+				E1C02000000000000000000D /* Frameworks */,
+				E1C02000000000000000000F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E1C020000000000000000016 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E1C02000000000000000000B /* trackCO2Tests */,
+			);
+			name = trackCO2Tests;
+			packageProductDependencies = (
+			);
+			productName = trackCO2Tests;
+			productReference = E1C020000000000000000007 /* trackCO2Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -95,6 +225,13 @@
 				TargetAttributes = {
 					6804AE652E11450E00A14237 = {
 						CreatedOnToolsVersion = 16.4;
+					};
+					E1C020000000000000000004 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					E1C020000000000000000013 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = 6804AE652E11450E00A14237;
 					};
 				};
 			};
@@ -115,6 +252,9 @@
 				nl,
 				sv,
 				nb,
+				pl,
+				da,
+				fi,
 			);
 			mainGroup = 6804AE5D2E11450E00A14237;
 			minimizedProjectReferenceProxies = 1;
@@ -124,12 +264,28 @@
 			projectRoot = "";
 			targets = (
 				6804AE652E11450E00A14237 /* trackCO2 */,
+				E1C020000000000000000004 /* EmiWidgets */,
+				E1C020000000000000000013 /* trackCO2Tests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		6804AE642E11450E00A14237 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C02000000000000000000E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C02000000000000000000F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -146,7 +302,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		E1C020000000000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C020000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E1C020000000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E1C020000000000000000004 /* EmiWidgets */;
+			targetProxy = E1C020000000000000000003 /* PBXContainerItemProxy */;
+		};
+		E1C020000000000000000016 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6804AE652E11450E00A14237 /* trackCO2 */;
+			targetProxy = E1C020000000000000000005 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		6804AE6F2E11450F00A14237 /* Debug */ = {
@@ -287,12 +470,14 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = trackCO2/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Claud;
+				INFOPLIST_KEY_CFBundleDisplayName = "Emi & CO2";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Claud reads your steps and walking distance from the Health app to log your walks automatically.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Claud reads your steps and walking distance from the Health app to log your walks automatically.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Claud uses your location to show local weather and air tips and to plan greener trips.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Emi reads your steps and walking distance from the Health app to log your walks automatically.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Emi reads your steps and walking distance from the Health app to log your walks automatically.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Emi uses your location to measure trips you start, plan greener routes and show local weather.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Emi uses motion data to tell walking, cycling and driving apart during a trip.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -302,7 +487,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -327,12 +512,14 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = trackCO2/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Claud;
+				INFOPLIST_KEY_CFBundleDisplayName = "Emi & CO2";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Claud reads your steps and walking distance from the Health app to log your walks automatically.";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Claud reads your steps and walking distance from the Health app to log your walks automatically.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Claud uses your location to show local weather and air tips and to plan greener trips.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Emi reads your steps and walking distance from the Health app to log your walks automatically.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Emi reads your steps and walking distance from the Health app to log your walks automatically.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Emi uses your location to measure trips you start, plan greener routes and show local weather.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Emi uses motion data to tell walking, cycling and driving apart during a trip.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -342,7 +529,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -351,6 +538,96 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E1C020000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MA7MBQ947C;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Emi & CO2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E1C020000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MA7MBQ947C;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Emi & CO2";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E1C020000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MA7MBQ947C;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/trackCO2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/trackCO2";
+			};
+			name = Debug;
+		};
+		E1C02000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MA7MBQ947C;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = giusscos.trackCO2Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/trackCO2.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/trackCO2";
 			};
 			name = Release;
 		};
@@ -371,6 +648,24 @@
 			buildConfigurations = (
 				6804AE722E11450F00A14237 /* Debug */,
 				6804AE732E11450F00A14237 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1C020000000000000000014 /* Build configuration list for PBXNativeTarget "EmiWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1C020000000000000000017 /* Debug */,
+				E1C020000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1C020000000000000000015 /* Build configuration list for PBXNativeTarget "trackCO2Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1C020000000000000000019 /* Debug */,
+				E1C02000000000000000001A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

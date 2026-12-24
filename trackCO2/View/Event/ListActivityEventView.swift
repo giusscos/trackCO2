@@ -52,9 +52,7 @@ struct ListActivityEventView: View {
                             }
                         }
                     }) {
-                        Image(systemName: "minus")
-                            .font(.title)
-                            .fontWeight(.bold)
+                        StepButtonLabel(symbol: "minus")
                     }
                     .contextMenu {
                         ForEach(stepOptions, id: \..self) { option in
@@ -79,15 +77,16 @@ struct ListActivityEventView: View {
                         }
                         
                         Text("\(quantityUnitFromActivity, specifier: "%.2f")")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
+                            .font(.system(size: 44, weight: .heavy, design: .rounded))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                             .contentTransition(.numericText(value: quantityUnitFromActivity))
                         
                         Text("x\(stepSize, specifier: "%.2f")")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                    .frame(minWidth: 80)
+                    .frame(maxWidth: .infinity)
                     
                     Button(action: {
                         withAnimation {
@@ -97,9 +96,7 @@ struct ListActivityEventView: View {
                             }
                         }
                     }) {
-                        Image(systemName: "plus")
-                            .font(.title)
-                            .fontWeight(.bold)
+                        StepButtonLabel(symbol: "plus")
                     }
                     .contextMenu {
                         ForEach(stepOptions, id: \..self) { option in
@@ -117,23 +114,26 @@ struct ListActivityEventView: View {
                     .buttonBorderShape(.circle)
                     .popoverTip(multiplierTip)
                 }
-                
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
+
+                if !isHorizontal, let selectedActivity {
+                    EntryInsightView(
+                        type: selectedActivity.type,
+                        factor: selectedActivity.co2Emission,
+                        quantity: quantityUnitFromActivity > 0 ? quantityUnitFromActivity : 1
+                    )
+                    .homeCard()
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal)
+                }
+
                 if !isHorizontal {
-                    Button {
-                        addEvent()
-                    } label: {
-                        Text("Add event")
-                            .font(.headline)
-                            .padding(.vertical, 8)
-                            .padding(.horizontal)
-                            .foregroundStyle(.background)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                    }
-                    .tint(.primary)
-                    .buttonStyle(.borderedProminent)
-                    .padding()
+                    CapsuleButton("Add event") { addEvent() }
+                        .padding()
                 }
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("Add event")
             .toolbar {
                 if isHorizontal {
@@ -171,6 +171,19 @@ struct ListActivityEventView: View {
         modelContext.insert(newEvent)
         
         dismiss()
+    }
+}
+
+/// Plus and minus, large enough to hit without looking.
+struct StepButtonLabel: View {
+    let symbol: String
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.title2.weight(.heavy))
+            .foregroundStyle(Color(.systemBackground))
+            .frame(width: 60, height: 60)
+            .background(Color.primary, in: Circle())
     }
 }
 

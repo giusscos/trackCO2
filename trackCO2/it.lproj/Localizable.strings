@@ -1,4 +1,4 @@
-/* Localizable.strings - Claud (Italian) */
+/* Localizable.strings - Emi & CO2 (Italian) */
 
 // MARK: - Tab Bar
 "Home" = "Home";
@@ -20,7 +20,6 @@
 
 // MARK: - Activity CRUD
 "Create Activity" = "Crea attività";
-"Edit Activity" = "Modifica attività";
 "Activity type" = "Tipo di attività";
 "Type" = "Tipo";
 "Name" = "Nome";
@@ -53,7 +52,7 @@
 "Selected" = "Selezionato";
 "Save Trip" = "Salva viaggio";
 "Calculating routes…" = "Calcolo percorsi…";
-"CO₂ saved" = "CO₂ risparmiata";
+"CO₂ saved" = "CO₂ evitata";
 "CO₂ emitted" = "CO₂ emessa";
 "Pinned" = "Fissati";
 "Frequent" = "Frequenti";
@@ -66,11 +65,7 @@
 "To" = "A";
 "Current Location" = "Posizione attuale";
 "Choose destination" = "Scegli destinazione";
-"Choose start" = "Scegli partenza";
-"Search start" = "Cerca partenza";
-"Search for a start" = "Cerca un punto di partenza";
 "Search" = "Cerca";
-"Use Current Location" = "Usa posizione attuale";
 "Pick on Map" = "Scegli sulla mappa";
 "Tap the map to set your start" = "Tocca la mappa per impostare la partenza";
 "Start" = "Partenza";
@@ -79,8 +74,8 @@
 "This week CO2" = "CO2 di questa settimana";
 "Navigate to" = "Vai a";
 "No data for this week." = "Nessun dato per questa settimana.";
-"Compensation" = "Compensazione";
-"Consumption" = "Consumo";
+"Compensation" = "Evitata";
+"Consumption" = "Emessa";
 "Most used" = "Più usate";
 "Step Count" = "Conteggio passi";
 "Step Distance" = "Distanza percorsa";
@@ -92,10 +87,9 @@
 
 // MARK: - Detail Views
 "All Events" = "Tutti gli eventi";
-"Compensation Events" = "Eventi di compensazione";
-"Consumption Events" = "Eventi di consumo";
+"Compensation Events" = "CO₂ evitata";
+"Consumption Events" = "CO₂ emessa";
 "Most Used Activities" = "Attività più usate";
-"Activity Tips" = "Suggerimenti sulle attività";
 "Range" = "Intervallo";
 "All" = "Tutto";
 "Day" = "Giorno";
@@ -108,10 +102,10 @@
 "You need at least 5 days of activity data to see trends" = "Servono almeno 5 giorni di dati sulle attività per vedere le tendenze";
 "Weekly Trends" = "Tendenze settimanali";
 "Weekly Summary" = "Riepilogo settimanale";
-"Saved" = "Risparmiata";
+"Saved" = "Evitata";
 "Emitted" = "Emessa";
 "Total Emitted" = "Totale emessa";
-"Total Saved" = "Totale risparmiata";
+"Total Saved" = "Totale evitata";
 "Sorted by CO₂ impact (highest to lowest)" = "Ordinato per impatto CO₂ (dal più alto al più basso)";
 "No activities found. Start tracking your activities to get personalized tips!" = "Nessuna attività trovata. Inizia a monitorare le tue attività per ricevere suggerimenti personalizzati!";
 "Used %lld times" = "Usata %lld volte";
@@ -126,11 +120,11 @@
 "Sick" = "Malato";
 "I feel amazing!\nKeep saving the planet! 🌱" = "Mi sento benissimo!\nContinua a salvare il pianeta! 🌱";
 "I'm doing well!\nNice CO₂ tracking this week!" = "Sto bene!\nOttimo monitoraggio del CO₂ questa settimana!";
-"I'm okay…\nTry to offset a bit more?" = "Sto così così…\nProvi a compensare un po' di più?";
+"I'm okay…\nTry to offset a bit more?" = "Sto così così…\nUn viaggio in auto in meno?";
 "Feeling tired…\nMore green choices, please!" = "Mi sento stanco…\nPiù scelte ecologiche, per favore!";
 "I'm not well…\nToo much CO₂ this week!" = "Non sto bene…\nTroppo CO₂ questa settimana!";
 "Hey, I'm peckish!\nGive me a green snack! 🌿" = "Ehi, ho fame!\nDammi uno spuntino verde! 🌿";
-"My tummy's rumbling!\nMore compensation, please! 🍃" = "La pancia brontola!\nPiù compensazione, per favore! 🍃";
+"My tummy's rumbling!\nMore compensation, please! 🍃" = "Mi brontola la pancia!\nCi vorrebbe una passeggiata! 🍃";
 "I'M STARVING!\nWay too much CO₂! 😰" = "STO MORENDO DI FAME!\nTroppo CO₂! 😰";
 "% health" = "% salute";
 
@@ -145,40 +139,17 @@
 "Tap the checkmark to save this trip and record its CO₂ emissions to your activity log." = "Tocca il segno di spunta per salvare questo viaggio e registrare le emissioni di CO₂ nel registro attività.";
 
 // MARK: - Paywall
-"Unlock Premium" = "Sblocca Premium";
-"Understand your impact and make greener choices every day." = "Comprendi il tuo impatto e fai scelte più green ogni giorno.";
-"Log daily activities and see your real CO₂ footprint grow over time." = "Registra le attività quotidiane e osserva la tua impronta CO₂ reale crescere nel tempo.";
-"Compare transport options and always pick the greenest route." = "Confronta le opzioni di trasporto e scegli sempre il percorso più green.";
-"Auto-sync steps and walking distance from Apple Health." = "Sincronizza automaticamente passi e distanza a piedi da Apple Health.";
-"Get weekly insights and tips to reduce your impact." = "Ricevi approfondimenti settimanali e consigli per ridurre il tuo impatto.";
-"Save with Lifetime plans" = "Risparmia con i piani a vita";
-"Meet Claud!" = "Incontra Claud!";
-"I'm here to help you track your carbon footprint by logging daily activities. Discover how your choices impact the environment and make a difference!" = "Sono qui per aiutarti a monitorare la tua impronta di carbonio registrando le attività quotidiane. Scopri come le tue scelte impattano l'ambiente e fai la differenza!";
-"Track your carbon footprint." = "Monitora la tua impronta di carbonio.";
-"Add your personal activities and see how much CO2 you're saving every day." = "Aggiungi le tue attività personali e scopri quanto CO2 risparmi ogni giorno.";
-"See Your Impact." = "Vedi il tuo impatto.";
-"Visualize your progress, set goals, and get tips to reduce your emissions. Start your journey to a greener lifestyle today!" = "Visualizza i tuoi progressi, imposta obiettivi e ricevi suggerimenti per ridurre le emissioni. Inizia oggi il tuo percorso verso uno stile di vita più sostenibile!";
 "Terms of use" = "Termini d'uso";
 "and" = "e";
 
 // MARK: - Onboarding
 "Get Started" = "Inizia";
 "Next" = "Avanti";
-"Track Your Activities" = "Monitora le tue attività";
-"Log your daily activities — driving, flying, food, energy — and see your real CO₂ footprint build up over time." = "Registra le tue attività quotidiane — guida, voli, cibo, energia — e osserva il tuo vero impatto di CO₂ crescere nel tempo.";
-"Plan Greener Trips" = "Pianifica viaggi più green";
-"Use the map to compare transport options side by side. The greenest route is always shown first." = "Usa la mappa per confrontare le opzioni di trasporto affiancate. Il percorso più green è sempre mostrato per primo.";
-"Sync Your Steps" = "Sincronizza i passi";
-"I can read your step count and walking distance from Apple Health to automatically log eco-friendly movement." = "Posso leggere il conteggio dei passi e la distanza percorsa a piedi da Apple Health per registrare automaticamente gli spostamenti ecologici.";
-"Allow Health Access" = "Consenti accesso a Salute";
 "Continue" = "Continua";
 "Skip" = "Salta";
 "Maybe Later" = "Forse più tardi";
 
 // MARK: - Weather
-"Walk When It's Worth It" = "Cammina quando conviene";
-"Claud checks local weather and air conditions to nudge you toward walking or cycling when the sky is clear — and warns you when poor air quality makes driving the smarter call." = "Claud controlla meteo e qualità dell'aria locali per spingerti a camminare o andare in bici quando il cielo è sereno — e ti avvisa quando la scarsa qualità dell'aria rende l'auto la scelta migliore.";
-"Weather-smart nudges: get prompted to walk or cycle when air is clean and skies are clear." = "Suggerimenti meteo intelligenti: ricevi inviti a camminare o andare in bici quando l'aria è pulita e il cielo è sereno.";
 "Great time to walk!" = "Ottimo momento per camminare!";
 "Skies are clear. Skip the car and log some green steps." = "Il cielo è sereno. Lascia l'auto e registra passi verdi.";
 "Walking is possible" = "Camminare è possibile";
@@ -202,16 +173,9 @@
 // MARK: - App Icon
 "Select Icon" = "Seleziona icona";
 
-// MARK: - Dynamic Tips
-"Great job! Your most frequent activity is %@ %@. Keep it up! 🌱" = "Ottimo lavoro! La tua attività più frequente è %1$@ %2$@. Continua così! 🌱";
-"Try to reduce your %@ %@ activity." = "Prova a ridurre l'attività %1$@ %2$@.";
-"Great job! Your %@ activity is helping reduce CO2 emissions. Keep it up! 🌱" = "Ottimo lavoro! La tua attività %@ aiuta a ridurre le emissioni di CO2. Continua così! 🌱";
-"Consider reducing your %@ usage or balancing it with CO2 reducing activities." = "Valuta di ridurre l'uso di %@ o di bilanciarlo con attività che riducono il CO2.";
-
 // MARK: - Smart Tips
 "tip.title.high_impact_emitter" = "Maggiore emettitore";
 "tip.title.trend" = "Tendenza d'uso";
-"tip.title.offset_gap" = "Divario di compensazione";
 "tip.title.substitution" = "Alternativa più verde";
 "tip.title.food_swap" = "Scambio alimentare";
 "tip.title.streak" = "Serie";
@@ -220,12 +184,11 @@
 "tip.title.fallback" = "Inizia";
 "tip.high_impact_emitter" = "%1$@ %2$@ è la tua principale fonte — %3$.0f kg CO₂ questo mese. È il %4$.0f%% delle tue emissioni totali.";
 "tip.trend_increase" = "%1$@ Il tuo utilizzo di %2$@ è aumentato del %3$.0f%% rispetto alla scorsa settimana (+%4$.1f kg CO₂). I piccoli cambiamenti contano — prova una giornata senza auto.";
-"tip.offset_gap" = "Questo mese hai emesso %1$.0f kg CO₂ ma compensato solo %2$.0f kg. Piantare %3$d alberi in più compenserebbe %4$.0f kg.";
 "tip.substitution" = "Il tuo %1$@ %2$@ ha totalizzato %3$.0f km questa settimana. Sostituire %4$d viaggi con %5$@ %6$@ risparmierebbe ~%7$.1f kg CO₂ (%8$.0f%% in meno per km).";
 "tip.food_swap" = "%1$@ %2$@ ha un'impronta molto elevata (%3$.0f kg CO₂/kg). Sostituire un pasto a settimana con %4$@ verdure risparmia ~%5$.1f kg CO₂/mese.";
 "tip.streak" = "Hai %1$@ %2$@ per %3$d giorni di fila! Sono %4$.2f kg CO₂ evitati — equivalenti a %5$.0f km in auto.";
-"tip.milestone" = "Hai compensato %1$.0f kg CO₂ in totale! È come togliere un'auto dalla strada per %2$.1f settimane.";
-"tip.inactivity" = "Non hai registrato %1$@ %2$@ da %3$d giorni. Anche una camminata di %4$.0f km compensa %5$.0f g CO₂.";
+"tip.milestone" = "Hai evitato %1$.0f kg di CO₂ in totale. È come non guidare per %2$.0f km.";
+"tip.inactivity" = "Non registri %1$@ %2$@ da %3$d giorni. Anche %4$.0f km a piedi invece che in auto evitano %5$.0f g di CO₂.";
 
 // MARK: - Default Activities
 "Car Travel" = "Viaggio in auto";
@@ -246,13 +209,7 @@
 "Recycling" = "Riciclaggio";
 
 // MARK: - What's New
-"whats_new.title" = "Novità in Claud";
-"whats_new.subtitle" = "Ecco su cosa abbiamo lavorato per te.";
-"whats_new.feature.mascot" = "Scopri la tua nuova mascotte — Claud ora reagisce al tuo punteggio CO₂ in tempo reale.";
-"whats_new.feature.weather" = "Suggerimenti meteo — Claud controlla le condizioni locali per suggerire il momento migliore per camminare, andare in bici o usare i mezzi pubblici.";
-"whats_new.feature.tips" = "Suggerimenti attività più intelligenti — analisi basate sui dati con numeri reali di CO₂, trend di utilizzo e consigli pratici dalle tue attività registrate.";
-"whats_new.feature.ui" = "Un'esperienza più pulita e veloce — schede ridisegnate, navigazione più fluida e layout più intuitivo in tutta l'app.";
-"whats_new.feature.maps" = "Nuova esperienza Mappe — pianifica viaggi più green con confronto trasporti in tempo reale e stime CO₂ sulla mappa.";
+"whats_new.title" = "Novità";
 "whats_new.cta" = "Continua";
 
 // MARK: - New Activity Types
@@ -263,26 +220,23 @@
 
 // MARK: - Customize Home Order
 "Customize Home" = "Personalizza Home";
-"Claud" = "Claud";
 "Weather" = "Meteo";
 "Steps & Distance" = "Passi e Distanza";
-"Compensation & Consumption" = "Compensazione e Consumo";
+"Compensation & Consumption" = "Evitata ed emessa";
 "Budget & Streak" = "Budget e Serie";
 "Most used & Tips" = "Più usate e Consigli";
 "Drag to change the order of sections on the Home screen." = "Trascina per cambiare l'ordine delle sezioni nella schermata Home.";
 "Reset" = "Reimposta";
 "Done" = "Fine";
 
-// MARK: - Claud+ (freemium)
-"premium.cta" = "Sblocca con Claud+";
+// MARK: - Emi+ (freemium)
+"premium.cta" = "Sblocca con Emi+";
 "premium.footnote" = "Registrazione, riepilogo CO₂, serie e promemoria restano gratis per sempre.";
-"premium.banner.title" = "Ottieni di più con Claud+";
+"premium.banner.title" = "Ottieni di più con Emi+";
 "premium.banner.message" = "Pianificatore di viaggi, consigli smart, tendenze e storico completo. Prova gratuita con il piano annuale.";
-"premium.menu.upgrade" = "Passa a Claud+";
-"paywall.title" = "Sblocca Claud+";
+"premium.menu.upgrade" = "Passa a Emi+";
+"paywall.title" = "Sblocca Emi+";
 "paywall.subtitle" = "Pianifica viaggi più green, ricevi consigli più smart e consulta tutto il tuo storico.";
-"paywall.benefit.history" = "Scopri le tendenze a lungo termine e il calendario completo delle attività.";
-"paywall.benefit.personalize" = "Crea attività personalizzate, scegli l'icona dell'app e organizza la Home come preferisci.";
 "premium.trips.title" = "Pianifica viaggi più green";
 "premium.trips.message" = "Confronta a piedi, bici, mezzi pubblici e auto fianco a fianco con la CO₂ di ogni percorso, poi registra il viaggio con un tocco.";
 "premium.tips.title" = "Consigli smart dai tuoi dati";
@@ -295,18 +249,15 @@
 "premium.calendar.message" = "Sfoglia ogni giorno registrato nel calendario a colori, con riepiloghi mensili.";
 "premium.customActivities.title" = "Traccia qualsiasi cosa";
 "premium.customActivities.message" = "Crea attività personalizzate con fattori di CO₂ su misura per ciò che conta per te.";
-"premium.appIcons.title" = "Rendi Claud tuo";
+"premium.appIcons.title" = "Rendi Emi tuo";
 "premium.appIcons.message" = "Scegli un'icona alternativa per la schermata Home.";
 "premium.customizeHome.title" = "La tua Home, a modo tuo";
 "premium.customizeHome.message" = "Riordina le sezioni della Home per vedere prima le informazioni che ti interessano.";
 "Not now" = "Non ora";
-"Claud+" = "Claud+";
+"Claud+" = "Emi+";
 "Activity Calendar" = "Calendario attività";
-"whats_new.v109.free" = "Condividi Claud con gli amici: ora è gratis da scaricare per iniziare a monitorare la propria impronta.";
-"whats_new.v109.seed" = "Inizio più rapido: le attività più comuni sono pronte da registrare fin dal primo giorno.";
-"whats_new.v109.plus" = "Claud+ mantiene tutto sbloccato: pianificatore di viaggi, consigli smart, tendenze, storico completo e personalizzazione.";
 
-// MARK: - Claud+ paywall
+// MARK: - Emi+ paywall
 "paywall.feature.trips" = "Pianificatore viaggi";
 "paywall.feature.trips.detail" = "Il percorso più green, sempre";
 "paywall.feature.tips" = "Consigli smart";
@@ -342,52 +293,36 @@
 "paywall.plan.billedMonthly" = "Fatturato mensilmente";
 "paywall.plan.oneTime" = "Acquisto unico";
 "paywall.cta.trial" = "Prova %@ gratis";
-"paywall.cta.unlock" = "Sblocca Claud+";
+"paywall.cta.unlock" = "Sblocca Emi+";
 "paywall.disclosure.lifetime" = "Acquisto unico. Tuo per sempre.";
 "paywall.disclosure.trial" = "%1$@ gratis, poi %2$@. Disdici quando vuoi.";
 "paywall.disclosure.subscription" = "%@. Disdici quando vuoi.";
 "paywall.error.purchase" = "Non è stato possibile completare l'acquisto. Riprova.";
 "paywall.restore" = "Ripristina acquisti";
 "paywall.restore.none" = "Nessun acquisto precedente trovato per questo Apple Account.";
-"paywall.familyLifetime" = "A vita per la tua famiglia";
 "paywall.continueFree" = "Continua gratis";
 "paywall.autoRenew" = "Gli abbonamenti si rinnovano automaticamente se non disdetti almeno 24 ore prima della fine del periodo. Gestiscili in Impostazioni.";
-"paywall.welcome.title" = "Benvenuto in Claud+";
-"paywall.welcome.message" = "Pianificatore viaggi, consigli smart, tendenze e tutto il tuo storico sono tuoi. Grazie per sostenere Claud!";
+"paywall.welcome.title" = "Benvenuto in Emi+";
+"paywall.welcome.message" = "Pianificatore viaggi, consigli smart, tendenze e tutto il tuo storico sono tuoi. Grazie per sostenere Emi!";
 "paywall.welcome.cta" = "Andiamo";
 
 // MARK: - Onboarding v2
 "onboarding.back" = "Indietro";
-"onboarding.welcome.bubble" = "Ciao, sono Claud! 👋";
-"onboarding.welcome.body" = "Una nuvoletta che sta meglio quando fai scelte più green. Configuriamo tutto: ci vuole meno di un minuto.";
-"onboarding.react.title" = "Claud sente le tue scelte";
-"onboarding.react.body" = "Ogni attività che registri cambia l'umore di Claud. Prova:";
-"onboarding.react.bubble.idle" = "Dai, scegline una!";
-"onboarding.react.bubble.drive" = "Coff… sono %@ kg di CO₂ 😮‍💨";
-"onboarding.react.bubble.walk" = "Evviva! Hai appena risparmiato %@ kg di CO₂ 🌱";
-"onboarding.react.drive" = "Guida per 10 km";
-"onboarding.react.walk" = "Cammina per 5 km";
-"onboarding.react.hint" = "Tocca una scelta per vedere come reagisce Claud";
+"onboarding.welcome.bubble" = "Ciao, sono Emi! 👋";
+"onboarding.welcome.body" = "Una nuvoletta che sta meglio quando fai scelte più green. Configuriamo tutto: ci vogliono un minuto o due.";
 "onboarding.budget.title" = "Imposta il budget settimanale";
-"onboarding.budget.body" = "Claud confronta la tua settimana con questo limite. Puoi cambiarlo quando vuoi.";
-"onboarding.budget.bubble" = "Quanta CO₂ vogliamo puntare a non superare?";
-"onboarding.budget.ambitious" = "Ambizioso";
-"onboarding.budget.target" = "Obiettivo 1,5 °C";
-"onboarding.budget.average" = "Media globale";
-"onboarding.budget.perWeek" = "%d kg a settimana";
-"onboarding.budget.recommended" = "Consigliato";
 "onboarding.log.title" = "Registra la tua prima attività";
 "onboarding.log.body" = "Scegli qualcosa che hai fatto oggi per iniziare la tua serie.";
 "onboarding.log.bubble" = "Cosa hai fatto oggi?";
 "onboarding.log.bubble.green" = "Ottimo inizio! Mi sento benissimo 🌱";
-"onboarding.log.bubble.emit" = "Registrato! Compensiamolo insieme 💪";
+"onboarding.log.bubble.emit" = "Registrato! Ora sappiamo da dove partiamo 💪";
 "onboarding.log.walk" = "Camminato 2 km";
 "onboarding.log.bike" = "Pedalato 5 km";
 "onboarding.log.recycle" = "Riciclato 1 kg";
 "onboarding.log.bus" = "Preso il bus, 10 km";
 "onboarding.log.train" = "Preso il treno, 20 km";
 "onboarding.log.car" = "Guidato 10 km";
-"onboarding.log.saved" = "%@ kg di CO₂ risparmiati";
+"onboarding.log.saved" = "%@ kg di CO₂ evitati";
 "onboarding.log.emitted" = "+%@ kg di CO₂";
 "onboarding.log.cta" = "Registra";
 "onboarding.streak.title" = "Mantieni viva la tua serie";
@@ -402,3 +337,213 @@
 "weather.location.title" = "Scopri quando conviene camminare";
 "weather.location.body" = "Consenti la posizione per ricevere consigli su meteo e aria locali.";
 "weather.location.settings" = "Attiva la posizione in Impostazioni per ricevere consigli su meteo e aria locali.";
+
+// MARK: - 2.0
+"amount.avoided" = "%@ evitati";
+"budget.cut10" = "10% sotto la tua stima";
+"budget.cut20" = "20% sotto la tua stima";
+"budget.cut30" = "30% sotto la tua stima";
+"budget.footer" = "Basato su spostamenti, cibo e casa. Beni e servizi non sono inclusi, perché non si possono registrare giorno per giorno.";
+"budget.remaining" = "%@ kg rimasti";
+"country.eu" = "Unione europea";
+"day.farOver" = "Molto oltre il budget";
+"day.near" = "Vicino al budget";
+"day.over" = "Oltre il budget";
+"day.under" = "Sotto il budget";
+"day.wellUnder" = "Molto sotto il budget";
+"estimate.car" = "Auto";
+"estimate.flights" = "Voli";
+"estimate.food" = "Cibo";
+"estimate.goods" = "Beni e servizi";
+"estimate.home" = "Energia di casa";
+"footprint.note" = "Una stima dalle tue risposte, in CO₂e. La media nazionale conta solo la CO₂, compresi i beni importati.";
+"footprint.parts" = "Da dove viene";
+"footprint.title" = "La mia impronta annuale";
+"footprint.you" = "Tu";
+"insight.avoided" = "Rispetto a farlo in auto o con la rete elettrica. Non cancella mai ciò che hai emesso.";
+"insight.better" = "Invece %1$@: %2$@, cioè %3$@ in meno.";
+"insight.custom" = "Il tuo valore.";
+"insight.equals" = "Come guidare per %@ con un'auto a benzina.";
+"insight.estimate" = "Valore indicativo, senza un'unica fonte.";
+"insight.source" = "Fonte: %@";
+"learn.section" = "Passo migliore e lezioni";
+"lesson.done" = "Capito";
+"lesson.header" = "Lezione da un minuto";
+"lesson.share.title" = "Condividi il viaggio";
+"lesson.share.body" = "Un'auto a benzina media emette circa 0,17 kg di CO₂e per km, a prescindere da quante persone trasporta. In due, la quota di ciascuno si dimezza.";
+"lesson.beef.title" = "Il manzo gioca in un'altra categoria";
+"lesson.beef.body" = "Un chilo di manzo da bovini da carne causa circa 99 kg di CO₂e. Un chilo di pollo circa 10 e uno di piselli circa 1.";
+"lesson.flight.title" = "Un volo, tanti viaggi in auto";
+"lesson.flight.body" = "Un volo breve di andata e ritorno da 3.000 km causa circa 450 kg di CO₂e a persona. È come guidare un'auto a benzina per oltre 2.600 km.";
+"lesson.grid.title" = "Stesso bollitore, rete diversa";
+"lesson.grid.body" = "Un kWh di elettricità causa circa 35 g di CO₂e in Svezia e circa 590 g in Polonia. Ecco perché Emi ti chiede il paese.";
+"lesson.heat.title" = "Un grado conta";
+"lesson.heat.body" = "Bruciare 1 m³ di gas naturale emette circa 2 kg di CO₂. Abbassare il riscaldamento di 1 °C fa risparmiare circa il 7% di quell'energia.";
+"lesson.walk.title" = "Zero non è meno";
+"lesson.walk.body" = "Camminare o pedalare non toglie CO₂ dall'aria. Evita ciò che un'auto avrebbe emesso, quindi Emi lo mostra a parte e non lo sottrae mai.";
+"lesson.train.title" = "La regola del cinque";
+"lesson.train.body" = "Un treno emette circa 35 g di CO₂e a persona per km. Un'auto a benzina con una sola persona circa 170 g, quasi cinque volte tanto.";
+"lesson.cheese.title" = "Anche il formaggio conta";
+"lesson.cheese.body" = "Un chilo di formaggio causa circa 24 kg di CO₂e, più di un chilo di maiale o pollo. Un litro di latte circa 3, di bevanda di soia circa 1.";
+"lesson.stream.title" = "Non tutto pesa allo stesso modo";
+"lesson.stream.body" = "Un'ora di video in streaming causa circa 36 g di CO₂e, come guidare un'auto a benzina per circa 200 m. Meglio iniziare da spostamenti, cibo e riscaldamento.";
+"lesson.trees.title" = "Gli alberi hanno bisogno di tempo";
+"lesson.trees.body" = "Un albero assorbe CO₂ lentamente, in decenni, e solo finché resta in piedi. Piantalo per tante buone ragioni, ma prima riduci le emissioni.";
+"milestone.body" = "Hai evitato %@ di CO₂ in totale. Continua così! 🌱";
+"onboarding.home.body" = "Cibo e riscaldamento sono tra le voci più grandi di quasi ogni impronta.";
+"onboarding.home.cta" = "Vedi la mia impronta";
+"onboarding.home.title" = "Cosa mangi?";
+"onboarding.result.title" = "Il tuo anno in CO₂";
+"onboarding.result.top" = "La tua voce più grande: %@";
+"onboarding.travel.body" = "Il tuo paese determina la CO₂ della tua elettricità. Bastano risposte approssimative.";
+"onboarding.travel.bubble" = "Dove vivi e come ti sposti?";
+"onboarding.travel.title" = "Il tuo paese e i tuoi spostamenti";
+"onboarding.trip.bubble" = "Vai da qualche parte? Portami con te!";
+"onboarding.trip.bubble.on" = "Si parte! Io tengo il conto.";
+"onboarding.welcome.title" = "Ti presento Emi!";
+"paywall.feature.report" = "Report dell'impronta";
+"paywall.feature.report.detail" = "Sei mesi, voce per voce";
+"premium.report.message" = "Guarda sei mesi di trasporti, cibo e casa a confronto, e le voci che pesano di più.";
+"premium.report.title" = "Scopri da dove viene la tua CO₂";
+"profile.car" = "Auto";
+"profile.car.diesel" = "Diesel";
+"profile.car.electric" = "Elettrica";
+"profile.car.none" = "Nessuna auto";
+"profile.car.petrol" = "Benzina";
+"profile.car.pluginHybrid" = "Ibrida plug-in";
+"profile.country" = "Paese";
+"profile.diet" = "Alimentazione";
+"profile.diet.meatDaily" = "Carne quasi ogni giorno";
+"profile.diet.meatSome" = "Poca carne";
+"profile.diet.vegan" = "Vegana";
+"profile.diet.vegetarian" = "Vegetariana";
+"profile.heating" = "Riscaldamento";
+"profile.heating.district" = "Teleriscaldamento";
+"profile.heating.electric" = "Elettrico";
+"profile.heating.gas" = "Gas naturale";
+"profile.heating.heatPump" = "Pompa di calore";
+"profile.heating.oil" = "Gasolio";
+"profile.heating.wood" = "Legna";
+"profile.kmPerWeek" = "In auto a settimana";
+"profile.liters" = "Consumo, l/100 km";
+"profile.longFlights" = "Voli lunghi all'anno";
+"profile.passengers" = "Persone in auto";
+"profile.shortFlights" = "Voli brevi all'anno";
+"profile.title" = "Su di te";
+"report.biggest" = "Voci più grandi del mese";
+"report.home" = "Casa e acquisti";
+"report.lastMonth" = "Mese scorso: %@";
+"report.sixMonths" = "Ultimi sei mesi";
+"report.thisMonth" = "Questo mese";
+"report.title" = "Report dettagliato";
+"report.transport" = "Trasporti";
+"share.footer" = "Tracciato con Emi & CO2";
+"sources.note" = "I valori sono medie, quindi il tuo numero reale può essere più alto o più basso. Alberi, riciclo, vestiti e gas usano valori indicativi.";
+"sources.title" = "Da dove vengono i numeri";
+"step.accept" = "Lo faccio";
+"step.check" = "Emi controllerà il risultato %@.";
+"step.flat" = "Nessun calo stavolta. Succede. Prova un altro passo.";
+"step.header" = "Il tuo passo migliore della settimana";
+"step.next" = "Prossimo passo";
+"step.nodata" = "Poche voci per fare un confronto. Registra un po' di più ed Emi potrà controllare la prossima volta.";
+"step.other" = "Un altro";
+"step.saves" = "Fa risparmiare circa %@";
+"step.worked" = "Ha funzionato: %@ in meno rispetto alla settimana prima.";
+"step.train" = "Per un viaggio, prendi treno o bus invece dell'auto";
+"step.walk" = "Fai a piedi o in bici il prossimo tragitto breve";
+"step.share" = "Condividi un viaggio in auto con qualcuno";
+"step.beef" = "Sostituisci un pasto di manzo con legumi o pollo";
+"step.flight" = "Prendi il treno al posto di un volo breve";
+"step.gas" = "Abbassa il riscaldamento di 1 °C";
+"trip.autostop.body" = "Sei fermo da 20 minuti. Controllalo e salvalo.";
+"trip.autostop.title" = "Il tuo viaggio è terminato";
+"trip.avoided" = "Evitata";
+"trip.denied" = "A Emi serve la tua posizione durante il viaggio. Attivala in Impostazioni.";
+"trip.discard" = "Scarta viaggio";
+"trip.discard.confirm" = "Scartare questo viaggio? Non si può recuperare.";
+"trip.history" = "I tuoi viaggi";
+"trip.history.empty" = "Qui compaiono i viaggi tracciati.";
+"trip.live.title" = "Viaggio in corso";
+"trip.planner.body" = "Confronta la CO₂ di ogni modo per arrivarci.";
+"trip.planner.left" = "Confronti gratuiti rimasti: %d";
+"trip.planner.title" = "Pianifica percorso";
+"trip.review.title" = "Com'è andato il viaggio?";
+"trip.save" = "Salva viaggio";
+"trip.start" = "Inizia viaggio";
+"trip.start.body" = "Emi distingue se cammini, pedali o guidi e mostra la CO₂ dal vivo, anche nella schermata di blocco. Il percorso resta su questo iPhone.";
+"trip.start.title" = "Traccia un viaggio dal vivo";
+"trip.stop" = "Termina viaggio";
+"trip.vehicle.now" = "Se sei su un mezzo, è…";
+"trip.vehicle.which" = "Che mezzo era? Emi ricorderà questo percorso.";
+"whats_new.v20.name" = "Claud ora si chiama Emi e l'app Emi & CO2. I tuoi dati e acquisti restano com'erano.";
+"whats_new.v20.tracker" = "Viaggi dal vivo: premi Inizia e guarda la CO₂ del tragitto nella schermata di blocco.";
+"whats_new.v20.data" = "Nuovi valori di CO₂ per il tuo paese, con fonti da aprire. Le voci passate mantengono il loro valore.";
+"whats_new.v20.learn" = "Un passo migliore a settimana, un controllo se ha funzionato e lezioni da un minuto.";
+"Today" = "Oggi";
+"Better" = "Meglio";
+"Worse" = "Peggio";
+"No data" = "Nessun dato";
+"Presets" = "Preimpostazioni";
+"Emi" = "Emi";
+"Location Access Needed" = "Serve la posizione";
+"Open Settings" = "Apri Impostazioni";
+"Not Now" = "Non ora";
+"Allow location access in Settings to see your position on the map and find nearby places." = "Consenti l'accesso alla posizione in Impostazioni per vederti sulla mappa e trovare luoghi vicini.";
+"Budget" = "Budget";
+"CO₂ Budget" = "Budget di CO₂";
+"Weekly limit" = "Limite settimanale";
+"Over budget this week" = "Oltre il budget questa settimana";
+"Streak" = "Serie";
+"Log today to start a streak!" = "Registra oggi per iniziare una serie!";
+"Good start — keep it going!" = "Buon inizio, continua così!";
+"Building momentum!" = "Stai prendendo il ritmo!";
+"One full week — amazing!" = "Una settimana intera, fantastico!";
+"Incredible consistency!" = "Costanza incredibile!";
+"Monthly Summary" = "Riepilogo del mese";
+"Days logged" = "Giorni registrati";
+"Avg/day" = "Media/giorno";
+"Share my stats" = "Condividi i miei dati";
+"My CO₂ Footprint" = "La mia impronta di CO₂";
+"Log Your Activities" = "Registra le tue attività";
+"Don't forget to record today's CO₂ activities! 🌍" = "Non dimenticare di registrare la CO₂ di oggi! 🌍";
+"Milestone Reached! 🎉" = "Traguardo raggiunto! 🎉";
+"Enable daily reminder" = "Attiva promemoria giornaliero";
+"Turn off reminders" = "Disattiva promemoria";
+"whats_new.v20.auto" = "Viaggi automatici: Emi può capire quando sei su un veicolo e registrare il viaggio.";
+"whats_new.v20.tips" = "Consigli personali basati sulle tue abitudini, scritti sul tuo iPhone da Apple Intelligence.";
+"review.title" = "Aiuta altre persone a scoprire Emi";
+"review.body" = "Una recensione sull'App Store aiuta altri a scoprire l'app e ci dice cosa migliorare.";
+"review.cta" = "Scrivi una recensione";
+"ai.title" = "Per te";
+"ai.writing" = "Emi sta scrivendo i tuoi consigli…";
+"ai.failed" = "Emi non è riuscita a scrivere i consigli. Riprova più tardi.";
+"ai.again" = "Scrivi nuovi consigli";
+"ai.note" = "Scritto su questo iPhone da Apple Intelligence, che può sbagliare. Il risparmio lo calcola Emi.";
+"ai.enable" = "Attiva Apple Intelligence in Impostazioni per ricevere consigli scritti per te.";
+"auto.title" = "Registra i viaggi in automatico";
+"auto.body" = "Emi capisce quando sei su un veicolo e salva il viaggio. Parte dopo circa 500 m, quindi manca l'inizio e i tragitti brevi possono sfuggire.";
+"auto.always" = "Per registrare i viaggi da sola, Emi ha bisogno della posizione impostata su Sempre in Impostazioni.";
+"auto.saved.title" = "Viaggio salvato";
+"auto.saved.body" = "%1$@, %2$@ di CO₂e. Mezzo sbagliato? Apri il viaggio per cambiarlo.";
+"trip.vehicle.label" = "Mezzo";
+"ai.fact" = "Ultime 4 settimane: %1$@ %2$@×, %3$@ CO₂e";
+"chart.byActivity" = "Per attività";
+"chart.previous" = "Periodo precedente: %@";
+"chart.previousNow" = "Periodo precedente, a questo punto: %@";
+"chart.average" = "Media %@";
+"chart.earlier" = "Prima";
+"chart.later" = "Dopo";
+"trends.usual" = "Più o meno come al solito";
+"trends.new" = "Novità di questa settimana";
+"trends.more" = "%@ più del solito";
+"trends.less" = "%@ meno del solito";
+"trends.note" = "Gli ultimi 7 giorni, confrontati con la tua settimana media delle 4 settimane precedenti al massimo. Ogni barra è una settimana.";
+"trends.ideas" = "Idee per la prossima settimana";
+"trends.ai.note" = "Le idee sono scritte su questo iPhone da Apple Intelligence, che può sbagliare. I numeri li calcola Emi.";
+"chart.style" = "Tipo di grafico";
+"chart.style.timeline" = "Totale con media";
+"chart.style.groups" = "Per categoria";
+"chart.style.comparison" = "Con periodo precedente";
+"days" = "giorni";
+"streak.day" = "giorno";
+"Checking weather…" = "Controllo il meteo…";

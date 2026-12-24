@@ -1,0 +1,7 @@
+"widget.name" = "Cette semaine";
+"widget.description" = "Voyez combien de CO₂ il vous reste, jour après jour.";
+"widget.left" = "restants sur %@";
+"widget.over" = "au-dessus de %@";
+"widget.empty" = "budget pour 7 jours";
+"widget.log" = "Ajouter";
+"widget.trip" = "Trajets";

@@ -12,7 +12,6 @@ struct TipGenerator {
     private enum Priority {
         static let highImpactEmitter = 1
         static let trend = 2
-        static let offsetGap = 3
         static let substitution = 4
         static let foodSwap = 5
         static let streak = 6
@@ -37,7 +36,6 @@ struct TipGenerator {
 
         if let tip = highImpactEmitterTip(pairs: pairs, ranges: ranges) { tips.append(tip) }
         if let tip = trendTip(pairs: pairs, ranges: ranges) { tips.append(tip) }
-        if let tip = offsetGapTip(pairs: pairs, ranges: ranges, activities: activities) { tips.append(tip) }
         if let tip = substitutionTip(pairs: pairs, ranges: ranges, activities: activities) { tips.append(tip) }
         if let tip = foodSwapTip(pairs: pairs, ranges: ranges, activities: activities) { tips.append(tip) }
         if let tip = streakTip(pairs: pairs, calendar: calendar) { tips.append(tip) }
@@ -64,7 +62,7 @@ struct TipGenerator {
             byActivity[pair.activity.id] = entry
         }
 
-        guard let top = byActivity.values.max(by: { $0.total < $1.total }), top.total > 0 else { return nil }
+        guard let top = byActivity.values.max(by: { $0.total < $1.total }), top.total >= 1 else { return nil }
         let monthTotal = byActivity.values.reduce(0.0) { $0 + $1.total }
         let percent = monthTotal > 0 ? (top.total / monthTotal) * 100 : 0
 
@@ -129,36 +127,6 @@ struct TipGenerator {
         )
     }
 
-    private static func offsetGapTip(pairs: [EventPair], ranges: DateRanges, activities: [Activity]) -> GeneratedTip? {
-        let monthPairs = pairs.filter { ranges.containsMonth($0.event.createdAt) }
-        let emitted = monthPairs.reduce(0.0) { $0 + emittingCO2(for: $1) }
-        let offset = monthPairs.reduce(0.0) { $0 + offsetCO2(for: $1) }
-        let gap = emitted - offset
-        guard gap > 1 else { return nil }
-
-        let treeActivity = activities.first { $0.type == .treePlanting }
-            ?? activities.first { $0.type.isCO2Reducing && $0.co2Emission < 0 }
-        let perTree = abs(treeActivity?.co2Emission ?? 20.0)
-        let treesNeeded = max(1, Int(ceil(gap / perTree)))
-        let offsetAmount = Double(treesNeeded) * perTree
-
-        let message = String(
-            format: String(localized: "tip.offset_gap"),
-            emitted,
-            offset,
-            treesNeeded,
-            offsetAmount
-        )
-
-        return GeneratedTip(
-            priority: Priority.offsetGap,
-            title: String(localized: "tip.title.offset_gap"),
-            message: message,
-            activity: treeActivity,
-            isPositive: false
-        )
-    }
-
     private static func substitutionTip(pairs: [EventPair], ranges: DateRanges, activities: [Activity]) -> GeneratedTip? {
         let weekTransport = pairs.filter {
             $0.activity.type.isEmittingTransport && ranges.containsThisWeek($0.event.createdAt)
@@ -176,8 +144,7 @@ struct TipGenerator {
         guard let highEmitter = kmByActivity.values.max(by: { $0.km * $0.activity.co2Emission < $1.km * $1.activity.co2Emission }) else { return nil }
 
         let alternatives = activities.filter {
-            $0.type.category == .transport &&
-            !$0.type.isCO2Reducing &&
+            [.bus, .train].contains($0.type) &&
             $0.co2Emission > 0 &&
             $0.co2Emission < highEmitter.activity.co2Emission &&
             $0.id != highEmitter.activity.id
@@ -267,7 +234,7 @@ struct TipGenerator {
 
             let streakStart = calendar.date(byAdding: .day, value: -(streak - 1), to: calendar.startOfDay(for: Date()))!
             let streakPairs = activityPairs.filter { $0.event.createdAt >= streakStart }
-            let avoided = streakPairs.reduce(0.0) { $0 + offsetCO2(for: $1) }
+            let avoided = streakPairs.reduce(0.0) { $0 + avoidedCO2(for: $1) }
 
             if best == nil || streak > best!.streak || (streak == best!.streak && avoided > best!.totalAvoided) {
                 best = (activity, streak, avoided)
@@ -275,7 +242,7 @@ struct TipGenerator {
         }
 
         guard let result = best else { return nil }
-        let equivalentKm = result.totalAvoided / 0.15
+        let equivalentKm = result.totalAvoided / EmissionCatalog.carKgPerKm(profile: .current)
 
         let message = String(
             format: String(localized: "tip.streak"),
@@ -296,19 +263,18 @@ struct TipGenerator {
     }
 
     private static func milestoneTip(pairs: [EventPair]) -> GeneratedTip? {
-        let cumulative = pairs.reduce(0.0) { $0 + offsetCO2(for: $1) }
+        let cumulative = pairs.reduce(0.0) { $0 + avoidedCO2(for: $1) }
         let thresholds: [Double] = [10, 50, 100, 500]
 
         guard thresholds.reversed().contains(where: { cumulative >= $0 && cumulative < $0 * 1.15 }) else {
             return nil
         }
 
-        // ~1.5 kg CO₂/day for an average car → 10.5 kg/week
-        let weeksOffRoad = cumulative / 10.5
+        let kmNotDriven = cumulative / EmissionCatalog.carKgPerKm(profile: .current)
         let message = String(
             format: String(localized: "tip.milestone"),
             cumulative,
-            weeksOffRoad
+            kmNotDriven
         )
 
         return GeneratedTip(
@@ -335,7 +301,7 @@ struct TipGenerator {
         guard let inactive = candidates.max(by: { $0.eventCount < $1.eventCount }) else { return nil }
 
         let walkKm = 2.0
-        let walkOffsetGrams = walkKm * 0.15 * 1000
+        let walkOffsetGrams = walkKm * EmissionCatalog.carKgPerKm(profile: .current) * 1000
         let message = String(
             format: String(localized: "tip.inactivity"),
             inactive.activity.type.emoji,
@@ -409,11 +375,11 @@ struct TipGenerator {
     }
 
     private static func emittingCO2(for pair: EventPair) -> Double {
-        max(0, pair.event.quantity * pair.activity.co2Emission)
+        max(0, pair.event.signedKg)
     }
 
-    private static func offsetCO2(for pair: EventPair) -> Double {
-        let value = pair.event.quantity * pair.activity.co2Emission
+    private static func avoidedCO2(for pair: EventPair) -> Double {
+        let value = pair.event.signedKg
         return value < 0 ? abs(value) : 0
     }
 

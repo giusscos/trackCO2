@@ -1,4 +1,4 @@
-/* Localizable.strings - Claud (English UK) */
+/* Localizable.strings - Emi & CO2 (English UK) */
 
 // MARK: - Tab Bar
 "Home" = "Home";
@@ -20,7 +20,6 @@
 
 // MARK: - Activity CRUD
 "Create Activity" = "Create Activity";
-"Edit Activity" = "Edit Activity";
 "Activity type" = "Activity type";
 "Type" = "Type";
 "Name" = "Name";
@@ -53,7 +52,7 @@
 "Selected" = "Selected";
 "Save Trip" = "Save Trip";
 "Calculating routes…" = "Calculating routes…";
-"CO₂ saved" = "CO₂ saved";
+"CO₂ saved" = "CO₂ avoided";
 "CO₂ emitted" = "CO₂ emitted";
 "Pinned" = "Pinned";
 "Frequent" = "Frequent";
@@ -66,11 +65,7 @@
 "To" = "To";
 "Current Location" = "Current Location";
 "Choose destination" = "Choose destination";
-"Choose start" = "Choose start";
-"Search start" = "Search start";
-"Search for a start" = "Search for a start";
 "Search" = "Search";
-"Use Current Location" = "Use Current Location";
 "Pick on Map" = "Pick on Map";
 "Tap the map to set your start" = "Tap the map to set your start";
 "Start" = "Start";
@@ -79,8 +74,8 @@
 "This week CO2" = "This week CO2";
 "Navigate to" = "Navigate to";
 "No data for this week." = "No data for this week.";
-"Compensation" = "Compensation";
-"Consumption" = "Consumption";
+"Compensation" = "Avoided";
+"Consumption" = "Emitted";
 "Most used" = "Most used";
 "Step Count" = "Step Count";
 "Step Distance" = "Step Distance";
@@ -92,10 +87,9 @@
 
 // MARK: - Detail Views
 "All Events" = "All Events";
-"Compensation Events" = "Compensation Events";
-"Consumption Events" = "Consumption Events";
+"Compensation Events" = "Avoided CO₂";
+"Consumption Events" = "Emitted CO₂";
 "Most Used Activities" = "Most Used Activities";
-"Activity Tips" = "Activity Tips";
 "Range" = "Range";
 "All" = "All";
 "Day" = "Day";
@@ -108,10 +102,10 @@
 "You need at least 5 days of activity data to see trends" = "You need at least 5 days of activity data to see trends";
 "Weekly Trends" = "Weekly Trends";
 "Weekly Summary" = "Weekly Summary";
-"Saved" = "Saved";
+"Saved" = "Avoided";
 "Emitted" = "Emitted";
 "Total Emitted" = "Total Emitted";
-"Total Saved" = "Total Saved";
+"Total Saved" = "Total avoided";
 "Sorted by CO₂ impact (highest to lowest)" = "Sorted by CO₂ impact (highest to lowest)";
 "No activities found. Start tracking your activities to get personalized tips!" = "No activities found. Start tracking your activities to get personalised tips!";
 "Used %lld times" = "Used %lld times";
@@ -126,11 +120,11 @@
 "Sick" = "Sick";
 "I feel amazing!\nKeep saving the planet! 🌱" = "I feel amazing!\nKeep saving the planet! 🌱";
 "I'm doing well!\nNice CO₂ tracking this week!" = "I'm doing well!\nNice CO₂ tracking this week!";
-"I'm okay…\nTry to offset a bit more?" = "I'm okay…\nTry to offset a bit more?";
+"I'm okay…\nTry to offset a bit more?" = "I'm okay…\nOne car trip less, maybe?";
 "Feeling tired…\nMore green choices, please!" = "Feeling tired…\nMore green choices, please!";
 "I'm not well…\nToo much CO₂ this week!" = "I'm not well…\nToo much CO₂ this week!";
 "Hey, I'm peckish!\nGive me a green snack! 🌿" = "Hey, I'm peckish!\nGive me a green snack! 🌿";
-"My tummy's rumbling!\nMore compensation, please! 🍃" = "My tummy's rumbling!\nMore compensation, please! 🍃";
+"My tummy's rumbling!\nMore compensation, please! 🍃" = "My tummy's rumbling!\nA walk would be nice! 🍃";
 "I'M STARVING!\nWay too much CO₂! 😰" = "I'M STARVING!\nWay too much CO₂! 😰";
 "% health" = "% health";
 
@@ -145,40 +139,17 @@
 "Tap the checkmark to save this trip and record its CO₂ emissions to your activity log." = "Tap the checkmark to save this trip and record its CO₂ emissions to your activity log.";
 
 // MARK: - Paywall
-"Unlock Premium" = "Unlock Premium";
-"Understand your impact and make greener choices every day." = "Understand your impact and make greener choices every day.";
-"Log daily activities and see your real CO₂ footprint grow over time." = "Log daily activities and see your real CO₂ footprint grow over time.";
-"Compare transport options and always pick the greenest route." = "Compare transport options and always pick the greenest route.";
-"Auto-sync steps and walking distance from Apple Health." = "Auto-sync steps and walking distance from Apple Health.";
-"Get weekly insights and tips to reduce your impact." = "Get weekly insights and tips to reduce your impact.";
-"Save with Lifetime plans" = "Save with Lifetime plans";
-"Meet Claud!" = "Meet Claud!";
-"I'm here to help you track your carbon footprint by logging daily activities. Discover how your choices impact the environment and make a difference!" = "I'm here to help you track your carbon footprint by logging daily activities. Discover how your choices impact the environment and make a difference!";
-"Track your carbon footprint." = "Track your carbon footprint.";
-"Add your personal activities and see how much CO2 you're saving every day." = "Add your personal activities and see how much CO2 you're saving every day.";
-"See Your Impact." = "See Your Impact.";
-"Visualize your progress, set goals, and get tips to reduce your emissions. Start your journey to a greener lifestyle today!" = "Visualise your progress, set goals, and get tips to reduce your emissions. Start your journey to a greener lifestyle today!";
 "Terms of use" = "Terms of use";
 "and" = "and";
 
 // MARK: - Onboarding
 "Get Started" = "Get Started";
 "Next" = "Next";
-"Track Your Activities" = "Track Your Activities";
-"Log your daily activities — driving, flying, food, energy — and see your real CO₂ footprint build up over time." = "Log your daily activities — driving, flying, food, energy — and see your real CO₂ footprint build up over time.";
-"Plan Greener Trips" = "Plan Greener Trips";
-"Use the map to compare transport options side by side. The greenest route is always shown first." = "Use the map to compare transport options side by side. The greenest route is always shown first.";
-"Sync Your Steps" = "Sync Your Steps";
-"I can read your step count and walking distance from Apple Health to automatically log eco-friendly movement." = "I can read your step count and walking distance from Apple Health to automatically log eco-friendly movement.";
-"Allow Health Access" = "Allow Health Access";
 "Continue" = "Continue";
 "Skip" = "Skip";
 "Maybe Later" = "Maybe Later";
 
 // MARK: - Weather
-"Walk When It's Worth It" = "Walk When It's Worth It";
-"Claud checks local weather and air conditions to nudge you toward walking or cycling when the sky is clear — and warns you when poor air quality makes driving the smarter call." = "Claud checks local weather and air conditions to nudge you toward walking or cycling when the sky is clear — and warns you when poor air quality makes driving the smarter call.";
-"Weather-smart nudges: get prompted to walk or cycle when air is clean and skies are clear." = "Weather-smart nudges: get prompted to walk or cycle when air is clean and skies are clear.";
 "Great time to walk!" = "Great time to walk!";
 "Skies are clear. Skip the car and log some green steps." = "Skies are clear. Skip the car and log some green steps.";
 "Walking is possible" = "Walking is possible";
@@ -202,16 +173,9 @@
 // MARK: - App Icon
 "Select Icon" = "Select Icon";
 
-// MARK: - Dynamic Tips
-"Great job! Your most frequent activity is %@ %@. Keep it up! 🌱" = "Great job! Your most frequent activity is %1$@ %2$@. Keep it up! 🌱";
-"Try to reduce your %@ %@ activity." = "Try to reduce your %1$@ %2$@ activity.";
-"Great job! Your %@ activity is helping reduce CO2 emissions. Keep it up! 🌱" = "Great job! Your %@ activity is helping reduce CO2 emissions. Keep it up! 🌱";
-"Consider reducing your %@ usage or balancing it with CO2 reducing activities." = "Consider reducing your %@ usage or balancing it with CO2 reducing activities.";
-
 // MARK: - Smart Tips
 "tip.title.high_impact_emitter" = "High Impact Emitter";
 "tip.title.trend" = "Usage Trend";
-"tip.title.offset_gap" = "Offset Gap";
 "tip.title.substitution" = "Greener Alternative";
 "tip.title.food_swap" = "Food Swap";
 "tip.title.streak" = "Streak";
@@ -220,12 +184,11 @@
 "tip.title.fallback" = "Get Started";
 "tip.high_impact_emitter" = "%1$@ %2$@ is your biggest source — %3$.0f kg CO₂ this month. That's %4$.0f%% of your total emissions.";
 "tip.trend_increase" = "%1$@ Your %2$@ usage is up %3$.0f%% vs. last week (+%4$.1f kg CO₂). Small changes add up — try one car-free day.";
-"tip.offset_gap" = "This month you emitted %1$.0f kg CO₂ but only offset %2$.0f kg. Planting %3$d more trees would offset %4$.0f kg.";
 "tip.substitution" = "Your %1$@ %2$@ totalled %3$.0f km this week. Replacing %4$d trips with %5$@ %6$@ would save ~%7$.1f kg CO₂ (%8$.0f%% less per km).";
 "tip.food_swap" = "%1$@ %2$@ has a very high footprint (%3$.0f kg CO₂/kg). Swapping one meal per week to %4$@ vegetables saves ~%5$.1f kg CO₂/month.";
 "tip.streak" = "You've %1$@ %2$@ for %3$d days in a row! That's %4$.2f kg CO₂ avoided — equivalent to skipping %5$.0f km by car.";
-"tip.milestone" = "You've offset %1$.0f kg CO₂ in total! That's like taking a car off the road for %2$.1f weeks.";
-"tip.inactivity" = "You haven't logged %1$@ %2$@ in %3$d days. Even a %4$.0f km walk offsets %5$.0f g CO₂.";
+"tip.milestone" = "You've avoided %1$.0f kg CO₂ in total. That's like not driving %2$.0f km.";
+"tip.inactivity" = "You haven't logged %1$@ %2$@ in %3$d days. Even a %4$.0f km walk instead of driving avoids %5$.0f g CO₂.";
 
 // MARK: - Default Activities
 "Car Travel" = "Car Travel";
@@ -246,13 +209,7 @@
 "Recycling" = "Recycling";
 
 // MARK: - What's New
-"whats_new.title" = "What's New in Claud";
-"whats_new.subtitle" = "Here's what we've been working on for you.";
-"whats_new.feature.mascot" = "Meet your new mascot — Claud now reacts to your CO₂ score in real time.";
-"whats_new.feature.weather" = "Weather-aware tips — Claud checks local conditions to suggest the best time to walk, cycle, or take transit.";
-"whats_new.feature.tips" = "Smarter activity tips — data-driven insights with real CO₂ numbers, usage trends, and actionable suggestions from your logged activities.";
-"whats_new.feature.ui" = "A cleaner, faster experience — redesigned cards, smoother navigation, and a more intuitive layout throughout the app.";
-"whats_new.feature.maps" = "New Maps experience — plan greener trips with live transport comparison and CO₂ estimates on the map.";
+"whats_new.title" = "What's New";
 "whats_new.cta" = "Continue";
 
 // MARK: - New Activity Types
@@ -263,26 +220,23 @@
 
 // MARK: - Customize Home Order
 "Customize Home" = "Customise Home";
-"Claud" = "Claud";
 "Weather" = "Weather";
 "Steps & Distance" = "Steps & Distance";
-"Compensation & Consumption" = "Compensation & Consumption";
+"Compensation & Consumption" = "Avoided & emitted";
 "Budget & Streak" = "Budget & Streak";
 "Most used & Tips" = "Most used & Tips";
 "Drag to change the order of sections on the Home screen." = "Drag to change the order of sections on the Home screen.";
 "Reset" = "Reset";
 "Done" = "Done";
 
-// MARK: - Claud+ (freemium)
-"premium.cta" = "Unlock with Claud+";
+// MARK: - Emi+ (freemium)
+"premium.cta" = "Unlock with Emi+";
 "premium.footnote" = "Logging, your CO₂ summary, streaks and reminders stay free forever.";
-"premium.banner.title" = "Get more with Claud+";
+"premium.banner.title" = "Get more with Emi+";
 "premium.banner.message" = "Trip planner, smart tips, trends and full history. Free trial on the yearly plan.";
-"premium.menu.upgrade" = "Upgrade to Claud+";
-"paywall.title" = "Unlock Claud+";
+"premium.menu.upgrade" = "Upgrade to Emi+";
+"paywall.title" = "Unlock Emi+";
 "paywall.subtitle" = "Plan greener trips, get smarter tips and see your full history.";
-"paywall.benefit.history" = "See long-term trends and your complete activity calendar.";
-"paywall.benefit.personalize" = "Create custom activities, pick app icons and arrange Home your way.";
 "premium.trips.title" = "Plan greener trips";
 "premium.trips.message" = "Compare walking, cycling, transit and driving side by side with the CO₂ of every route, then log the trip in one tap.";
 "premium.tips.title" = "Smart tips from your data";
@@ -295,18 +249,15 @@
 "premium.calendar.message" = "Browse every day you've logged in the colour-coded calendar, with monthly summaries.";
 "premium.customActivities.title" = "Track anything";
 "premium.customActivities.message" = "Create your own activities with custom CO₂ factors for the things that matter to you.";
-"premium.appIcons.title" = "Make Claud yours";
+"premium.appIcons.title" = "Make Emi yours";
 "premium.appIcons.message" = "Choose an alternate app icon for your Home Screen.";
 "premium.customizeHome.title" = "Your Home, your way";
 "premium.customizeHome.message" = "Rearrange the Home sections so the insights you care about come first.";
 "Not now" = "Not now";
-"Claud+" = "Claud+";
+"Claud+" = "Emi+";
 "Activity Calendar" = "Activity Calendar";
-"whats_new.v109.free" = "Share Claud with friends — it's now free to download and start tracking your footprint.";
-"whats_new.v109.seed" = "Faster start — the most common activities are ready to log from day one.";
-"whats_new.v109.plus" = "Claud+ keeps everything unlocked: trip planner, smart tips, trends, full history and personalisation.";
 
-// MARK: - Claud+ paywall
+// MARK: - Emi+ paywall
 "paywall.feature.trips" = "Trip Planner";
 "paywall.feature.trips.detail" = "The greenest route, every time";
 "paywall.feature.tips" = "Smart Tips";
@@ -342,52 +293,36 @@
 "paywall.plan.billedMonthly" = "Billed monthly";
 "paywall.plan.oneTime" = "One-time purchase";
 "paywall.cta.trial" = "Try %@ free";
-"paywall.cta.unlock" = "Unlock Claud+";
+"paywall.cta.unlock" = "Unlock Emi+";
 "paywall.disclosure.lifetime" = "One-time purchase. Yours forever.";
 "paywall.disclosure.trial" = "%1$@ free, then %2$@. Cancel anytime.";
 "paywall.disclosure.subscription" = "%@. Cancel anytime.";
 "paywall.error.purchase" = "The purchase couldn't be completed. Please try again.";
 "paywall.restore" = "Restore Purchases";
 "paywall.restore.none" = "No previous purchases found for this Apple Account.";
-"paywall.familyLifetime" = "Lifetime for your family";
 "paywall.continueFree" = "Continue for free";
 "paywall.autoRenew" = "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage them in Settings.";
-"paywall.welcome.title" = "Welcome to Claud+";
-"paywall.welcome.message" = "Trip planner, smart tips, trends and your full history are all yours. Thank you for supporting Claud!";
+"paywall.welcome.title" = "Welcome to Emi+";
+"paywall.welcome.message" = "Trip planner, smart tips, trends and your full history are all yours. Thank you for supporting Emi!";
 "paywall.welcome.cta" = "Let's go";
 
 // MARK: - Onboarding v2
 "onboarding.back" = "Back";
-"onboarding.welcome.bubble" = "Hi, I'm Claud! 👋";
-"onboarding.welcome.body" = "A little cloud that thrives when you make greener choices. Let's get you set up — it takes less than a minute.";
-"onboarding.react.title" = "Claud feels your choices";
-"onboarding.react.body" = "Every activity you log changes how Claud feels. Give it a try:";
-"onboarding.react.bubble.idle" = "Go on, pick one!";
-"onboarding.react.bubble.drive" = "Cough… that's %@ kg of CO₂ 😮‍💨";
-"onboarding.react.bubble.walk" = "Yay! You just saved %@ kg of CO₂ 🌱";
-"onboarding.react.drive" = "Drive 10 km";
-"onboarding.react.walk" = "Walk 5 km";
-"onboarding.react.hint" = "Tap a choice to see Claud react";
+"onboarding.welcome.bubble" = "Hi, I'm Emi! 👋";
+"onboarding.welcome.body" = "A little cloud that thrives when you make greener choices. Let's get you set up — it takes a minute or two.";
 "onboarding.budget.title" = "Set your weekly budget";
-"onboarding.budget.body" = "Claud tracks your week against it. You can change it anytime.";
-"onboarding.budget.bubble" = "How much CO₂ should we aim for?";
-"onboarding.budget.ambitious" = "Ambitious";
-"onboarding.budget.target" = "1.5 °C target";
-"onboarding.budget.average" = "Global average";
-"onboarding.budget.perWeek" = "%d kg a week";
-"onboarding.budget.recommended" = "Recommended";
 "onboarding.log.title" = "Log your first activity";
 "onboarding.log.body" = "Pick something you did today to start your streak.";
 "onboarding.log.bubble" = "What did you do today?";
 "onboarding.log.bubble.green" = "Great start! I feel amazing 🌱";
-"onboarding.log.bubble.emit" = "Logged! Let's balance it out together 💪";
+"onboarding.log.bubble.emit" = "Logged! Now we know where we start 💪";
 "onboarding.log.walk" = "Walked 2 km";
 "onboarding.log.bike" = "Cycled 5 km";
 "onboarding.log.recycle" = "Recycled 1 kg";
 "onboarding.log.bus" = "Took the bus, 10 km";
 "onboarding.log.train" = "Took the train, 20 km";
 "onboarding.log.car" = "Drove 10 km";
-"onboarding.log.saved" = "%@ kg CO₂ saved";
+"onboarding.log.saved" = "%@ kg CO₂ avoided";
 "onboarding.log.emitted" = "+%@ kg CO₂";
 "onboarding.log.cta" = "Log it";
 "onboarding.streak.title" = "Keep your streak alive";
@@ -402,3 +337,213 @@
 "weather.location.title" = "Know when it's great to walk";
 "weather.location.body" = "Allow location to get local weather and air tips.";
 "weather.location.settings" = "Turn on location in Settings to get local weather and air tips.";
+
+// MARK: - 2.0
+"amount.avoided" = "%@ avoided";
+"budget.cut10" = "10% below your estimate";
+"budget.cut20" = "20% below your estimate";
+"budget.cut30" = "30% below your estimate";
+"budget.footer" = "Based on your travel, food and home. Goods and services are not included, because you can't log them day by day.";
+"budget.remaining" = "%@ kg left";
+"country.eu" = "European Union";
+"day.farOver" = "Far over budget";
+"day.near" = "Close to budget";
+"day.over" = "Over budget";
+"day.under" = "Under budget";
+"day.wellUnder" = "Well under budget";
+"estimate.car" = "Car";
+"estimate.flights" = "Flights";
+"estimate.food" = "Food";
+"estimate.goods" = "Goods and services";
+"estimate.home" = "Home energy";
+"footprint.note" = "An estimate from your answers, in CO₂e. The national average counts CO₂ only, including imported goods.";
+"footprint.parts" = "Where it comes from";
+"footprint.title" = "My yearly footprint";
+"footprint.you" = "You";
+"insight.avoided" = "Compared with doing it by car or from the grid. It never cancels what you emitted.";
+"insight.better" = "%1$@ instead: %2$@, so %3$@ less.";
+"insight.custom" = "Your own value.";
+"insight.equals" = "As much as driving %@ in a petrol car.";
+"insight.estimate" = "Rule of thumb, without a single source.";
+"insight.source" = "Source: %@";
+"learn.section" = "Best step & lessons";
+"lesson.done" = "Got it";
+"lesson.header" = "One-minute lesson";
+"lesson.share.title" = "Share the ride";
+"lesson.share.body" = "An average petrol car emits about 0.17 kg of CO₂e per km, however many people are inside. With two of you, each person's share is halved.";
+"lesson.beef.title" = "Beef is in its own league";
+"lesson.beef.body" = "A kilo of beef from a beef herd causes about 99 kg of CO₂e. A kilo of chicken causes about 10, and a kilo of peas about 1.";
+"lesson.flight.title" = "One flight, many drives";
+"lesson.flight.body" = "A short return flight of 3,000 km causes about 450 kg of CO₂e per person. That is like driving a petrol car for over 2,600 km.";
+"lesson.grid.title" = "Same kettle, different grid";
+"lesson.grid.body" = "One kWh of electricity causes about 35 g of CO₂e in Sweden and about 590 g in Poland. That is why Emi asks for your country.";
+"lesson.heat.title" = "One degree counts";
+"lesson.heat.body" = "Burning 1 m³ of natural gas emits about 2 kg of CO₂. Turning the heating down by 1 °C saves roughly 7% of that energy.";
+"lesson.walk.title" = "Zero is not minus";
+"lesson.walk.body" = "Walking or cycling doesn't remove CO₂ from the air. It avoids what a car would have emitted, so Emi shows it separately and never subtracts it.";
+"lesson.train.title" = "The five-times rule";
+"lesson.train.body" = "A train emits about 35 g of CO₂e per person per km. A petrol car with one person emits about 170 g, almost five times as much.";
+"lesson.cheese.title" = "Cheese counts too";
+"lesson.cheese.body" = "A kilo of cheese causes about 24 kg of CO₂e, more than a kilo of pork or chicken. A litre of milk causes about 3, soy milk about 1.";
+"lesson.stream.title" = "Not everything matters equally";
+"lesson.stream.body" = "An hour of video streaming causes about 36 g of CO₂e, like driving a petrol car for some 200 m. Your travel, food and heating are better places to start.";
+"lesson.trees.title" = "Trees take time";
+"lesson.trees.body" = "A tree absorbs CO₂ slowly, over decades, and only while it stands. Plant it for many good reasons, but cut emissions first.";
+"milestone.body" = "You've avoided %@ of CO₂ in total. Keep it up! 🌱";
+"onboarding.home.body" = "Food and heating are two of the biggest parts of most footprints.";
+"onboarding.home.cta" = "See my footprint";
+"onboarding.home.title" = "What do you eat?";
+"onboarding.result.title" = "Your year in CO₂";
+"onboarding.result.top" = "Your biggest part: %@";
+"onboarding.travel.body" = "Your country sets the CO₂ of your electricity. Rough answers are fine.";
+"onboarding.travel.bubble" = "Where do you live, and how do you get around?";
+"onboarding.travel.title" = "Your country and travel";
+"onboarding.trip.bubble" = "Going somewhere? Take me along!";
+"onboarding.trip.bubble.on" = "We're off! I'm counting along.";
+"onboarding.welcome.title" = "Meet Emi!";
+"paywall.feature.report" = "Footprint Report";
+"paywall.feature.report.detail" = "Six months, part by part";
+"premium.report.message" = "See six months of transport, food and home side by side, and the entries that weigh the most.";
+"premium.report.title" = "See where your CO₂ comes from";
+"profile.car" = "Car";
+"profile.car.diesel" = "Diesel";
+"profile.car.electric" = "Electric";
+"profile.car.none" = "No car";
+"profile.car.petrol" = "Petrol";
+"profile.car.pluginHybrid" = "Plug-in hybrid";
+"profile.country" = "Country";
+"profile.diet" = "Food";
+"profile.diet.meatDaily" = "Meat almost every day";
+"profile.diet.meatSome" = "A little meat";
+"profile.diet.vegan" = "Vegan";
+"profile.diet.vegetarian" = "Vegetarian";
+"profile.heating" = "Heating";
+"profile.heating.district" = "District heating";
+"profile.heating.electric" = "Electric";
+"profile.heating.gas" = "Natural gas";
+"profile.heating.heatPump" = "Heat pump";
+"profile.heating.oil" = "Heating oil";
+"profile.heating.wood" = "Wood";
+"profile.kmPerWeek" = "Driving per week";
+"profile.liters" = "Fuel use, L/100 km";
+"profile.longFlights" = "Long flights a year";
+"profile.passengers" = "People in the car";
+"profile.shortFlights" = "Short flights a year";
+"profile.title" = "About you";
+"report.biggest" = "Biggest entries this month";
+"report.home" = "Home and goods";
+"report.lastMonth" = "Last month: %@";
+"report.sixMonths" = "Last six months";
+"report.thisMonth" = "This month";
+"report.title" = "Detailed report";
+"report.transport" = "Transport";
+"share.footer" = "Tracked with Emi & CO2";
+"sources.note" = "Values are averages, so your real number can be higher or lower. Tree planting, recycling, clothing and gas use rules of thumb.";
+"sources.title" = "Where the numbers come from";
+"step.accept" = "I'll do it";
+"step.check" = "Emi checks the result on %@.";
+"step.flat" = "No drop this time. That happens. Try a different step.";
+"step.header" = "Your best step this week";
+"step.next" = "Next step";
+"step.nodata" = "Not enough entries to compare. Log a bit more and Emi can check next time.";
+"step.other" = "Another one";
+"step.saves" = "Saves about %@";
+"step.worked" = "It worked: %@ less than the week before.";
+"step.train" = "Take the train or bus for one car trip";
+"step.walk" = "Walk or cycle your next short drive";
+"step.share" = "Share one car trip with someone";
+"step.beef" = "Swap one beef meal for beans or chicken";
+"step.flight" = "Take the train instead of one short flight";
+"step.gas" = "Turn the heating down by 1 °C";
+"trip.autostop.body" = "You haven't moved for 20 minutes. Check it and save it.";
+"trip.autostop.title" = "Your trip has ended";
+"trip.avoided" = "Avoided";
+"trip.denied" = "Emi needs your location during a trip. Turn it on in Settings.";
+"trip.discard" = "Discard trip";
+"trip.discard.confirm" = "Discard this trip? It can't be recovered.";
+"trip.history" = "Your trips";
+"trip.history.empty" = "Tracked trips appear here.";
+"trip.live.title" = "Live trip";
+"trip.planner.body" = "Compare the CO₂ of every way to get there.";
+"trip.planner.left" = "Free comparisons left: %d";
+"trip.planner.title" = "Route planner";
+"trip.review.title" = "How was the trip?";
+"trip.save" = "Save trip";
+"trip.start" = "Start trip";
+"trip.start.body" = "Emi tells walking, cycling and driving apart and shows the CO₂ live, even on your Lock Screen. Your route stays on this iPhone.";
+"trip.start.title" = "Track a trip live";
+"trip.stop" = "End trip";
+"trip.vehicle.now" = "If you're riding, it's a…";
+"trip.vehicle.which" = "Which vehicle was it? Emi remembers this route.";
+"whats_new.v20.name" = "Claud is now called Emi, and the app is Emi & CO2. Your data and purchases stay as they were.";
+"whats_new.v20.tracker" = "Live trips: press Start and watch the CO₂ of your walk, ride or drive on the Lock Screen.";
+"whats_new.v20.data" = "New CO₂ values for your country, with sources you can open. Past entries keep the value they had.";
+"whats_new.v20.learn" = "One best step a week, a check on whether it worked, and one-minute lessons.";
+"Today" = "Today";
+"Better" = "Better";
+"Worse" = "Worse";
+"No data" = "No data";
+"Presets" = "Presets";
+"Emi" = "Emi";
+"Location Access Needed" = "Location Access Needed";
+"Open Settings" = "Open Settings";
+"Not Now" = "Not Now";
+"Allow location access in Settings to see your position on the map and find nearby places." = "Allow location access in Settings to see your position on the map and find nearby places.";
+"Budget" = "Budget";
+"CO₂ Budget" = "CO₂ Budget";
+"Weekly limit" = "Weekly limit";
+"Over budget this week" = "Over budget this week";
+"Streak" = "Streak";
+"Log today to start a streak!" = "Log today to start a streak!";
+"Good start — keep it going!" = "Good start — keep it going!";
+"Building momentum!" = "Building momentum!";
+"One full week — amazing!" = "One full week — amazing!";
+"Incredible consistency!" = "Incredible consistency!";
+"Monthly Summary" = "Monthly Summary";
+"Days logged" = "Days logged";
+"Avg/day" = "Avg/day";
+"Share my stats" = "Share my stats";
+"My CO₂ Footprint" = "My CO₂ Footprint";
+"Log Your Activities" = "Log Your Activities";
+"Don't forget to record today's CO₂ activities! 🌍" = "Don't forget to record today's CO₂ activities! 🌍";
+"Milestone Reached! 🎉" = "Milestone Reached! 🎉";
+"Enable daily reminder" = "Enable daily reminder";
+"Turn off reminders" = "Turn off reminders";
+"whats_new.v20.auto" = "Automatic drives: Emi can notice when you're in a vehicle and record the trip for you.";
+"whats_new.v20.tips" = "Personal tips based on your own habits, written on your iPhone by Apple Intelligence.";
+"review.title" = "Help more people find Emi";
+"review.body" = "A review on the App Store helps others discover the app, and tells us what to improve.";
+"review.cta" = "Write a review";
+"ai.title" = "For you";
+"ai.writing" = "Emi is writing your tips…";
+"ai.failed" = "Emi couldn't write tips right now. Try again later.";
+"ai.again" = "Write new tips";
+"ai.note" = "Written on this iPhone by Apple Intelligence, which can make mistakes. Emi calculates the savings.";
+"ai.enable" = "Turn on Apple Intelligence in Settings to get tips written for you.";
+"auto.title" = "Record drives automatically";
+"auto.body" = "Emi notices when you're in a vehicle and saves the trip for you. It starts after about 500 m, so the first part is missing and short drives can be skipped.";
+"auto.always" = "To record drives by itself, Emi needs location access set to Always in Settings.";
+"auto.saved.title" = "Trip saved";
+"auto.saved.body" = "%1$@, %2$@ of CO₂e. Wrong vehicle? Open the trip to change it.";
+"trip.vehicle.label" = "Vehicle";
+"ai.fact" = "Last 4 weeks: %1$@ %2$@×, %3$@ CO₂e";
+"chart.byActivity" = "By activity";
+"chart.previous" = "Period before: %@";
+"chart.previousNow" = "Period before, at this point: %@";
+"chart.average" = "Average %@";
+"chart.earlier" = "Earlier";
+"chart.later" = "Later";
+"trends.usual" = "About as usual";
+"trends.new" = "New this week";
+"trends.more" = "%@ more than usual";
+"trends.less" = "%@ less than usual";
+"trends.note" = "The last 7 days, compared with your average week over up to 4 weeks before. Each bar is one week.";
+"trends.ideas" = "Ideas for next week";
+"trends.ai.note" = "Ideas are written on this iPhone by Apple Intelligence, which can make mistakes. Emi calculates the figures.";
+"chart.style" = "Chart style";
+"chart.style.timeline" = "Total with average";
+"chart.style.groups" = "By category";
+"chart.style.comparison" = "With previous period";
+"days" = "days";
+"streak.day" = "day";
+"Checking weather…" = "Checking weather…";

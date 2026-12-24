@@ -1,0 +1,7 @@
+"widget.name" = "Deze week";
+"widget.description" = "Zie hoeveel CO₂ er over is in je budget, dag voor dag.";
+"widget.left" = "over van %@";
+"widget.over" = "boven je budget van %@";
+"widget.empty" = "budget voor 7 dagen";
+"widget.log" = "Vastleggen";
+"widget.trip" = "Ritten";

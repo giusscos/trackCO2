@@ -1,4 +1,6 @@
 /* Permission prompts shown by iOS. Keys match Info.plist. */
-"NSLocationWhenInUseUsageDescription" = "O Claud usa a sua localização para mostrar dicas locais de tempo e ar e planear viagens mais verdes.";
-"NSHealthShareUsageDescription" = "O Claud lê os seus passos e a distância percorrida a pé na app Saúde para registar as suas caminhadas automaticamente.";
-"NSHealthUpdateUsageDescription" = "O Claud lê os seus passos e a distância percorrida a pé na app Saúde para registar as suas caminhadas automaticamente.";
+"NSLocationWhenInUseUsageDescription" = "O Emi usa a sua localização para medir as viagens que inicia, planear rotas e mostrar a meteorologia local.";
+"NSHealthShareUsageDescription" = "O Emi lê os seus passos e a distância percorrida a pé na app Saúde para registar as suas caminhadas automaticamente.";
+"NSHealthUpdateUsageDescription" = "O Emi lê os seus passos e a distância percorrida a pé na app Saúde para registar as suas caminhadas automaticamente.";
+"NSMotionUsageDescription" = "O Emi usa dados de movimento para distinguir andar a pé, de bicicleta e de veículo durante uma viagem.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Com “Sempre”, o Emi deteta que está num veículo e regista a viagem. Os seus percursos ficam neste iPhone.";

@@ -12,7 +12,6 @@ struct ShareCardView: View {
     private var totals: (consumption: Double, compensation: Double) {
         calculateCO2Totals(activities: activities)
     }
-    private var net: Double { totals.consumption - totals.compensation }
     private var streak: Int { calculateCurrentStreak(activities: activities) }
 
     var body: some View {
@@ -21,21 +20,19 @@ struct ShareCardView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("My CO₂ Footprint")
-                        .font(.title2).fontWeight(.bold)
+                        .font(.emi(.title2))
                     Text(Date().formatted(.dateTime.month(.wide).year()))
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer()
                 Text("🌍")
-                    .font(.system(size: 44))
+                    .font(.system(size: 52))
             }
 
             // Stats row
             HStack(spacing: 12) {
-                ShareStatCard(title: "Emitted", value: totals.consumption, suffix: "kg", color: .red)
-                ShareStatCard(title: "Offset", value: totals.compensation, suffix: "kg", color: .green)
-                ShareStatCard(title: "Net", value: abs(net), suffix: "kg", color: net <= 0 ? .green : .red,
-                              prefix: net <= 0 ? "−" : "+")
+                ShareStatCard(title: "Emitted", value: totals.consumption, suffix: "kg", color: .orange)
+                ShareStatCard(title: "trip.avoided", value: totals.compensation, suffix: "kg", color: .green)
             }
 
             // Streak
@@ -43,16 +40,15 @@ struct ShareCardView: View {
                 HStack(spacing: 8) {
                     Text("🔥")
                     Text("\(streak)-day logging streak")
-                        .font(.subheadline).fontWeight(.medium)
+                        .font(.emi(.subheadline, .bold))
                 }
                 .padding(.vertical, 8)
                 .padding(.horizontal, 12)
-                .background(Color.orange.opacity(0.12))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .background(Color.orange.opacity(0.12), in: Capsule())
             }
 
             // Footer
-            Text("Tracked with Claud · trackCO2")
+            Text("share.footer")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -65,7 +61,7 @@ struct ShareCardView: View {
 }
 
 private struct ShareStatCard: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: Double
     let suffix: String
     let color: Color
@@ -74,18 +70,18 @@ private struct ShareStatCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(prefix + String(format: "%.1f", value))
-                    .font(.title3).fontWeight(.bold).foregroundStyle(color)
+                Text(prefix + BigNumber.kg(value))
+                    .font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundStyle(color)
+                    .lineLimit(1).minimumScaleFactor(0.5)
                 Text(suffix)
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(color.opacity(0.1))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .padding(14)
+        .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 
